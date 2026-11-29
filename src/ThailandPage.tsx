@@ -1,11 +1,17 @@
 import { useMemo, useState } from "react";
 import { getCopy } from "./siteCopy";
 import { t } from "./i18n";
+import { rankingPublication } from "./rankingPublication";
 import SiteFooter from "./SiteFooter";
 import { thailandProvinces, thailandRegions } from "./thailandData";
 import type { Locale, SitePath } from "./types";
 
 type ScorePillar = "overall" | "safety" | "economy" | "health" | "education" | "environment" | "infrastructure" | "culture";
+
+function PublishedComparisonCells({ cityId }: { cityId: string }) {
+  const city = rankingPublication.cities.find(row => row.cityId === cityId && row.rankingStatus === "Ranked");
+  return city ? <><td>#{city.rank}</td><td>{city.slicScore.toFixed(1)}</td></> : <><td>–</td><td>–</td></>;
+}
 
 const pillarLabels: Record<Locale, Record<ScorePillar, string>> = {
   en: {
@@ -577,16 +583,16 @@ export default function ThailandPage({
               <tbody>
                 <tr className="th-asean-highlight">
                   <td><strong>Bangkok</strong></td>
-                  <td>#17</td><td>38</td><td>#66</td><td>53.7</td><td>1.32</td>
+                  <td>#17</td><td>38</td><PublishedComparisonCells cityId="th-bangkok" /><td>1.32</td>
                 </tr>
                 <tr>
                   <td>Singapore</td>
-                  <td>#12</td><td>51</td><td>#34</td><td>62.8</td>
+                  <td>#12</td><td>51</td><PublishedComparisonCells cityId="sg-singapore" />
                   <td style={{ color: "var(--accent-amber-text)" }}>1.04</td>
                 </tr>
                 <tr>
                   <td>Shanghai</td>
-                  <td>#3</td><td>120</td><td>#107</td><td>42.3</td>
+                  <td>#3</td><td>120</td><PublishedComparisonCells cityId="cn-shanghai" />
                   <td style={{ color: "var(--accent-amber-text)" }}>1.09</td>
                 </tr>
                 <tr>

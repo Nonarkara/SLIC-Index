@@ -43,7 +43,9 @@ jobs:
         run: npm run check:csv
 
       - name: Rescore publication snapshot
-        run: npm run rescore
+        run: |
+          npm run rescore
+          git diff --exit-code -- src/data/publishedRankingData.json src/data/methodologyFacts.json
 
       - name: Check publication integrity
         run: npm run check:publication

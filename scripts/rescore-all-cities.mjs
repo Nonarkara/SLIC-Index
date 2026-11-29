@@ -98,6 +98,12 @@ function buildObservedLevelShares(counts, denominator) {
   );
 }
 
+function publicationBody({ updatedAt, changeSummary, publicationManifest, ...body }) {
+  // A no-op rescore must preserve the last real edition and its changelog.
+  const { generatedAt, ...manifest } = publicationManifest ?? {};
+  return { ...body, publicationManifest: manifest };
+}
+
 function buildChangeSummary(previousCities, nextCities, updatedAt, previousUpdatedAt) {
   const previousById = new Map((previousCities ?? []).map((city) => [city.cityId, city]));
   let scoreChangedCount = 0;
@@ -768,13 +774,9 @@ async function main() {
     }
   }
 
-  const updatedAt = new Date().toISOString();
-  data.updatedAt = updatedAt;
-
   const diagnostics = buildDiagnostics(data);
   data.diagnostics = diagnostics;
   data.methodologyFacts = buildMethodologyFacts(data, diagnostics);
-  data.changeSummary = buildChangeSummary(previousData.cities, data.cities, updatedAt, previousData.updatedAt);
   data.stabilityAnalysis = buildStabilityAnalysis(rankedWithTiers);
   data.issues = diagnostics.integrity.issues;
   data.publishable = diagnostics.integrity.issueCount === 0;
@@ -784,7 +786,7 @@ async function main() {
   data.validCityRowCount = data.cities.length;
   data.validCountryRowCount = new Set(data.cities.map((city) => city.country)).size;
   data.publicationManifest = {
-    generatedAt: updatedAt,
+    generatedAt: previousData.publicationManifest?.generatedAt,
     scorerVersion: SCORE_MODEL_VERSION,
     tierPolicyVersion: PUBLIC_TIER_POLICY_VERSION,
     normStatsHash: digest(normStats),
@@ -793,8 +795,22 @@ async function main() {
     publicationHash: digest(data.cities.map((city) => citySnapshot(city))),
   };
 
-  await writeFile(DATA_PATH, JSON.stringify(data, null, 2) + "\n");
-  await writeFile(FACTS_PATH, JSON.stringify(data.methodologyFacts, null, 2) + "\n");
+  if (digest(publicationBody(data)) !== digest(publicationBody(previousData))) {
+    const updatedAt = new Date().toISOString();
+    data.updatedAt = updatedAt;
+    data.publicationManifest.generatedAt = updatedAt;
+    data.changeSummary = buildChangeSummary(previousData.cities, data.cities, updatedAt, previousData.updatedAt);
+    await writeFile(DATA_PATH, JSON.stringify(data, null, 2) + "\n");
+  } else {
+    console.log("Publication snapshot unchanged; kept the existing timestamp and changelog.");
+  }
+
+  const factsText = JSON.stringify(data.methodologyFacts, null, 2) + "\n";
+  const previousFacts = await readFile(FACTS_PATH, "utf8").catch(error => {
+    if (error.code !== "ENOENT") throw error;
+    return null;
+  });
+  if (previousFacts !== factsText) await writeFile(FACTS_PATH, factsText);
 
   const displayRanked = rankedWithTiers.slice().sort((left, right) => left.rank - right.rank);
   console.log(`Rescored ${data.cities.length} cities.`);

@@ -110,11 +110,11 @@ const siteCopy = {
     },
     thailand: {
       eyebrow: "Thailand index",
-      title: "Thailand ranking scaffold",
+      title: "Thailand province rankings",
       intro:
-        "This companion track is where province-level GDP, pollution, hospitals, schools, infrastructure, income, longevity, and competitiveness will be compared across Thailand.",
+        "Compare Thai provinces by region and score pillar.",
       note:
-        "The data workbook already has a Thai scoring scaffold. The public page is the next surface to expand once province and city feeds are loaded.",
+        "Switch to Ranked to exclude provisional entries.",
     },
     footer: {
       eyebrow: "SLIC disclosure",
@@ -236,11 +236,11 @@ const siteCopy = {
     },
     thailand: {
       eyebrow: "ดัชนีประเทศไทย",
-      title: "โครงร่างอันดับประเทศไทย",
+      title: "อันดับจังหวัดในประเทศไทย",
       intro:
-        "เส้นทางนี้ใช้เปรียบเทียบ GDP ระดับจังหวัด มลพิษ โรงพยาบาล โรงเรียน โครงสร้างพื้นฐาน รายได้ อายุยืน และความสามารถในการแข่งขันทั่วประเทศ",
+        "เปรียบเทียบจังหวัดตามภูมิภาคและด้านที่ให้คะแนน",
       note:
-        "ในเวิร์กบุ๊กมีโครงสร้างคะแนนไทยอยู่แล้ว หน้าสาธารณะจะขยายต่อเมื่อข้อมูลจังหวัดและเมืองถูกป้อนเข้ามา",
+        "เลือกเฉพาะรายการที่จัดอันดับแล้วเพื่อไม่รวมรายการชั่วคราว",
     },
     footer: {
       eyebrow: "คำชี้แจง SLIC",
@@ -362,11 +362,11 @@ const siteCopy = {
     },
     thailand: {
       eyebrow: "泰国指数",
-      title: "泰国榜单框架",
+      title: "泰国各府排名",
       intro:
-        "这一条线将比较泰国各府的 GDP、人均收入、污染、医院、学校、基础设施、寿命与竞争力。",
+        "按地区和评分维度比较泰国各府。",
       note:
-        "工作簿里已经有泰国评分框架。等省级和城市数据接入后，公开页面就可以继续扩展。",
+        "只查看已排名项目，可排除暂列项目。",
     },
     footer: {
       eyebrow: "SLIC 声明",
@@ -488,11 +488,11 @@ const siteCopy = {
     },
     thailand: {
       eyebrow: "태국 지수",
-      title: "태국 순위 체계",
+      title: "태국 주별 순위",
       intro:
-        "이 보조 트랙은 태국 전역의 도별 GDP, 오염, 병원, 학교, 인프라, 소득, 수명, 경쟁력을 비교하는 곳입니다.",
+        "지역과 평가 항목별로 태국의 각 주를 비교하세요.",
       note:
-        "워크북에는 이미 태국 점수 체계가 있습니다. 도 및 도시 데이터가 로드되면 공개 페이지를 다음으로 확장할 예정입니다.",
+        "순위가 확정된 항목만 선택하면 잠정 항목은 제외됩니다.",
     },
     footer: {
       eyebrow: "SLIC 공개",
@@ -614,11 +614,11 @@ const siteCopy = {
     },
     thailand: {
       eyebrow: "タイ指数",
-      title: "タイランキングの枠組み",
+      title: "タイの県別ランキング",
       intro:
-        "このコンパニオントラックは、タイ全土の県別GDP、汚染、病院、学校、インフラ、所得、寿命、競争力を比較する場所です。",
+        "地域と評価軸を選んで、タイの各県を比較できます。",
       note:
-        "ワークブックにはすでにタイのスコア体系があります。県・都市データが読み込まれ次第、公開ページを拡張する予定です。",
+        "順位確定済みの項目だけを選ぶと、暫定項目を除外できます。",
     },
     footer: {
       eyebrow: "SLIC開示",

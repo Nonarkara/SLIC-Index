@@ -63,11 +63,14 @@ test("both CLI gates reject tampering; isolated rescores preserve scores and has
         for (const gate of gates) check(gate, 1, expected);
       });
     }
-    await writeFile(dataPath, JSON.stringify(publication));
+    const original = await readFile(new URL("../src/data/publishedRankingData.json", import.meta.url), "utf8");
+    await writeFile(dataPath, original);
     check("rescore-all-cities.mjs", 0);
+    assert.equal(await readFile(dataPath, "utf8"), original, "first no-op preserves exact publication bytes");
     const first = JSON.parse(await readFile(dataPath, "utf8"));
     const facts = await readFile(join(root, "src/data/methodologyFacts.json"), "utf8");
     check("rescore-all-cities.mjs", 0);
+    assert.equal(await readFile(dataPath, "utf8"), original, "second no-op preserves exact publication bytes");
     const second = JSON.parse(await readFile(dataPath, "utf8"));
     assert.deepEqual(first.cities, publication.cities);
     assert.deepEqual(second.cities, first.cities);
@@ -75,6 +78,22 @@ test("both CLI gates reject tampering; isolated rescores preserve scores and has
     assert.deepEqual(publicationHashes(second), publicationHashes(first));
     assert.equal(await readFile(join(root, "src/data/methodologyFacts.json"), "utf8"), facts);
     for (const gate of gates) check(gate, 0);
+
+    await t.test("a changed input creates one edition and preserves its changelog on replay", async () => {
+      const changed = structuredClone(publication);
+      const metric = Object.values(changed.cities[0].metrics).find(item => typeof item.raw === "number");
+      metric.raw += 123;
+      await writeFile(dataPath, JSON.stringify(changed));
+      check("rescore-all-cities.mjs", 0);
+      const editionText = await readFile(dataPath, "utf8");
+      const edition = JSON.parse(editionText);
+      assert.notEqual(edition.updatedAt, publication.updatedAt);
+      assert.equal(edition.publicationManifest.generatedAt, edition.updatedAt);
+      assert.equal(edition.changeSummary.previousUpdatedAt, publication.updatedAt);
+      assert.notEqual(edition.publicationManifest.inputDataHash, publication.publicationManifest.inputDataHash);
+      check("rescore-all-cities.mjs", 0);
+      assert.equal(await readFile(dataPath, "utf8"), editionText);
+    });
   } finally {
     await rm(root, { recursive: true, force: true });
   }

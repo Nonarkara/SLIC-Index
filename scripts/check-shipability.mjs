@@ -309,12 +309,31 @@ async function auditBrowser(base) {
   const browser = await launchBrowser();
   try {
     await auditWorkbench(browser, base);
+    await auditThailandComparison(browser, base);
     await auditRoutes(browser, base);
     await auditLocales(browser, base);
     await auditNavigation(browser, base);
     await auditLinks(browser, base);
   } finally {
     await browser.close().catch(() => {});
+  }
+}
+
+async function auditThailandComparison(browser, base) {
+  const { cities } = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/publishedRankingData.json"), "utf8"));
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, locale: "en-GB" });
+  try {
+    await page.goto(base + "/thailand", { waitUntil: "domcontentloaded" });
+    for (const id of ["th-bangkok", "sg-singapore", "cn-shanghai"]) {
+      const city = cities.find(entry => entry.cityId === id);
+      const cells = await page.locator(".th-asean-table tbody tr")
+        .filter({ hasText: city.displayName }).locator("td").allTextContents();
+      if (cells[3] !== `#${city.rank}` || cells[4] !== city.slicScore.toFixed(1)) {
+        add("blocker", `Thailand comparison differs from the publication for ${id}`, JSON.stringify(cells));
+      }
+    }
+  } finally {
+    await page.close();
   }
 }
 
