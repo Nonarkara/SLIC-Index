@@ -112,7 +112,7 @@ const siteCopy = {
       eyebrow: "Thailand index",
       title: "Thailand province rankings",
       intro:
-        "Compare Thai provinces by region and score pillar.",
+        "Explore estimated province scores by region and pillar.",
       note:
         "Switch to Ranked to exclude provisional entries.",
     },
@@ -238,7 +238,7 @@ const siteCopy = {
       eyebrow: "ดัชนีประเทศไทย",
       title: "อันดับจังหวัดในประเทศไทย",
       intro:
-        "เปรียบเทียบจังหวัดตามภูมิภาคและด้านที่ให้คะแนน",
+        "สำรวจคะแนนประมาณการของจังหวัดตามภูมิภาคและด้านที่ให้คะแนน",
       note:
         "เลือกเฉพาะรายการที่จัดอันดับแล้วเพื่อไม่รวมรายการชั่วคราว",
     },
@@ -364,7 +364,7 @@ const siteCopy = {
       eyebrow: "泰国指数",
       title: "泰国各府排名",
       intro:
-        "按地区和评分维度比较泰国各府。",
+        "按地区和评分维度查看各府的估算分数。",
       note:
         "只查看已排名项目，可排除暂列项目。",
     },
@@ -490,7 +490,7 @@ const siteCopy = {
       eyebrow: "태국 지수",
       title: "태국 주별 순위",
       intro:
-        "지역과 평가 항목별로 태국의 각 주를 비교하세요.",
+        "지역과 평가 항목별로 태국 각 주의 추정 점수를 살펴보세요.",
       note:
         "순위가 확정된 항목만 선택하면 잠정 항목은 제외됩니다.",
     },
@@ -616,7 +616,7 @@ const siteCopy = {
       eyebrow: "タイ指数",
       title: "タイの県別ランキング",
       intro:
-        "地域と評価軸を選んで、タイの各県を比較できます。",
+        "地域と評価軸を選んで、タイの各県の推計スコアを確認できます。",
       note:
         "順位確定済みの項目だけを選ぶと、暫定項目を除外できます。",
     },

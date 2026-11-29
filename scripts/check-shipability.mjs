@@ -324,6 +324,7 @@ async function auditThailandComparison(browser, base) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, locale: "en-GB" });
   try {
     await page.goto(base + "/thailand", { waitUntil: "domcontentloaded" });
+    await page.locator(".th-asean-table tbody tr").first().waitFor({ state: "attached" });
     for (const id of ["th-bangkok", "sg-singapore", "cn-shanghai"]) {
       const city = cities.find(entry => entry.cityId === id);
       const cells = await page.locator(".th-asean-table tbody tr")

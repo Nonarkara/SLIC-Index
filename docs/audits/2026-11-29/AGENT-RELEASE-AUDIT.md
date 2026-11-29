@@ -23,7 +23,7 @@ Bangkok, Singapore and Shanghai. These cells now read the publication;
 the other columns and published dataset are unchanged. The release browser
 gate compares all three displayed rank/score pairs with the bundle. Shorter
 opening copy in five locales replaces the obsolete build-status note while
-keeping the provisional-data distinction. In one English Chromium run,
+keeping the estimated-score and provisional-entry distinctions. In the first English Chromium comparison,
 the results began at 638 to 508 px on phone, 581 to 477 px on tablet,
 and 427 to 323 px on desktop (live baseline to candidate, same viewports).
 
@@ -42,3 +42,7 @@ and 427 to 323 px on desktop (live baseline to candidate, same viewports).
 4. Rehearse traffic database recovery and edge rollback in staging. Keep
    historical records and live sessions separate, and do not present either
    as verified unique people.
+5. Define a reviewed workflow for publishing provenance-only corrections.
+   Rescore compares the candidate to its input snapshot; a provenance edit
+   already in that snapshot does not, by itself, create a scoring edition.
+   Newer registered dates still require an explicitly approved edition date.
