@@ -1095,7 +1095,7 @@ const coreMethodologyContent: Record<CoreLocale, MethodologyData> = {
         name: "Creative",
         weight: 20,
         thesis: "Cities should not only reduce suffering. They should also generate ambition, invention, and productive energy.",
-        justification: "This pillar measures formal knowledge-economy production: how much new business is being registered, how much is being invested in research, how much capital is flowing in, and how easy productive entry is. It deliberately does not measure cultural or entertainment creative economy — food culture, nightlife, culinary arts, and tourism-creative activity register in the Community pillar instead. A city like Bangkok scores 44.5 here (formal startup/R&D economy) while scoring 70.7 on Community (food, hospitality, cultural vitality). Both numbers are correct; they are measuring different dimensions of the same city's output.",
+        justification: "This pillar measures formal knowledge-economy production: new business registration, research investment, capital flows, and how easy it is to start a business. Bangkok illustrates the distinction: its startup and research activity contributes here, while food culture, nightlife and hospitality are considered under Community.",
         citations: [2, 10, 16],
         metrics: [
           { name: "Entrepreneurial dynamism", weight: 6, description: "Startup formation, business activity, and the local velocity of productive entry.", inputs: ["new business density", "firm formation", "entrepreneurial activity"] },

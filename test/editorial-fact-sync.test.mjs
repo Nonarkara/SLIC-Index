@@ -12,6 +12,23 @@ const citiesByName = new Map(
   publication.cities.map((c) => [c.displayName.toLowerCase(), c]),
 );
 
+test("capital scatter uses published scores and joins every city by ID", () => {
+  const src = fs.readFileSync(path.join(ROOT, "src/CompareRankingsPage.tsx"), "utf8");
+  const inputs = src.match(/const BILLI_DATA:[\s\S]*?\n\];/)?.[0];
+  assert.ok(inputs, "Missing scatter inputs");
+  assert.doesNotMatch(inputs, /\b(?:s|score|slicScore):\s*\d/, "Do not hand-copy SLIC scores");
+  const ids = [...inputs.matchAll(/cityId: "([^"]+)"/g)].map(([, id]) => id);
+  assert.equal(ids.length, 15);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const id of ids) {
+    const city = citiesById.get(id);
+    assert.equal(city?.rankingStatus, "Ranked", id);
+    assert.ok(Number.isFinite(city.slicScore), id);
+  }
+  assert.match(src, /publishedScores\.get\(city\.cityId\)/);
+  assert.match(src, /cy=\{scY\(d\.score\)\}/);
+});
+
 test("ECHO_CHAMBER_NOTES slicRank matches publishedRankingData.json for every in-dataset city", () => {
   const src = fs.readFileSync(path.join(ROOT, "src/compareRankingsData.ts"), "utf8");
   const start = src.indexOf("export const ECHO_CHAMBER_NOTES");
