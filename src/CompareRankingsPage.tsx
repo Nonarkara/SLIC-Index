@@ -42,26 +42,31 @@ const rankedCities = ((publishedData.cities ?? []) as PublishedCity[]).filter((c
 /* ─── Billionaire capital vs livability: cities present in both datasets ─── */
 /* tfr = country-level total fertility rate, 2023 (UN / World Bank) */
 const BILLI_DATA: Array<{
-  name: string; b: number; s: number; tfr: number;
+  cityId: string; name: string; b: number; tfr: number;
   labeled: boolean; hero?: boolean;
   lx: number; ly: number; la: "start" | "middle" | "end";
 }> = [
-  { name: "New York",   b: 146, s: 66.4, tfr: 1.62, labeled: true,  lx:  9, ly:  4, la: "start" },
-  { name: "Shenzhen",   b: 132, s: 43.7, tfr: 1.09, labeled: true,  lx:  0, ly: -9, la: "middle" },
-  { name: "Shanghai",   b: 120, s: 42.3, tfr: 1.09, labeled: false, lx:  0, ly:  0, la: "middle" },
-  { name: "London",     b: 102, s: 65.6, tfr: 1.49, labeled: true,  lx: -9, ly:  4, la: "end" },
-  { name: "Moscow",     b:  82, s: 31.4, tfr: 1.41, labeled: true,  lx:  0, ly: 14, la: "middle" },
-  { name: "Hangzhou",   b:  64, s: 42.6, tfr: 1.09, labeled: false, lx:  0, ly:  0, la: "middle" },
-  { name: "Singapore",  b:  51, s: 62.8, tfr: 1.04, labeled: true,  lx:  9, ly:  4, la: "start" },
-  { name: "São Paulo",  b:  51, s: 45.5, tfr: 1.77, labeled: false, lx:  0, ly:  0, la: "middle" },
-  { name: "Taipei",     b:  49, s: 61.2, tfr: 0.87, labeled: false, lx:  0, ly:  0, la: "middle" },
-  { name: "Paris",      b:  44, s: 53.2, tfr: 1.68, labeled: false, lx:  0, ly:  0, la: "middle" },
-  { name: "Guangzhou",  b:  41, s: 45.1, tfr: 1.09, labeled: false, lx:  0, ly:  0, la: "middle" },
-  { name: "Bangkok",    b:  38, s: 53.7, tfr: 1.32, labeled: true,  lx:  9, ly:  4, la: "start", hero: true },
-  { name: "Tokyo",      b:  31, s: 60.4, tfr: 1.20, labeled: true,  lx:  0, ly: -9, la: "middle" },
-  { name: "Bengaluru",  b:  30, s: 36.2, tfr: 2.03, labeled: false, lx:  0, ly:  0, la: "middle" },
-  { name: "Milan",      b:  29, s: 61.2, tfr: 1.24, labeled: false, lx:  0, ly:  0, la: "middle" },
+  { cityId: "us-new-york", name: "New York",   b: 146, tfr: 1.62, labeled: true,  lx:  9, ly:  4, la: "start" },
+  { cityId: "cn-shenzhen", name: "Shenzhen",   b: 132, tfr: 1.09, labeled: true,  lx:  0, ly: -9, la: "middle" },
+  { cityId: "cn-shanghai", name: "Shanghai",   b: 120, tfr: 1.09, labeled: false, lx:  0, ly:  0, la: "middle" },
+  { cityId: "uk-london", name: "London",     b: 102, tfr: 1.49, labeled: true,  lx: -9, ly:  4, la: "end" },
+  { cityId: "ru-moscow", name: "Moscow",     b:  82, tfr: 1.41, labeled: true,  lx:  0, ly: 14, la: "middle" },
+  { cityId: "cn-hangzhou", name: "Hangzhou",   b:  64, tfr: 1.09, labeled: false, lx:  0, ly:  0, la: "middle" },
+  { cityId: "sg-singapore", name: "Singapore",  b:  51, tfr: 1.04, labeled: true,  lx:  9, ly:  4, la: "start" },
+  { cityId: "br-sao-paulo", name: "São Paulo",  b:  51, tfr: 1.77, labeled: false, lx:  0, ly:  0, la: "middle" },
+  { cityId: "tw-taipei", name: "Taipei",     b:  49, tfr: 0.87, labeled: false, lx:  0, ly:  0, la: "middle" },
+  { cityId: "fr-paris", name: "Paris",      b:  44, tfr: 1.68, labeled: false, lx:  0, ly:  0, la: "middle" },
+  { cityId: "cn-guangzhou", name: "Guangzhou",  b:  41, tfr: 1.09, labeled: false, lx:  0, ly:  0, la: "middle" },
+  { cityId: "th-bangkok", name: "Bangkok",    b:  38, tfr: 1.32, labeled: true,  lx:  9, ly:  4, la: "start", hero: true },
+  { cityId: "jp-tokyo", name: "Tokyo",      b:  31, tfr: 1.20, labeled: true,  lx:  0, ly: -9, la: "middle" },
+  { cityId: "in-bengaluru", name: "Bengaluru",  b:  30, tfr: 2.03, labeled: false, lx:  0, ly:  0, la: "middle" },
+  { cityId: "it-milan", name: "Milan",      b:  29, tfr: 1.24, labeled: false, lx:  0, ly:  0, la: "middle" },
 ];
+const publishedScores = new Map(rankedCities.map(city => [city.cityId, city.slicScore]));
+const billionaireScatter = BILLI_DATA.flatMap(city => {
+  const score = publishedScores.get(city.cityId);
+  return score === undefined ? [] : [{ ...city, score }];
+});
 /* TFR quadrant thresholds (used for generational optimism section) */
 const TFR_HIGH = 1.5;   // above = "hopeful" signal (below replacement but meaningfully above sub-1.5)
 const BILLI_HIGH = 55;  // billionaires
@@ -526,11 +531,11 @@ export default function CompareRankingsPage({ onNavigate, locale }: { onNavigate
         </h2>
         <p className="compare-section-sub">
           {t(locale,
-            "15 cities that appear in both the 2026 Forbes Billionaires list and the SLIC dataset — each plotted by billionaire count (x) and SLIC livability score (y). The shape of the cloud is the editorial.",
-            "15 เมืองที่ปรากฏในทั้งรายชื่อมหาเศรษฐีฟอร์บส 2026 และฐานข้อมูล SLIC — แต่ละจุดแสดงจำนวนมหาเศรษฐี (แกน x) และคะแนนคุณภาพชีวิต SLIC (แกน y)",
-            "15个同时出现在2026年福布斯富豪榜和SLIC数据集中的城市 — 按亿万富翁数量（x轴）和SLIC宜居得分（y轴）绘制。",
-            "2026년 포브스 억만장자 명단과 SLIC 데이터셋 양쪽에 등장하는 15개 도시 — 억만장자 수(x)와 SLIC 생활가능성 점수(y)로 표시.",
-            "2026年フォーブス長者番付とSLICデータセット両方に登場する15都市 — 億万長者数（x）とSLIC宜住スコア（y）でプロット。"
+            `${billionaireScatter.length} cities in the 2026 billionaire dataset with a published SLIC rank. Each dot shows the billionaire count (x) and the published SLIC score (y).`,
+            `${billionaireScatter.length} เมืองในชุดข้อมูลมหาเศรษฐีปี 2026 ที่มีอันดับ SLIC — จำนวนมหาเศรษฐี (แกน x) และคะแนน SLIC ที่เผยแพร่ (แกน y)`,
+            `2026年亿万富翁数据中有SLIC排名的${billionaireScatter.length}个城市：横轴为亿万富翁人数，纵轴为已发布的SLIC分数。`,
+            `2026년 억만장자 데이터에 포함되며 SLIC 순위가 있는 ${billionaireScatter.length}개 도시: 억만장자 수(x축)와 발표된 SLIC 점수(y축).`,
+            `2026年の億万長者データに含まれ、SLIC順位が公表された${billionaireScatter.length}都市。横軸は億万長者数、縦軸は公表済みSLICスコア。`
           )}
         </p>
         <div className="compare-scatter-wrap">
@@ -552,18 +557,18 @@ export default function CompareRankingsPage({ onNavigate, locale }: { onNavigate
             <text x={SML + 8} y={SH - SMB - 8} fill="#f8f5f0" fillOpacity="0.5" fontSize="8" fontFamily="'JetBrains Mono', monospace">LIMITED CAPITAL</text>
             <text x={SREF_X + 8} y={SH - SMB - 8} fill="#f8f5f0" fillOpacity="0.5" fontSize="8" fontFamily="'JetBrains Mono', monospace">BILLIONAIRE FACTORIES</text>
             {/* Dots */}
-            {BILLI_DATA.map(d => (
-              <circle key={d.name} cx={scX(d.b)} cy={scY(d.s)}
+            {billionaireScatter.map(d => (
+              <circle key={d.cityId} cx={scX(d.b)} cy={scY(d.score)}
                 r={d.hero ? 7 : 5}
                 fill={d.hero ? "var(--accent-amber-on-dark)" : "#f8f5f0"}
                 fillOpacity={d.hero ? 1 : 0.55}
               />
             ))}
             {/* Labels */}
-            {BILLI_DATA.filter(d => d.labeled).map(d => (
+            {billionaireScatter.filter(d => d.labeled).map(d => (
               <text key={`lbl${d.name}`}
                 x={scX(d.b) + d.lx}
-                y={scY(d.s) + d.ly}
+                y={scY(d.score) + d.ly}
                 fill={d.hero ? "var(--accent-amber-on-dark)" : "#f8f5f0"}
                 fillOpacity={d.hero ? 1 : 0.7}
                 fontSize="10"
@@ -587,11 +592,11 @@ export default function CompareRankingsPage({ onNavigate, locale }: { onNavigate
         </div>
         <p className="compare-scatter-note">
           {t(locale,
-            "The top-left cluster — Tokyo, Milan, Taipei, Singapore — achieves high SLIC scores with modest billionaire counts. The bottom-right cluster shows Chinese cities whose extraordinary capital concentration is not matched by livability metrics. Bangkok sits at the median: more economic gravity than its regional peers, with livability headroom that makes it the city to watch.",
-            "กลุ่มซ้ายบน — โตเกียว มิลาน ไทเป สิงคโปร์ — บรรลุคะแนน SLIC สูงด้วยจำนวนมหาเศรษฐีที่ไม่มาก กลุ่มขวาล่างแสดงเมืองจีนที่มีการกระจุกตัวของทุนมหาศาลแต่ไม่สะท้อนในตัวชี้วัดคุณภาพชีวิต กรุงเทพฯ อยู่ที่จุดกึ่งกลาง: มีแรงดึงดูดทางเศรษฐกิจมากกว่าเพื่อนบ้านในภูมิภาค พร้อมศักยภาพคุณภาพชีวิตที่ยังมีห้องให้เติบโต",
-            "左上角群体——东京、米兰、台北、新加坡——以较少的亿万富翁实现了高SLIC得分。右下角群体显示中国城市拥有非凡的资本集中度，但未能在宜居指标上得到体现。曼谷处于中间位置：比地区同行有更强的经济引力，但宜居性仍有提升空间。",
-            "왼쪽 상단 그룹 — 도쿄, 밀라노, 타이베이, 싱가포르 — 은 적은 수의 억만장자로 높은 SLIC 점수를 달성합니다. 오른쪽 하단 그룹은 엄청난 자본 집중이 생활가능성 지표에 반영되지 않는 중국 도시들을 보여줍니다. 방콕은 중간 지점에 위치합니다.",
-            "左上のクラスター（東京、ミラノ、台北、シンガポール）は、少ない億万長者数で高いSLICスコアを達成しています。右下のクラスターは、驚異的な資本集中が宜住指標に反映されていない中国の都市を示しています。バンコクは中央に位置しています。"
+            "Tokyo, Milan, Taipei and Singapore score higher than several cities with more billionaires. Bangkok is near the middle on SLIC score in this sample. The chart compares two measures; it cannot show that one causes the other.",
+            "โตเกียว มิลาน ไทเป และสิงคโปร์ได้คะแนน SLIC สูงกว่าหลายเมืองที่มีมหาเศรษฐีมากกว่า กรุงเทพฯ มีคะแนนใกล้กึ่งกลางของกลุ่มตัวอย่าง กราฟนี้ไม่ได้แสดงเหตุและผล",
+            "东京、米兰、台北和新加坡的SLIC分数高于若干亿万富翁更多的城市。曼谷的分数接近样本中位数。这张图不能说明因果关系。",
+            "도쿄, 밀라노, 타이베이, 싱가포르의 SLIC 점수는 억만장자가 더 많은 여러 도시보다 높습니다. 방콕의 점수는 표본 중앙값에 가깝습니다. 이 그래프는 인과관계를 보여 주지 않습니다.",
+            "東京、ミラノ、台北、シンガポールのSLICスコアは、億万長者数がより多い複数の都市を上回ります。バンコクはこのサンプルの中央値に近く、この図から因果関係は分かりません。"
           )}
         </p>
       </section>
