@@ -381,15 +381,15 @@ test("rule 7: UI prose carries no marketing filler", () => {
   );
 });
 
-test("rule 6: the homepage has a declared type-scale with real steps", () => {
-  // Rule 6 asks for at least a 1.5–2× type step between levels. Prove the
-  // display range exists rather than trusting a comment.
-  const px = [...cssNoComments.matchAll(/font-size:\s*(\d+(?:\.\d+)?)px/g)].map((m) => Number(m[1]));
-  assert.ok(px.length > 20, "expected a real type scale in the stylesheet");
-  const min = Math.min(...px);
-  const max = Math.max(...px);
-  assert.ok(
-    max / min >= 1.8,
-    `display type must clear body type by at least 1.8× (found ${min}px → ${max}px = ${(max / min).toFixed(2)}×)`,
-  );
+test("rule 6: the homepage has a declared type scale with real steps", () => {
+  // The scale lives in the --fs-* tokens; a literal font-size is banned by design-tokens.test.
+  const tok = (name) => {
+    const m = cssNoComments.match(new RegExp("--fs-" + name + ":\\s*([^;]+);"));
+    assert.ok(m, "--fs-" + name + " must be declared");
+    const nums = [...m[1].matchAll(/(\d+(?:\.\d+)?)(px|rem)/g)].map((x) => Number(x[1]) * (x[2] === "rem" ? 16 : 1));
+    return Math.max(...nums);
+  };
+  const [micro, small, body, lead, title, display, hero] = ["micro", "small", "body", "lead", "title", "display", "hero"].map(tok);
+  assert.ok(micro < small && small < body && body < lead && lead < title && title < display && display <= hero, "scale must strictly climb");
+  assert.ok(display / body >= 1.8, "display type must clear body by 1.8x (" + body + "px to " + display + "px)");
 });

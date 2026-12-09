@@ -13,7 +13,7 @@ per-screen limits; the tokens below live in `src/styles.css` `:root`.
   face never appears outside data.
 - Thai, Chinese, Korean and Japanese replace the family for their locale (IBM Plex Sans Thai,
   Noto Sans SC/KR/JP). They substitute; they never add a family. Thai faces are non-looped.
-- Sizes come only from `--fs-micro` 11 · `--fs-small` 13 · `--fs-body` 16 · `--fs-lead` 24 ·
+- Sizes come only from `--fs-micro` 11 · `--fs-small` 13 · `--fs-body` 16 · `--fs-lead` 20 · `--fs-title` 28 ·
   `--fs-display` · `--fs-hero`. A literal `font-size` fails `test/design-tokens.test.mjs`.
 
 ## Colour
