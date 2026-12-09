@@ -138,6 +138,57 @@
   --spider-thumb: var(--text);
   --spider-accent: var(--accent-amber-text);
   --pillar-lift: 0%;
+
+  /* Type: the only sizes the site uses. A literal font-size anywhere else
+     fails test/design-tokens.test.mjs. Steps are ~1.5× between levels. */
+  --fs-micro: 0.6875rem;                    /* 11px  labels, ticks, eyebrows */
+  --fs-small: 0.8125rem;                    /* 13px  dense data, captions */
+  --fs-body: 1rem;                          /* 16px  prose, controls */
+  --fs-lead: 1.5rem;                        /* 24px  section heads */
+  --fs-display: clamp(2rem, 5vw, 3.5rem);   /* page title, one per page */
+  --fs-hero: clamp(2.5rem, 7vw, 6rem);      /* home headline, hero numerals */
+
+  /* Motion: 300ms is the ceiling for anything that is not a live loop. */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 300ms;
+
+  /* Layers: a named ladder, never a literal. */
+  --z-raised: 1;
+  --z-sticky: 10;
+  --z-masthead: 20;
+  --z-drawer: 30;
+  --z-modal-backdrop: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-tooltip: 70;
+  --z-skip-link: 80;
+
+  /* Ink and cream steps, so alpha shades are tokens, not forked literals. */
+  --ink-03: color-mix(in srgb, var(--text) 3%, transparent);
+  --ink-05: color-mix(in srgb, var(--text) 5%, transparent);
+  --ink-08: color-mix(in srgb, var(--text) 8%, transparent);
+  --ink-12: color-mix(in srgb, var(--text) 12%, transparent);
+  --ink-20: color-mix(in srgb, var(--text) 20%, transparent);
+  --ink-40: color-mix(in srgb, var(--text) 40%, transparent);
+  --ink-70: color-mix(in srgb, var(--text) 70%, transparent);
+  --ink-90: color-mix(in srgb, var(--text) 90%, transparent);
+  --cream-08: color-mix(in srgb, var(--text-inverse) 8%, transparent);
+  --cream-20: color-mix(in srgb, var(--text-inverse) 20%, transparent);
+  --cream-50: color-mix(in srgb, var(--text-inverse) 50%, transparent);
+  --cream-70: color-mix(in srgb, var(--text-inverse) 70%, transparent);
+  --cream-94: color-mix(in srgb, var(--text-inverse) 94%, transparent);
+  --white: #fff;
+
+  /* Spacing: one 4px scale. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
 }
 
 * {
