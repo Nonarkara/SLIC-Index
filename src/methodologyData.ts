@@ -998,7 +998,7 @@ const coreMethodologyContent: Record<CoreLocale, MethodologyData> = {
           formula: officialSlicFormula,
           role: "Published score",
           explanation:
-            "This is the only public scoring engine: fixed weights, winsorized normalization, weighted pillar means, weighted AMPI across pillars, and an explicit coverage penalty.",
+            "This is the one engine behind the published score: fixed weights, winsorized normalization, weighted pillar means, weighted AMPI across pillars, and an explicit coverage penalty.",
         },
         {
           id: "diagnostics",

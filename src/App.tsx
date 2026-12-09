@@ -3,7 +3,7 @@ import SiteMasthead from "./SiteMasthead";
 import { localeLabels } from "./siteCopy";
 import type { Locale, SitePath } from "./types";
 import { trackVisitor } from "./firstPartyTraffic";
-import { detectLocale, localeMap } from "./locale";
+import { detectLocale, localeMap, saveLocale } from "./locale";
 import { applyWebFonts } from "./webFonts";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -108,6 +108,21 @@ function resolvePath(pathname: string): SitePath {
 
   return "/";
 }
+
+/** A path that matches no route. Home is "/" (and "/index.html"); everything
+ *  else that falls through to "/" is a page that does not exist. */
+function isUnknownPath(pathname: string, route: SitePath): boolean {
+  const bare = stripBase(pathname).replace(/\/+$/, "");
+  return route === "/" && bare !== "" && bare !== "/index.html";
+}
+
+const notFoundCopy: Record<Locale, { title: string; body: string; home: string }> = {
+  en: { title: "Page not found", body: "No page lives at this address.", home: "Go to the SLIC Index home page" },
+  th: { title: "ไม่พบหน้านี้", body: "ไม่มีหน้าใดอยู่ที่ที่อยู่นี้", home: "ไปที่หน้าแรกของ SLIC Index" },
+  zh: { title: "未找到页面", body: "此地址没有页面。", home: "前往 SLIC 指数首页" },
+  ko: { title: "페이지를 찾을 수 없습니다", body: "이 주소에는 페이지가 없습니다.", home: "SLIC 지수 홈으로 가기" },
+  ja: { title: "ページが見つかりません", body: "このアドレスにはページがありません。", home: "SLIC Index のホームへ" },
+};
 
 /** Prepend the base to a bare app path for pushState. */
 function withBase(path: string): string {
@@ -363,7 +378,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    window.localStorage.setItem("slic-locale", locale);
+    saveLocale(locale);
     document.documentElement.lang = localeMap[locale];
     // The reader's script follows their locale: a Thai reader gets the Thai
     // face now, not on a later visit. The boot script already chose it for
@@ -393,7 +408,14 @@ export default function App() {
       "/": { en: "Build Your City Ranking", th: "สร้างอันดับเมืองของคุณ", zh: "构建你的城市排名", ko: "나만의 도시 순위 만들기", ja: "あなたの都市ランキングを作る" },
     };
 
-    const routeTitle = routeTitles[route]?.[locale] ?? routeTitles["/"][locale];
+    const unknown = isUnknownPath(pathname, route);
+    upsertHeadTag(
+      'meta[name="robots"]',
+      () => Object.assign(document.createElement("meta"), { name: "robots" }),
+      "content",
+      unknown ? "noindex" : "index, follow",
+    );
+    const routeTitle = unknown ? notFoundCopy[locale].title : routeTitles[route]?.[locale] ?? routeTitles["/"][locale];
     const title = `${routeTitle} · ${localeTitlePrefix}`;
     document.title = title;
     syncRouteMeta(title, `${SITE_ORIGIN}${canonicalPath(pathname, route)}`);
@@ -459,6 +481,16 @@ export default function App() {
             <MapPage onNavigate={navigate} locale={locale} />
           ) : route === "/city" ? (
             <CityScorecardPage onNavigate={navigate} locale={locale} />
+          ) : isUnknownPath(pathname, route) ? (
+            <section className="route-loading section">
+              <div className="route-loading-card">
+                <h1>{notFoundCopy[locale].title}</h1>
+                <p>{notFoundCopy[locale].body}</p>
+                <a href={withBase("/")} onClick={(event) => { event.preventDefault(); navigate("/"); }}>
+                  {notFoundCopy[locale].home}
+                </a>
+              </div>
+            </section>
           ) : (
             <HomePage onNavigate={navigate} locale={locale} />
           )}

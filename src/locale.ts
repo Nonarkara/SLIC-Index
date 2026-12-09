@@ -29,7 +29,7 @@ export function isLocale(value: unknown): value is Locale {
 export function detectLocale(): Locale {
   if (typeof window === "undefined") return "en";
 
-  const saved = window.localStorage.getItem("slic-locale");
+  const saved = readSavedLocale();
   if (isLocale(saved)) return saved;
 
   const candidates = [navigator.language, ...navigator.languages]
@@ -42,4 +42,22 @@ export function detectLocale(): Locale {
   if (candidates.some((c) => c.startsWith("ja"))) return "ja";
 
   return "en";
+}
+
+/* Storage can throw (Safari private mode, blocked cookies, sandboxed iframes).
+   A reader whose browser refuses storage still gets a page in their language. */
+function readSavedLocale(): string | null {
+  try {
+    return window.localStorage.getItem("slic-locale");
+  } catch {
+    return null;
+  }
+}
+
+export function saveLocale(locale: Locale): void {
+  try {
+    window.localStorage.setItem("slic-locale", locale);
+  } catch {
+    // ponytail: the choice is not remembered across visits; nothing else breaks.
+  }
 }
