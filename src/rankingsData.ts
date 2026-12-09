@@ -718,7 +718,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "High-systems, high-street-life benchmark aligned with earlier SLIC discussion.",
-    sentimentEmojis: ["🍜", "🚇", "🏯", "🌿", "😊"],
     metrics: {
       pppIncomePerHead: 36800,
       graduateHousingShare: 28,
@@ -748,7 +747,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "User anchor for second-city infrastructure quality, coastal livability, and economic competence.",
-    sentimentEmojis: ["🌊", "🐟", "🏖️", "🚢", "😌"],
     metrics: {
       pppIncomePerHead: 34100,
       graduateHousingShare: 26,
@@ -778,7 +776,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "User anchor and strong challenger city for innovation, access, and livability balance.",
-    sentimentEmojis: ["🍜", "🚶", "🌸", "💡", "😄"],
     metrics: {
       pppIncomePerHead: 31900,
       graduateHousingShare: 25,
@@ -808,7 +805,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "User anchor and regional benchmark for hospitality, economic dynamism, and affordability-pressure tradeoffs.",
-    sentimentEmojis: ["🍛", "🛕", "🌙", "🛺", "🥰"],
     metrics: {
       pppIncomePerHead: 24300,
       graduateHousingShare: 22,
@@ -838,7 +834,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "provisional",
     cityType: "primary",
     inclusionRationale: "Included as a necessary Southeast Asian benchmark for scale, competitiveness, and infrastructure-pressure tradeoffs.",
-    sentimentEmojis: ["🏙️", "🚦", "💼", "🌧️", "😤"],
     metrics: {
       pppIncomePerHead: 18500,
       graduateHousingShare: 30,
@@ -868,7 +863,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "User anchor for lifestyle quality, hospitality, and island-scale livability.",
-    sentimentEmojis: ["🏝️", "🌋", "🍊", "🐴", "😎"],
     metrics: {
       pppIncomePerHead: 29400,
       graduateHousingShare: 24,
@@ -898,7 +892,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "User anchor for semiconductor economy, cultural texture, and secondary-city livability.",
-    sentimentEmojis: ["🍜", "🏛️", "💻", "🎨", "😋"],
     metrics: {
       pppIncomePerHead: 22800,
       graduateHousingShare: 24,
@@ -928,7 +921,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "provisional",
     cityType: "primary",
     inclusionRationale: "Included as a metro-core test case for whether a well-serviced district can sustain a broader livability argument.",
-    sentimentEmojis: ["🏢", "☕", "🚕", "🌴", "🙂"],
     metrics: {
       pppIncomePerHead: 20800,
       graduateHousingShare: 34,
@@ -958,7 +950,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "Harbor-city comparator with strong place-making and manageable scale.",
-    sentimentEmojis: ["⚓", "🌅", "🎨", "🚄", "😊"],
     metrics: {
       pppIncomePerHead: 29700,
       graduateHousingShare: 23,
@@ -988,7 +979,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "provisional",
     cityType: "primary",
     inclusionRationale: "Economic gravity benchmark included to test how mega-city capability meets affordability pressure.",
-    sentimentEmojis: ["🏙️", "💹", "🚄", "🌃", "😤"],
     metrics: {
       pppIncomePerHead: 27500,
       graduateHousingShare: 35,
@@ -1018,7 +1008,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "provisional",
     cityType: "primary",
     inclusionRationale: "Included as a necessary East Asian benchmark for innovation, productive economic power, and high-pressure urban modernity.",
-    sentimentEmojis: ["💻", "🏗️", "🚄", "📦", "⚡"],
     metrics: {
       pppIncomePerHead: 31200,
       graduateHousingShare: 37,
@@ -1048,7 +1037,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "provisional",
     cityType: "secondary",
     inclusionRationale: "Secondary East Asian challenger included for industrial relevance, port-city utility, and relief from capital-city prestige bias.",
-    sentimentEmojis: ["⚓", "🏭", "🚇", "🌆", "🙂"],
     metrics: {
       pppIncomePerHead: 26400,
       graduateHousingShare: 30,
@@ -1078,7 +1066,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "provisional",
     cityType: "secondary",
     inclusionRationale: "Port-city comparator with strong metropolitan access and public-space quality.",
-    sentimentEmojis: ["⚓", "🌸", "🎡", "🍜", "😌"],
     metrics: {
       pppIncomePerHead: 32400,
       graduateHousingShare: 31,
@@ -1108,7 +1095,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Primary Oceanian benchmark for human-capital quality, openness, and cost pressure.",
-    sentimentEmojis: ["🌿", "⛵", "🏔️", "☕", "😊"],
     metrics: {
       pppIncomePerHead: 30200,
       graduateHousingShare: 42,
@@ -1138,7 +1124,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Global financial and cultural capital; benchmark for maximum growth-pressure tradeoff.",
-    sentimentEmojis: ["🗽", "💰", "🎭", "🏙️", "⚡"],
     metrics: {
       pppIncomePerHead: 62500,
       graduateHousingShare: 58,
@@ -1160,7 +1145,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Global VC and startup epicenter; highest creative output per capita but extreme cost pressure.",
-    sentimentEmojis: ["🌉", "💻", "🏔️", "🌫️", "🚀"],
     metrics: {
       pppIncomePerHead: 68000,
       graduateHousingShare: 65,
@@ -1182,7 +1166,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "European financial and cultural capital; benchmark for high-capability cities with extreme housing cost.",
-    sentimentEmojis: ["🇬🇧", "💂", "🎭", "🏛️", "☂️"],
     metrics: {
       pppIncomePerHead: 44600,
       graduateHousingShare: 52,
@@ -1204,7 +1187,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "European creative capital; benchmark for high-community, high-creative with moderate growth pressure.",
-    sentimentEmojis: ["🎨", "🎵", "🍺", "🌳", "💡"],
     metrics: {
       pppIncomePerHead: 34800,
       graduateHousingShare: 30,
@@ -1226,7 +1208,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "World's largest metro by GDP; benchmark for extreme viability with high working-pressure.",
-    sentimentEmojis: ["🗼", "🚅", "🍣", "🌸", "🏙️"],
     metrics: {
       pppIncomePerHead: 38200,
       graduateHousingShare: 32,
@@ -1248,7 +1229,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Korean capital; benchmark for extreme education investment and creative output vs social-pressure costs.",
-    sentimentEmojis: ["🇰🇷", "📱", "🎶", "🏙️", "⚡"],
     metrics: {
       pppIncomePerHead: 35600,
       graduateHousingShare: 48,
@@ -1270,7 +1250,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Global finance hub; benchmark for extreme housing costs vs infrastructure quality.",
-    sentimentEmojis: ["🏙️", "💹", "🚢", "🌃", "💰"],
     metrics: {
       pppIncomePerHead: 48800,
       graduateHousingShare: 72,
@@ -1292,7 +1271,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Mediterranean benchmark for strong community life and cultural magnetism.",
-    sentimentEmojis: ["🏖️", "🎨", "⚽", "🍷", "🌴"],
     metrics: {
       pppIncomePerHead: 30200,
       graduateHousingShare: 34,
@@ -1314,7 +1292,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "European lifestyle and startup magnet; benchmark for affordability-shift and creative pull.",
-    sentimentEmojis: ["🌊", "☀️", "🎵", "🏛️", "🛹"],
     metrics: {
       pppIncomePerHead: 26800,
       graduateHousingShare: 32,
@@ -1336,7 +1313,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Nordic welfare-state benchmark; tests whether safety nets become comfort traps when affordability, light, and ambition are measured.",
-    sentimentEmojis: ["👑", "💻", "🌧️", "💸", "❄️"],
     metrics: {
       pppIncomePerHead: 36400,
       graduateHousingShare: 36,
@@ -1358,7 +1334,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Transcontinental mega-city; benchmark for cultural depth vs political-economic volatility.",
-    sentimentEmojis: ["🕌", "🌊", "🍽️", "🏛️", "🌉"],
     metrics: {
       pppIncomePerHead: 22400,
       graduateHousingShare: 28,
@@ -1380,7 +1355,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Central European benchmark for high community and affordability with moderate growth.",
-    sentimentEmojis: ["🏰", "🍺", "🎭", "🌉", "😊"],
     metrics: {
       pppIncomePerHead: 30600,
       graduateHousingShare: 26,
@@ -1402,7 +1376,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Texas business hub; benchmark for low-tax growth model with strong affordability.",
-    sentimentEmojis: ["🤠", "💼", "🏗️", "🛢️", "🌵"],
     metrics: {
       pppIncomePerHead: 48200,
       graduateHousingShare: 22,
@@ -1424,7 +1397,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Florida finance and lifestyle hub; benchmark for tax-advantaged growth with climate risk.",
-    sentimentEmojis: ["🌴", "🏖️", "💰", "🌊", "🎵"],
     metrics: {
       pppIncomePerHead: 44800,
       graduateHousingShare: 38,
@@ -1446,7 +1418,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Japan's commercial capital; benchmark for high viability with stronger community texture than Tokyo.",
-    sentimentEmojis: ["🍜", "🎭", "🏯", "😄", "🌊"],
     metrics: {
       pppIncomePerHead: 34200,
       graduateHousingShare: 26,
@@ -1468,7 +1439,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Chinese capital; benchmark for high capability and research output vs civic and environmental costs.",
-    sentimentEmojis: ["🏛️", "🎓", "🌫️", "🏰", "📚"],
     metrics: {
       pppIncomePerHead: 28200,
       graduateHousingShare: 42,
@@ -1490,7 +1460,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "India's financial capital; benchmark for extreme growth energy with infrastructure and inequality gaps.",
-    sentimentEmojis: ["🎬", "💰", "🌊", "🏗️", "⚡"],
     metrics: {
       pppIncomePerHead: 14800,
       graduateHousingShare: 45,
@@ -1512,7 +1481,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Vietnam's commercial capital; benchmark for fast-growth affordability with infrastructure gaps.",
-    sentimentEmojis: ["🏍️", "🍜", "☕", "🏗️", "⚡"],
     metrics: {
       pppIncomePerHead: 12400,
       graduateHousingShare: 18,
@@ -1534,7 +1502,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Africa's largest economy hub; benchmark for creative explosion with infrastructure gaps.",
-    sentimentEmojis: ["🌍", "🎵", "🏗️", "⚡", "💪"],
     metrics: {
       pppIncomePerHead: 6800,
       graduateHousingShare: 32,
@@ -1559,7 +1526,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "America's fastest-growing knowledge city; proof that innovation doesn't require coastal prices or coastal politics.",
-    sentimentEmojis: ["🎓", "🌲", "💻", "🏠", "😊"],
     metrics: {
       pppIncomePerHead: 48000,
       graduateHousingShare: 42,
@@ -1581,7 +1547,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Extreme wealth-livability stress test; reveals how affordability erodes life quality when everything else is excellent.",
-    sentimentEmojis: ["⛰️", "💎", "🚂", "🏦", "😶"],
     metrics: {
       pppIncomePerHead: 52000,
       graduateHousingShare: 44,
@@ -1603,7 +1568,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Benchmark city-state for top-down governance. Infrastructure is world-class, but conformity and low tolerance suppress the creative capacity that makes a city truly livable.",
-    sentimentEmojis: ["🏙️", "🌳", "🚇", "💰", "😐"],
     metrics: {
       pppIncomePerHead: 62000,
       graduateHousingShare: 42,
@@ -1625,7 +1589,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Perennial 'most livable' in legacy indices; SLIC uses it to expose affordability and creative stagnation.",
-    sentimentEmojis: ["☕", "🏛️", "🎶", "🏠", "😌"],
     metrics: {
       pppIncomePerHead: 38200,
       graduateHousingShare: 38,
@@ -1647,7 +1610,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Global cultural benchmark revealing how prestige and creative heritage coexist with severe affordability failure.",
-    sentimentEmojis: ["🥐", "🎨", "🚇", "📜", "😤"],
     metrics: {
       pppIncomePerHead: 34800,
       graduateHousingShare: 42,
@@ -1669,7 +1631,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Nordic welfare-state benchmark; reveals how safety nets can become comfort traps when affordability, light, and ambition are measured.",
-    sentimentEmojis: ["🚲", "🌧️", "💸", "🕯️", "😶"],
     metrics: {
       pppIncomePerHead: 40200,
       graduateHousingShare: 42,
@@ -1691,7 +1652,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Extreme cost benchmark; shows how a city can be 'safe and clean' yet utterly unlivable for anyone without institutional salary.",
-    sentimentEmojis: ["🏔️", "💎", "🏛️", "💰", "😶"],
     metrics: {
       pppIncomePerHead: 54000,
       graduateHousingShare: 44,
@@ -1713,7 +1673,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Extreme Nordic cost benchmark; tests whether oil-funded safety nets compensate for darkness, cost, and social isolation.",
-    sentimentEmojis: ["🌑", "💰", "🏔️", "🍺", "😐"],
     metrics: {
       pppIncomePerHead: 46000,
       graduateHousingShare: 42,
@@ -1735,7 +1694,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Progressive European benchmark that tests whether social openness survives housing unaffordability.",
-    sentimentEmojis: ["🚲", "🌷", "🏠", "🌈", "😰"],
     metrics: {
       pppIncomePerHead: 38000,
       graduateHousingShare: 40,
@@ -1757,7 +1715,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "Proof that second cities in high-quality countries deliver better daily life than their famous siblings.",
-    sentimentEmojis: ["🎓", "🏔️", "🍷", "🎨", "😊"],
     metrics: {
       pppIncomePerHead: 34500,
       graduateHousingShare: 36,
@@ -1779,7 +1736,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "European creative-class magnet showing how heritage and affordability coexist before gentrification arrives.",
-    sentimentEmojis: ["🍷", "🌉", "🏗️", "🎶", "😋"],
     metrics: {
       pppIncomePerHead: 22800,
       graduateHousingShare: 30,
@@ -1801,7 +1757,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "Under-indexed European city showing youth, affordability, and quality of life outside capital cities.",
-    sentimentEmojis: ["⛪", "💻", "🌊", "🍳", "😄"],
     metrics: {
       pppIncomePerHead: 20200,
       graduateHousingShare: 32,
@@ -1823,7 +1778,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "Global benchmark for digital governance; proof that small-state innovation creates outsized livability.",
-    sentimentEmojis: ["💻", "🏰", "🧖", "🌲", "😎"],
     metrics: {
       pppIncomePerHead: 28600,
       graduateHousingShare: 34,
@@ -1845,7 +1799,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "Central European challenger showing how tech economy and heritage coexist with affordability.",
-    sentimentEmojis: ["🏰", "💻", "🍺", "📚", "😊"],
     metrics: {
       pppIncomePerHead: 26400,
       graduateHousingShare: 36,
@@ -1867,7 +1820,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Tests whether lifestyle quality compensates for democratic erosion — a question SLIC takes seriously.",
-    sentimentEmojis: ["♨️", "🌉", "🍷", "🎭", "🤔"],
     metrics: {
       pppIncomePerHead: 24200,
       graduateHousingShare: 34,
@@ -1889,7 +1841,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "North America's best-case for creative affordability; cultural richness without New York prices.",
-    sentimentEmojis: ["🎭", "🥯", "❄️", "🎵", "😊"],
     metrics: {
       pppIncomePerHead: 36200,
       graduateHousingShare: 38,
@@ -1911,7 +1862,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "Best American example of post-industrial reinvention without pricing out the existing community.",
-    sentimentEmojis: ["🌉", "🤖", "🏈", "🥟", "😤"],
     metrics: {
       pppIncomePerHead: 42000,
       graduateHousingShare: 34,
@@ -1933,7 +1883,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "Global benchmark for remote-work livability; secondary cities attracting global talent through affordability and culture.",
-    sentimentEmojis: ["☕", "🏯", "💻", "🌿", "😊"],
     metrics: {
       pppIncomePerHead: 14200,
       graduateHousingShare: 22,
@@ -1955,7 +1904,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "Southeast Asia's strongest case for small-city livability.",
-    sentimentEmojis: ["🐱", "🌴", "🍜", "🦎", "😄"],
     metrics: {
       pppIncomePerHead: 18600,
       graduateHousingShare: 26,
@@ -1977,7 +1925,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Latin America's governance benchmark showing what's possible when a developing economy prioritizes institutions.",
-    sentimentEmojis: ["🏔️", "🍷", "🚇", "📊", "😐"],
     metrics: {
       pppIncomePerHead: 22600,
       graduateHousingShare: 32,
@@ -1999,7 +1946,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "Latin America's best case for democratic stability and social progressivism.",
-    sentimentEmojis: ["🌊", "🧉", "🏛️", "🌈", "😌"],
     metrics: {
       pppIncomePerHead: 19800,
       graduateHousingShare: 30,
@@ -2021,7 +1967,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "Global benchmark for urban transformation; tests whether infrastructure investment permanently changes livability.",
-    sentimentEmojis: ["🚡", "🌺", "🎨", "☕", "💪"],
     metrics: {
       pppIncomePerHead: 14600,
       graduateHousingShare: 28,
@@ -2043,7 +1988,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "Global urban planning benchmark; design-led infrastructure creates lasting livability dividends.",
-    sentimentEmojis: ["🚌", "🌳", "🇧🇷", "♻️", "😊"],
     metrics: {
       pppIncomePerHead: 18200,
       graduateHousingShare: 30,
@@ -2065,7 +2009,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "Africa's most dramatic urban transformation; challenges every assumption about 'developing world' cities.",
-    sentimentEmojis: ["🌿", "🧹", "🏔️", "☕", "💪"],
     metrics: {
       pppIncomePerHead: 5800,
       graduateHousingShare: 24,
@@ -2087,7 +2030,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Africa's most visible city; tests how beauty and creative culture score against infrastructure and equality.",
-    sentimentEmojis: ["⛰️", "🌊", "🎨", "⚡", "🤔"],
     metrics: {
       pppIncomePerHead: 16200,
       graduateHousingShare: 28,
@@ -2109,7 +2051,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "Africa's most important tech city; benchmark for digital innovation running ahead of physical infrastructure.",
-    sentimentEmojis: ["📱", "🦁", "💻", "🚗", "💪"],
     metrics: {
       pppIncomePerHead: 8400,
       graduateHousingShare: 26,
@@ -2131,7 +2072,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "Japan's best affordable-livability proposition, tempered by aging demographics and economic stagnation.",
-    sentimentEmojis: ["🍜", "❄️", "🍺", "🏔️", "😊"],
     metrics: {
       pppIncomePerHead: 28800,
       graduateHousingShare: 26,
@@ -2153,7 +2093,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "secondary",
     inclusionRationale: "Taiwan's second-city livability benchmark; national system quality translates outside the capital.",
-    sentimentEmojis: ["🧋", "🏛️", "🌤️", "🛵", "😊"],
     metrics: {
       pppIncomePerHead: 32400,
       graduateHousingShare: 26,
@@ -2175,7 +2114,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     manifestStatus: "locked",
     cityType: "primary",
     inclusionRationale: "India's tech economy benchmark; innovation growth outrunning infrastructure and ecology.",
-    sentimentEmojis: ["💻", "🚗", "☕", "🌳", "😤"],
     metrics: {
       pppIncomePerHead: 14800,
       graduateHousingShare: 34,
@@ -2185,14 +2123,6 @@ const topCityOverrides: Record<string, CityOverride> = {
     },
   },
 };
-
-function hashValue(input: string): number {
-  let hash = 0;
-  for (let index = 0; index < input.length; index += 1) {
-    hash = (hash * 31 + input.charCodeAt(index)) % 2147483647;
-  }
-  return hash;
-}
 
 
 function clamp(value: number, min: number, max: number): number {
@@ -2379,24 +2309,7 @@ function generatedTagline(row: CityUniverseRow): string {
   return "A major urban benchmark tested against cost, pressure, and human possibility.";
 }
 
-const regionEmojiPools: Record<string, string[]> = {
-  "Southeast Asia": ["🍜", "🛕", "🌴", "🛺", "🌙", "🏖️", "😊", "🥰", "😋", "🌿"],
-  "East Asia": ["🚇", "🍜", "🌸", "🏯", "💡", "🎌", "😊", "😌", "🏙️", "🎎"],
-  "South Asia": ["🕌", "🍛", "🚂", "🎭", "🌺", "😤", "💪", "🏗️", "🎶", "🙏"],
-  "Western, Northern, and Southern Europe": ["🏰", "🚲", "🎭", "☕", "🌧️", "😊", "🏛️", "🌿", "🎵", "📚"],
-  "Southern/Eastern Europe and Eurasia": ["🏛️", "🍷", "☀️", "🎶", "🌊", "😌", "🏰", "🎨", "🍕", "💃"],
-  "North America": ["🏙️", "🚗", "🌮", "💻", "🏈", "😤", "🌆", "☕", "🎸", "🌳"],
-  "Latin America": ["💃", "🎶", "🌮", "⚽", "🌴", "🥰", "🎭", "🌺", "🏖️", "🎉"],
-  "Middle East": ["🕌", "☀️", "🏗️", "🌴", "✈️", "😤", "🏙️", "🍵", "🎨", "💎"],
-  Africa: ["🌍", "🎶", "☀️", "🏗️", "🌺", "💪", "🏙️", "🌴", "🎭", "🙏"],
-  Oceania: ["🌿", "⛵", "🏔️", "☀️", "🏖️", "😊", "🐨", "🌊", "☕", "🌳"],
-};
 
-function generatedSentimentEmojis(row: CityUniverseRow): string[] {
-  const pool = regionEmojiPools[row.cohort] ?? regionEmojiPools["Southeast Asia"];
-  const startIndex = hashValue(`${row.city_id}-emoji`) % (pool.length - 4);
-  return pool.slice(startIndex, startIndex + 5);
-}
 
 function generatedSignal(row: CityUniverseRow): string {
   if (row.city_type === "secondary") {
@@ -2880,7 +2793,6 @@ function cityScaffoldForRow(row: CityUniverseRow): CityOverride {
     delta: 0,
     tags: generatedTags(row, profile),
     scores: generatedScores(row, profile),
-    sentimentEmojis: generatedSentimentEmojis(row),
     manifestStatus: row.manifest_status,
     cityType: row.city_type,
     inclusionRationale: row.inclusion_rationale,

@@ -329,7 +329,7 @@ const SCORECARD_TEXT = {
     compareInSideBySide: "Compare in Side-by-Side",
     viewOnWorldMap: "View on World Map",
     shareScorecard: "Share scorecard",
-    linkCopied: "Link copied ✓",
+    linkCopied: "Link copied",
     citiesSuffix: "cities",
     coverageSuffix: "coverage",
     exploratoryField: "Exploratory field",
@@ -401,7 +401,7 @@ const SCORECARD_TEXT = {
     compareInSideBySide: "เปรียบเทียบใน Side-by-Side",
     viewOnWorldMap: "ดูบนแผนที่โลก",
     shareScorecard: "คัดลอกลิงก์",
-    linkCopied: "คัดลอกลิงก์แล้ว ✓",
+    linkCopied: "คัดลอกลิงก์แล้ว",
     citiesSuffix: "เมือง",
     coverageSuffix: "ความครอบคลุม",
     exploratoryField: "สนามทดลอง",
@@ -473,7 +473,7 @@ const SCORECARD_TEXT = {
     compareInSideBySide: "在并排对比中比较",
     viewOnWorldMap: "在世界地图上查看",
     shareScorecard: "复制链接",
-    linkCopied: "链接已复制 ✓",
+    linkCopied: "链接已复制",
     citiesSuffix: "座城市",
     coverageSuffix: "覆盖度",
     exploratoryField: "探索字段",
@@ -545,7 +545,7 @@ const SCORECARD_TEXT = {
     compareInSideBySide: "나란히 비교하기",
     viewOnWorldMap: "세계 지도에서 보기",
     shareScorecard: "링크 복사",
-    linkCopied: "링크 복사됨 ✓",
+    linkCopied: "링크 복사됨",
     citiesSuffix: "개 도시",
     coverageSuffix: "적용 범위",
     exploratoryField: "탐색 데이터",
@@ -617,7 +617,7 @@ const SCORECARD_TEXT = {
     compareInSideBySide: "並列比較で比較",
     viewOnWorldMap: "世界地図で見る",
     shareScorecard: "リンクをコピー",
-    linkCopied: "リンクをコピーしました ✓",
+    linkCopied: "リンクをコピーしました",
     citiesSuffix: "都市",
     coverageSuffix: "カバレッジ",
     exploratoryField: "探索的データ",
@@ -1911,7 +1911,7 @@ export default function CityScorecardPage({
 
       {copied && (
         <div className="scorecard-toast" role="alert" aria-live="polite">
-          {locale === "th" ? "คัดลอกลิงก์ไปยังคลิปบอร์ดแล้ว ✓" : locale === "zh" ? "评分卡链接已复制到剪贴板 ✓" : locale === "ko" ? "스코어카드 링크가 클립보드에 복사되었습니다 ✓" : locale === "ja" ? "スコアカードのリンクをクリップボードにコピーしました ✓" : "Scorecard link copied to clipboard ✓"}
+          {locale === "th" ? "คัดลอกลิงก์ไปยังคลิปบอร์ดแล้ว" : locale === "zh" ? "评分卡链接已复制到剪贴板" : locale === "ko" ? "스코어카드 링크가 클립보드에 복사되었습니다" : locale === "ja" ? "スコアカードのリンクをクリップボードにコピーしました" : "Scorecard link copied to clipboard"}
         </div>
       )}
 

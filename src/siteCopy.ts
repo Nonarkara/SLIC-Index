@@ -20,7 +20,7 @@ const siteCopy = {
       ideas: "Steal This Idea",
       essay: "Essay",
       compare: "Compare",
-      history: "The Journey",
+      history: "History",
       timeMachine: "V2 Archive",
       map: "Map",
       sideBySide: "Side by Side",

@@ -37,7 +37,7 @@ const BASELINE = {
   dropShadow: 0,
   textShadow: 0,
   inlineStyle: 73,
-  emoji: 412,
+  emoji: 0,
   looseGrid: 27,
 };
 

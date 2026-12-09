@@ -81,7 +81,6 @@ export interface FullRankedCity extends RankedCity {
   accentHex?: string;
   accentSoftHex?: string;
   accentLabel?: string;
-  sentimentEmojis?: string[];
 }
 
 export interface MethodologyReference {
