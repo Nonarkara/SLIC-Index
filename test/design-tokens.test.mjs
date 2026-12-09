@@ -160,3 +160,23 @@ test("design-token ratchet: no slop count may grow", () => {
   assert.equal(failures.length, 0,
     "A design-token count grew. Use the tokens in src/styles.css :root instead of a literal.\n  " + failures.join("\n  "));
 });
+
+// A transition list edited by hand (or by script) can leave a fragment such as
+// ", 1, 0.3, 1)" behind; the browser then drops the whole declaration silently.
+test("every transition list parses: each top-level segment names a property", () => {
+  const bad = [];
+  for (const d of declarations("transition")) {
+    let depth = 0;
+    const segs = [""];
+    for (const ch of d.value) {
+      if (ch === "(") depth++;
+      if (ch === ")") depth--;
+      if (ch === "," && depth === 0) segs.push("");
+      else segs[segs.length - 1] += ch;
+    }
+    for (const seg of segs) {
+      if (depth !== 0 || !/^\s*(none|all|[a-z-]+)\b/.test(seg) || /^\s*\d/.test(seg)) bad.push(`styles.css:${d.line} "${seg.trim()}"`);
+    }
+  }
+  assert.deepEqual(bad, [], "malformed transition segment(s):\n  " + bad.join("\n  "));
+});

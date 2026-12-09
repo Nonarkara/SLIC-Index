@@ -6295,7 +6295,7 @@ section[id] {
   text-transform: uppercase;
   border-radius: 0;
   text-decoration: none;
-  transition: color 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), 1, 0.3, 1), background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.2s var(--ease-spring), transform 0.2s var(--ease-spring), background-color 0.2s var(--ease-spring);
   position: relative;
   overflow: hidden;
 }
@@ -9152,7 +9152,7 @@ a.metric-plate-name:hover {
   font-weight: 600;
   color: inherit;
   cursor: pointer;
-  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), 1, 0.3, 1);
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .v3-tier-chip span {
@@ -13647,7 +13647,7 @@ a.essay-reference-text:hover {
   background: rgba(18, 16, 13, 0.75);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  z-index: var(--z-modal);
+  z-index: calc(var(--z-modal) + 1);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -13661,7 +13661,7 @@ a.essay-reference-text:hover {
   background: rgba(18, 16, 13, 0.75);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  z-index: var(--z-modal);
+  z-index: calc(var(--z-modal) + 1);
   display: flex;
   align-items: flex-start;
   justify-content: center;
