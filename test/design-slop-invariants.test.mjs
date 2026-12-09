@@ -389,7 +389,9 @@ test("rule 6: the homepage has a declared type scale with real steps", () => {
     const nums = [...m[1].matchAll(/(\d+(?:\.\d+)?)(px|rem)/g)].map((x) => Number(x[1]) * (x[2] === "rem" ? 16 : 1));
     return Math.max(...nums);
   };
-  const [micro, small, body, lead, title, display, hero] = ["micro", "small", "body", "lead", "title", "display", "hero"].map(tok);
-  assert.ok(micro < small && small < body && body < lead && lead < title && title < display && display <= hero, "scale must strictly climb");
+  const [micro, small, body, lead, title, head, display, banner, hero] = ["micro", "small", "body", "lead", "title", "head", "display", "banner", "hero"].map(tok);
+  assert.ok(micro < small && small < body && body < lead && lead < title && title < head && head < display && display < banner && banner <= hero, "scale must strictly climb");
+  const headline = /\.hp-headline\s*\{[^}]*font-size:\s*var\(--fs-(\w+)\)/.exec(cssNoComments)?.[1];
+  assert.ok(["banner", "hero"].includes(headline), "the home headline must use the banner or hero size, found " + headline);
   assert.ok(display / body >= 1.8, "display type must clear body by 1.8x (" + body + "px to " + display + "px)");
 });

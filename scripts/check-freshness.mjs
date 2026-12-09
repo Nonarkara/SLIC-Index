@@ -25,10 +25,11 @@ const exempt = new Set(csv("data/verified_sources/register_exemptions.csv").map(
 const now = new Date();
 const stale = {};
 let dated = 0;
+const undated = {};
 for (const r of csv("data/verified_sources/city_inputs.csv")) {
-  if (!r.source_date || exempt.has(`${r.city_id}|${r.field}`)) continue;
+  if (exempt.has(`${r.city_id}|${r.field}`)) continue;
   const d = new Date(r.source_date);
-  if (Number.isNaN(+d)) continue;
+  if (!r.source_date || Number.isNaN(+d)) { if (r.value) undated[r.field] = (undated[r.field] ?? 0) + 1; continue; }
   dated++;
   const months = (now - d) / (30.44 * 864e5);
   const limit = limitFor(r.field);
@@ -40,5 +41,10 @@ for (const [field, rows] of Object.entries(stale).sort((a, b) => b[1].length - a
   const oldest = rows.reduce((m, x) => (x.months > m.months ? x : m));
   console.log(`  ${field}: ${rows.length} rows over ${rows[0].limit} months (oldest ${oldest.city} ${oldest.date}, ${oldest.months} months)`);
 }
-if (total && process.argv.includes("--enforce")) { console.error("FRESHNESS GATE FAILED"); process.exit(1); }
+const noDate = Object.values(undated).reduce((n, v) => n + v, 0);
+if (noDate) {
+  console.log(`undated: ${noDate} rows carry a value but no usable source_date (cannot be checked)`);
+  for (const [f, n] of Object.entries(undated).sort((x, y) => y[1] - x[1])) console.log(`  ${f}: ${n}`);
+}
+if ((total || noDate) && process.argv.includes("--enforce")) { console.error("FRESHNESS GATE FAILED"); process.exit(1); }
 console.log(total ? "warn-only: not failing the build" : "FRESHNESS GATE PASSED");
