@@ -25,6 +25,7 @@ Rules:
   - costs, safety, air, and business-activity rows must be no older than 24 months
   - healthcare, education, labour, and utility-reliability rows must be no older than 36 months
   - structural rows must be no older than 60 months, and anything older than 36 months should be treated as an `approved_proxy`
+  - `npm run check:freshness` measures this against `source_date` (warn-only for now; `--enforce` fails). First run, 2026-12-09: 957 of 4,031 dated rows exceed their limit.
 - Treat `field_source_guide.csv` and `city_source_playbook.csv` as collection guidance, not as scoring data. They tell you where to source values; they do not make the ranking publishable by themselves.
 
 Workflow:
