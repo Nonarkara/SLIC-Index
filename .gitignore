@@ -49,3 +49,13 @@ tmp/
 .env
 .env.*
 !.env.example
+
+# Local secrets and junk (hardening, Dec 2026)
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.log
+*.bak
+*.orig
+.mavis/

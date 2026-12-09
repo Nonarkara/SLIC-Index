@@ -4,3 +4,5 @@ alwaysApply: true
 ---
 
 Before designing or changing any page, component, style or chart, read `ANTI-SLOP.md` at the repo root and follow its hard limits: empty space is a decision, subtract before you add, the map comes first. Run slop-lint (tools/slop-lint.mjs in Nonarkara/palette) before calling UI work done.
+
+Then read `STYLE.md` (named choices and tokens) and the "Rules for every agent" section of `AGENTS.md`. Use the `:root` tokens in `src/styles.css`; `test/design-tokens.test.mjs` fails on any new literal font size, colour, z-index, shadow, slow transition, emoji or inline style. Run `npm run check:design` before calling UI work done.

@@ -25,3 +25,13 @@ They are **machine-enforced**, not a matter of good intentions. `npm run verify:
 **The reader pays for the pixels they can see.** A page can pass every design gate and still cost 2MB before it is useful. `npm run check:payload` measures what a reader actually pays: no image may be painted into a box from a file more than three times wider than that box, no route's first load may exceed 1,200kB, the shell may not preload a chunk over 300kB, and the font stylesheet must carry the reader's own script — the three CJK families are 1.29MB of rules, and an English reader was paying for all of them. The photographs are served as the picture the page can show (`scripts/generate-thumbnails.mjs` writes them; the original stays for the places that show a photograph large), the fonts are requested per locale before the first paint, and the 163-city dataset is reached by the routes that need it rather than by the masthead that prints its count. A corpus is fetched when the reader asks a question of it, not when they arrive at the page that mentions it. See CLAUDE.md § "The reader pays for the pixels they can see".
 
 This file is the entry point for AI agents (Grok Bot, Claude, Cursor, ChatGPT, Copilot) working in this repo. Read the README for what the project is, then CLAUDE.md for the project instructions, the design system, and the anti-slop law.
+
+## Rules for every agent, every change
+
+1. Read [STYLE.md](STYLE.md) and [ANTI-SLOP.md](ANTI-SLOP.md) before touching UI. Use the tokens in `src/styles.css` `:root`; a literal font size, colour, z-index, shadow, slow transition, emoji or inline style makes `test/design-tokens.test.mjs` fail. Its counts only go down — lower the baseline when you remove slop.
+2. Work in a git worktree off `origin/main`, one branch and one PR per change. `npm install` sets the pre-commit hook (`.githooks/pre-commit`); never bypass it with `--no-verify`.
+3. Never edit a gate to make it pass; fix the design. Never pipe a gate into `tail` or `head` without `set -o pipefail`.
+4. Data changes only through `npm run rescore && node scripts/update-csv.mjs`. Never hand-edit `src/data/publishedRankingData.json` or the CSV.
+5. Never shrink a file by more than 30% in one edit; never remove a map, chart, the spider/allocator, the ticker, the tier colours or a locale.
+6. UI PRs carry screenshots at 1440×900, 1280×800 and 390×844 and an audit by a different agent (DESIGN-PRINCIPLES Part 4). The builder is not the auditor.
+7. Done means merged, deployed (`npx wrangler pages deploy dist --project-name slic-index --branch main`) and checked on https://slic.nonarkara.org.

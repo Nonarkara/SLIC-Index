@@ -236,7 +236,7 @@ Do not "fix" these — they were examined and kept:
 ## Tech Stack
 
 - React 19 + TypeScript 5.8 + Vite 6
-- No Tailwind — custom CSS only in `src/styles.css` (12,960 lines, editorial "Monocle meets Red Dot" aesthetic)
+- No Tailwind — custom CSS only in `src/styles.css` (about 14,000 lines, editorial "Monocle meets Red Dot" aesthetic)
 - First-party visitor aggregates: Pages Worker + D1; no login. Supabase is a retired optional adapter, not imported by production.
 - Cloudflare Pages deployment (root base path `/`)
 - Cloudflare Pages Worker (`public/_worker.js`) enforces edge request boundaries, returns 400 on path-traversal attempts, returns 405 on non-GET/HEAD, masks server errors
@@ -284,7 +284,7 @@ src/
 ├── compareRankingsData.ts     # Competitor index comparison data
 ├── publicationMath.js         # Canonical scorer: pillar weights, AMPI math, metric catalog
 ├── publicTierPolicy.js        # Alpha/Beta/Gamma tier allocation rules
-├── consequenceRules.ts        # ZeroSumAllocator rule enforcement (draft/reference — not the ranking scorer)
+├── consequenceRules.ts        # Consequence rules shown on Home and Rankings (not the ranking scorer)
 ├── visitorTracking.ts         # Retired Sheets/Supabase adapter; not imported by production
 ├── firstPartyTraffic.ts       # Bounded session writes and aggregate reads from /api/traffic
 ├── locale.ts                  # The locale, decided once — the app and the font boot script share it
@@ -292,7 +292,7 @@ src/
 ├── bootFonts.ts               # Requests the right font stylesheet before the app mounts
 ├── thumbs.ts                  # The thumbnail of a picture for the box it is painted into
 ├── TrafficPage.tsx            # Historical/live worldwide reach, separate counting measures
-├── styles.css                 # Complete design system (12,960 lines, all design tokens)
+├── styles.css                 # Complete design system (~14,000 lines; tokens in :root, see STYLE.md)
 └── data/
     ├── publishedRankingData.json   # ~1.7MB — all 163 cities with per-metric sources
     ├── publicationFacts.json       # The shell's facts (163 cities, score range, date) — derived from the bundle by scripts/derive-publication-facts.mjs
@@ -392,7 +392,6 @@ npm run verify:release   # full gate — typecheck, build, test, check:publicati
 ## Cross-Agent Sync Note
 
 - Keep `src/data/publishedRankingData.json` and `public/downloads/slic-ranked-cities-v2.csv` aligned when city metrics change. After any data edit run `npm run rescore && node scripts/update-csv.mjs` to republish. rescore re-stamps the publicationManifest hashes itself, under its own sorted-key canonicalisation — do not hand-edit them.
-- `src/cityBenchmarks.ts` currently exists as draft/reference copy and is not imported by the app. Treat edits there as non-user-facing unless the component is wired back into the UI.
 
 ---
 

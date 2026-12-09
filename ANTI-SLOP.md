@@ -1,5 +1,7 @@
 # ANTI-SLOP: read this before you design or build any screen
 
+The named choices this site keeps (fonts, tier colours, radius 0) are in [STYLE.md](STYLE.md); the tokens they rely on are in `src/styles.css` `:root`, and `test/design-tokens.test.mjs` stops any slop count from growing.
+
 These are Dr Non's hard rules against AI design slop, and they apply to every agent (Grok Bot, Claude, Cursor, ChatGPT, Copilot) and every person. They sit on top of the house design system (Palette). If a rule here conflicts with a habit of your model, this file wins.
 
 ## The principle: empty space is a decision, and subtract before you add
@@ -29,7 +31,7 @@ The measured examples come from the study below. "Slop" means the median slop or
 | 13 | A hero with no data | **No hero over half the screen** unless it *is* the map or the number. | 18% of slop apps. |
 | 14 | Attention bleed & scroll waste (diluted density) | **Every scroll must deliver immediate signal.** No far-apart text islands floating across dead vertical space. Repetitive boilerplate labels inside repeated cards are banned (subtract them). Card grids on mobile must be dense and proportional (e.g. 2-column or high-density field rows, never single-column stretched monoliths that waste screen height). | Slop apps spread sparse text over 15,000px of scrolling. Clean apps group arguments tightly and keep data within 1–2 scrolls. |
 
-The earlier rules still apply: boxes fit their content, the composition balances, banned slop fonts are out (this site uses Source Serif 4 for display, Source Sans 3 for body, JetBrains Mono for data, and IBM Plex Sans Thai / Noto Sans SC / Noto Sans KR / Noto Sans JP for the other four locales), there's one accent colour that means something, something on the page clearly wins, there's no filler copy, and there are no fake or placeholder numbers.
+The earlier rules still apply: boxes fit their content, the composition balances, banned slop fonts are out (this site uses Jost for display, Source Sans 3 for body, JetBrains Mono for data, and IBM Plex Sans Thai / Noto Sans SC / Noto Sans KR / Noto Sans JP for the other four locales), there's one accent colour that means something, something on the page clearly wins, there's no filler copy, and there are no fake or placeholder numbers.
 
 ## Density and the scroll-reward law: the page does not bleed attention
 

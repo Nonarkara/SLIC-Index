@@ -48,7 +48,9 @@
     "evidence:seed": "node scripts/seed-register-coverage.mjs --apply",
     "evidence:reconcile": "node scripts/reconcile-publication-to-register.mjs --apply",
     "check:register-coverage": "node scripts/check-register-coverage.mjs",
-    "check:evidence": "node scripts/build-inclusion-evidence.mjs --check && node scripts/reconcile-publication-to-register.mjs --check && node scripts/check-register-coverage.mjs"
+    "check:evidence": "node scripts/build-inclusion-evidence.mjs --check && node scripts/reconcile-publication-to-register.mjs --check && node scripts/check-register-coverage.mjs",
+    "check:design": "node --test test/design-tokens.test.mjs test/design-slop-invariants.test.mjs test/system-integrity.test.mjs test/accessibility-invariants.test.mjs && npm run check:layout && npm run check:spatial:fast",
+    "prepare": "git config core.hooksPath .githooks || true"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.0",

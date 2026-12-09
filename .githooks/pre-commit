@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Fast local gate: secrets, personal contacts, design slop. Full gates run in CI.
+set -euo pipefail
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+staged=$(git diff --cached --name-only --diff-filter=ACMR)
+[ -z "$staged" ] && exit 0
+
+# 1. Secrets in what is about to be committed.
+if command -v gitleaks >/dev/null; then
+  gitleaks protect --staged --no-banner --redact
+elif git diff --cached -U0 | grep -E '^\+' | grep -qE 'sk-[A-Za-z0-9]{20}|AIza[0-9A-Za-z_-]{30}|ghp_[A-Za-z0-9]{30}|xox[bpas]-[A-Za-z0-9-]{10}|BEGIN [A-Z ]*PRIVATE KEY'; then
+  echo "pre-commit: a staged line looks like a secret. Move it to an environment variable." >&2; exit 1
+fi
+
+# 2. Personal contacts, on the staged copies only.
+tmp=$(mktemp -d); trap 'rm -rf "$tmp"' EXIT
+git checkout-index --prefix="$tmp/" -- $staged 2>/dev/null || true
+python3 scripts/check-personal-contacts.py "$tmp" >/dev/null || { python3 scripts/check-personal-contacts.py "$tmp" >&2; exit 1; }
+
+# 3. Design slop and the substrate gates (seconds, no browser).
+if echo "$staged" | grep -qE '^(src/|test/|public/.*\.(css|html)$)'; then
+  node --test test/design-tokens.test.mjs test/design-slop-invariants.test.mjs \
+    test/system-integrity.test.mjs test/accessibility-invariants.test.mjs >/tmp/slic-precommit.$$ 2>&1 \
+    || { grep -vE '^(ℹ|▶|✔)' /tmp/slic-precommit.$$ | head -60 >&2; rm -f /tmp/slic-precommit.$$; exit 1; }
+  rm -f /tmp/slic-precommit.$$
+fi
+
+# 4. Published data must stay consistent with itself.
+if echo "$staged" | grep -qE '^(src/data/|public/downloads/)'; then
+  npm run -s check:publication && npm run -s check:csv
+fi
