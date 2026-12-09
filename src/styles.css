@@ -3446,6 +3446,9 @@ section[id] {
   display: grid;
   gap: 0.75rem;
   align-content: start;
+}
+
+.partner-card:not(.paper-card) {
   padding-top: var(--space-4);
   border-top: 1px solid var(--border);
 }
