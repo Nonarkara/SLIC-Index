@@ -38,7 +38,7 @@ const BASELINE = {
   textShadow: 0,
   inlineStyle: 73,
   emoji: 0,
-  looseGrid: 27,
+  looseGrid: 0,
 };
 
 const css = fs.readFileSync(path.join(SRC, "styles.css"), "utf8");
