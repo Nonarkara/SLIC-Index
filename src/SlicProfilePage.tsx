@@ -19,7 +19,7 @@ function navigateLink(
 
 function PartnerCardView({ card }: { card: PartnerCard }) {
   return (
-    <article className="paper-card partner-card">
+    <article className="partner-card">
       {card.logoSrc && (
         <div className="partner-card-logo">
           <img src={thumbSrc(`${BASE}${card.logoSrc}`, 128)} alt={`${card.name} logo`} />
@@ -104,7 +104,7 @@ export default function SlicProfilePage({
           </div>
 
           <div className="profile-card-grid coda-grid">
-            <article className="paper-card partner-card partner-card-wide">
+            <article className="partner-card partner-card-wide">
               {profile.privatePartner.logoSrc && (
                 <div className="partner-card-logo">
                   <img

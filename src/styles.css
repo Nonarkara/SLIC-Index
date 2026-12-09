@@ -3440,10 +3440,14 @@ section[id] {
   max-height: 520px;
 }
 
+/* A partner is a mark and its words on the page: no box (law L12).
+   A hairline above separates one partner from the next. */
 .partner-card {
   display: grid;
   gap: 0.75rem;
   align-content: start;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
 }
 
 .partner-card-logo {
