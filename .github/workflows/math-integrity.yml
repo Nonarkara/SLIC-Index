@@ -62,7 +62,8 @@ jobs:
       - name: Release gates that need no browser
         run: |
           set -o pipefail
-          for g in check:facts check:thumbs check:provenance check:register-coverage check:audit \
+          # check:thumbs stays local: it measures images with macOS sips.
+          for g in check:facts check:provenance check:register-coverage check:audit \
                    check:numbers check:knowledge-rack check:author-name check:contacts; do
             echo "::group::$g"; npm run "$g"; echo "::endgroup::"
           done
