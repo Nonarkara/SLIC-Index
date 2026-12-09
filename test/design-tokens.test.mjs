@@ -8,7 +8,7 @@
  * lowers a count, lower its BASELINE in the same commit; the test says so.
  *
  * What each count catches, and what to write instead:
- *   fontSize      a literal font-size          → var(--fs-micro|small|body|lead|title|display|hero)
+ *   fontSize      a literal font-size          → var(--fs-micro|small|body|lead|title|head|display|banner|hero)
  *   colour        a raw hex/rgb outside :root  → a token (--ink-NN, --cream-NN, --white, …)
  *   zIndex        a literal z-index above 2    → var(--z-*)
  *   slowMotion    a transition/animation over 300ms that is not a live loop → var(--dur-*)
