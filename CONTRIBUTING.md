@@ -15,7 +15,7 @@ npm ci
 npm run dev          # http://127.0.0.1:5173
 ```
 
-You do not need Supabase, Wrangler, or any secret to develop locally. Leave `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` unset.
+You do not need Wrangler or any secret to develop locally.
 
 Before you trust a number you changed:
 

@@ -13,7 +13,7 @@ If that form is unavailable, open a **public issue that names the surface only**
 Never paste or commit:
 
 - API keys, access tokens, or service-role keys
-- `.env` files or visitor-tracking credentials (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, or any other analytics secret)
+- `.env` files or traffic credentials (`TRAFFIC_SECRET`, or any other analytics secret)
 - Unpublished worksheets, draft score dumps, or other non-public data
 - Personal data that is not already on the public board
 

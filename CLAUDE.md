@@ -237,7 +237,7 @@ Do not "fix" these — they were examined and kept:
 
 - React 19 + TypeScript 5.8 + Vite 6
 - No Tailwind — custom CSS only in `src/styles.css` (about 14,000 lines, editorial "Monocle meets Red Dot" aesthetic)
-- First-party visitor aggregates: Pages Worker + D1; no login. Supabase is a retired optional adapter, not imported by production.
+- First-party visitor aggregates: Pages Worker + D1; no login, no third-party analytics.
 - Cloudflare Pages deployment (root base path `/`)
 - Cloudflare Pages Worker (`public/_worker.js`) enforces edge request boundaries, returns 400 on path-traversal attempts, returns 405 on non-GET/HEAD, masks server errors
 
@@ -285,7 +285,6 @@ src/
 ├── publicationMath.js         # Canonical scorer: pillar weights, AMPI math, metric catalog
 ├── publicTierPolicy.js        # Alpha/Beta/Gamma tier allocation rules
 ├── consequenceRules.ts        # Consequence rules shown on Home and Rankings (not the ranking scorer)
-├── visitorTracking.ts         # Retired Sheets/Supabase adapter; not imported by production
 ├── firstPartyTraffic.ts       # Bounded session writes and aggregate reads from /api/traffic
 ├── locale.ts                  # The locale, decided once — the app and the font boot script share it
 ├── webFonts.ts                # The web fonts, per locale: Latin everywhere, one script family for the reader's locale

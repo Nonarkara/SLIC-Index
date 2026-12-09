@@ -40,7 +40,6 @@ export default defineConfig({
           if (id.includes("src/ideasData.ts")) return "ideas-data";
           if (id.includes("src/thailandData") || id.includes("src/thailandDeckData")) return "thailand-data";
           if (id.includes("node_modules/react") || id.includes("node_modules/scheduler")) return "react-vendor";
-          if (id.includes("node_modules/@supabase")) return "supabase";
         },
       },
     },
