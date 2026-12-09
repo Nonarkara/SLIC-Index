@@ -78,7 +78,8 @@ jobs:
         run: npm run methodology:pdf
 
   browser-gates:
-    runs-on: ubuntu-latest
+    # Pinned: Playwright installs Chromium only on Ubuntu releases it supports.
+    runs-on: ubuntu-24.04
     needs: verify
     timeout-minutes: 45
 
