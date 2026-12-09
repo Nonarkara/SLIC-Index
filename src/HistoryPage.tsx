@@ -256,7 +256,7 @@ const timeline: Record<Locale, TimelineEntry[]> = {
     {
       year: "2025",
       title: "Building V1 — the first public prototype",
-      body: "The SLIC Index went from spreadsheets to code. Version 1 launched as a static ranking of 100 cities across five dimensions — the first time this data was public, free, and transparent. No black boxes. No paywall. Every weight visible, every source cited. The response was immediate: city officials, urban researchers, and international organizations started asking questions. The V1 site surfaced cities such as Busan, Taipei, Fukuoka, Bangkok, and Kuching near the top of the first published board, showing how a different metric could produce a different ordering.",
+      body: "The SLIC Index went from spreadsheets to code. Version 1 launched as a static ranking of 100 cities across five dimensions — public, free, and transparent. No black boxes. No paywall. Every weight visible, every source cited. The response was immediate: city officials, urban researchers, and international organizations started asking questions. The V1 site surfaced cities such as Busan, Taipei, Fukuoka, Bangkok, and Kuching near the top of the first published board, showing how a different metric could produce a different ordering.",
       photos: ["DSC_2572.webp", "IMG_3687.webp"],
       link: { url: ARCHIVE_URLS.v1, label: "Visit V1 →" },
     },
@@ -313,7 +313,7 @@ const timeline: Record<Locale, TimelineEntry[]> = {
     {
       year: "2568",
       title: "สร้าง V1 — ต้นแบบสาธารณะแรก",
-      body: "SLIC Index เปลี่ยนจากสเปรดชีตเป็นโค้ด เวอร์ชัน 1 เปิดตัวเป็นการจัดอันดับ 100 เมืองใน 5 มิติ — ครั้งแรกที่ข้อมูลนี้เปิดเผยฟรีและโปร่งใส ไม่มีกล่องดำ ไม่มี paywall ทุกน้ำหนักมองเห็นได้ ทุกแหล่งอ้างอิง",
+      body: "SLIC Index เปลี่ยนจากสเปรดชีตเป็นโค้ด เวอร์ชัน 1 เปิดตัวเป็นการจัดอันดับ 100 เมืองใน 5 มิติ — เปิดเผย ฟรี และโปร่งใส ไม่มีกล่องดำ ไม่มี paywall ทุกน้ำหนักมองเห็นได้ ทุกแหล่งอ้างอิง",
       photos: ["DSC_2572.webp", "IMG_3687.webp"],
       link: { url: ARCHIVE_URLS.v1, label: "เยี่ยมชม V1 →" },
     },
@@ -370,7 +370,7 @@ const timeline: Record<Locale, TimelineEntry[]> = {
     {
       year: "2025",
       title: "构建V1——第一个公开原型",
-      body: "SLIC指数从电子表格变成了代码。版本1以100个城市五个维度的静态排名上线——这是这些数据首次公开、免费且透明。没有黑箱，没有付费墙。",
+      body: "SLIC指数从电子表格变成了代码。版本1以100个城市五个维度的静态排名上线——公开、免费且透明。没有黑箱，没有付费墙。",
       photos: ["DSC_2572.webp", "IMG_3687.webp"],
       link: { url: ARCHIVE_URLS.v1, label: "访问 V1 →" },
     },
@@ -427,7 +427,7 @@ const timeline: Record<Locale, TimelineEntry[]> = {
     {
       year: "2025",
       title: "V1 구축 — 최초의 공개 프로토타입",
-      body: "SLIC Index는 스프레드시트에서 코드로 전환되었습니다. 버전 1은 5개 차원에 걸쳐 100개 도시를 대상으로 한 정적 순위로 출시되었습니다. 이 데이터가 공개적으로, 무료로, 투명하게 제공된 것은 처음이었습니다. 블랙박스도 없고, 유료 장벽도 없습니다. 모든 가중치가 공개되고, 모든 출처가 인용됩니다. 반응은 즉각적이었습니다. 도시 공무원, 도시 연구자, 국제기구들이 질문을 쏟아내기 시작했습니다. V1 사이트는 부산, 타이베이, 후쿠오카, 방콕, 쿠칭 등의 도시를 최초 공개 순위표 상위에 위치시키며, 다른 지표가 다른 순서를 만들 수 있음을 보여주었습니다.",
+      body: "SLIC Index는 스프레드시트에서 코드로 전환되었습니다. 버전 1은 5개 차원에 걸쳐 100개 도시를 대상으로 한 정적 순위로 출시되었습니다. 공개적이고 무료이며 투명하게 제공되었습니다. 블랙박스도 없고, 유료 장벽도 없습니다. 모든 가중치가 공개되고, 모든 출처가 인용됩니다. 반응은 즉각적이었습니다. 도시 공무원, 도시 연구자, 국제기구들이 질문을 쏟아내기 시작했습니다. V1 사이트는 부산, 타이베이, 후쿠오카, 방콕, 쿠칭 등의 도시를 최초 공개 순위표 상위에 위치시키며, 다른 지표가 다른 순서를 만들 수 있음을 보여주었습니다.",
       photos: ["DSC_2572.webp", "IMG_3687.webp"],
       link: { url: ARCHIVE_URLS.v1, label: "V1 방문 →" },
     },
@@ -484,7 +484,7 @@ const timeline: Record<Locale, TimelineEntry[]> = {
     {
       year: "2025",
       title: "V1の構築 — 最初の公開プロトタイプ",
-      body: "SLICインデックスはスプレッドシートからコードへと転換しました。バージョン1は5つの次元にわたる100都市の静的ランキングとして公開されました。このデータが公開かつ無料で透明性をもって提供されたのは初めてのことです。ブラックボックスはなく、ペイウォールもありません。すべての重み付けが可視化され、すべての出典が引用されています。反応は即座でした。都市職員、都市研究者、国際機関が次々と質問を寄せ始めました。V1サイトは釜山、台北、福岡、バンコク、クチンなどの都市を最初の公開順位表の上位に位置づけ、異なる指標が異なる順序を生み出し得ることを示しました。",
+      body: "SLICインデックスはスプレッドシートからコードへと転換しました。バージョン1は5つの次元にわたる100都市の静的ランキングとして公開されました。公開・無料・透明な形で提供されました。ブラックボックスはなく、ペイウォールもありません。すべての重み付けが可視化され、すべての出典が引用されています。反応は即座でした。都市職員、都市研究者、国際機関が次々と質問を寄せ始めました。V1サイトは釜山、台北、福岡、バンコク、クチンなどの都市を最初の公開順位表の上位に位置づけ、異なる指標が異なる順序を生み出し得ることを示しました。",
       photos: ["DSC_2572.webp", "IMG_3687.webp"],
       link: { url: ARCHIVE_URLS.v1, label: "V1を見る →" },
     },

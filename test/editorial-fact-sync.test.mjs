@@ -122,3 +122,18 @@ test("HomePage verdict matches published Singapore and Dubai facts", () => {
   assert.match(home, new RegExp(`Dubai scores ${dubai.pressureScore.toFixed(1)} on Pressure and ${dubai.capabilityScore.toFixed(1)} on Capability`), "HomePage Dubai verdict Pressure/Capability must match published data");
   assert.match(home, new RegExp(`Community sits at ${dubai.communityScore.toFixed(1)}`), "HomePage Dubai verdict Community must match published data");
 });
+
+test("essay hero caption states Taipei's published rank and the ranked count", () => {
+  const src = fs.readFileSync(path.join(ROOT, "src/EssayPage.tsx"), "utf8");
+  const taipei = publication.cities.find((c) => c.displayName === "Taipei");
+  const rankedCount = publication.cities.filter((c) => c.rank > 0).length;
+  const en = src.match(/en: "Taipei at dusk — #(\d+) of (\d+) ranked cities/);
+  assert.ok(en, "essay hero caption no longer states Taipei's rank; update this test with it");
+  assert.equal(Number(en[1]), taipei.rank, "essay caption: Taipei's rank drifted from the bundle");
+  assert.equal(Number(en[2]), rankedCount, "essay caption: ranked-city count drifted from the bundle");
+  for (const locale of ["th", "zh", "ko", "ja"]) {
+    const r = taipei.rank, n = rankedCount;
+    const line = src.match(new RegExp(`${locale}: "[^"]*\\b${r}\\b[^"]*\\b${n}\\b|${locale}: "[^"]*\\b${n}\\b[^"]*\\b${r}\\b`));
+    assert.ok(line, `essay caption (${locale}) must carry the same rank and count`);
+  }
+});
