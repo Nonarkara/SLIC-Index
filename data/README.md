@@ -7,7 +7,7 @@
 
 | # | File | Type | Purpose | Pages | Key Content |
 |---|------|------|---------|-------|-------------|
-| 1 | `SLIC_V3_Human_Audit_Report.md` | Audit Report | Comprehensive human audit of all 15 pages | 43KB | Domain-by-domain grades, gap analysis, priority action plan |
+| 1 | `docs/archive/SLIC_V3_Human_Audit_Report.md` | Audit Report | Comprehensive human audit of all 15 pages | 43KB | Domain-by-domain grades, gap analysis, priority action plan |
 | 2 | `city-editorial-template.md` | Content Template | Write editorial rationales for all 163 cities | 25KB | Structured template + 5-language examples for Bangkok, Singapore, Taipei |
 | 3 | `city-photo-sourcing-guide.md` | Resource Guide | Source free, legal photos for 163 cities | 9KB | Unsplash/Wikimedia search terms, style guide, batch workflow, credits log |
 | 4 | `press-media-archive-template.md` | Archive Template | Track press, conferences, citations, podcasts | 9KB | JSON schemas for articles, talks, citations, social highlights, press kit specs |
@@ -39,7 +39,7 @@
 4. Implement URL sharing for custom rankings — this is the #1 viral feature
 
 ### For Project Managers
-1. Start with `SLIC_V3_Human_Audit_Report.md` — it has the full assessment and 2-week priority plan
+1. Start with `docs/archive/SLIC_V3_Human_Audit_Report.md` — it has the full assessment and 2-week priority plan
 2. Use `what-this-system-could-be.md` for the 6-month roadmap
 3. Use `data-gaps-tracker.csv` to assign tasks and track completion
 4. Use `data-quality-report-template.md` to set up the annual transparency process

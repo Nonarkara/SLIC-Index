@@ -147,7 +147,7 @@ One person, one laptop, Node, and this tree. Visitor tracking is optional and **
 - **Python 3.12**, the CI version, for derived source metadata and release checks
 - npm (lockfile is `package-lock.json` — use `npm ci` for a clean install)
 
-You do **not** need Supabase, Wrangler, or any secret to develop locally.
+You do **not** need Wrangler or any secret to develop locally.
 
 ### Install and run
 
@@ -201,7 +201,7 @@ matching contract and unresolved inputs.
 
 The ranking does not depend on analytics. Production uses the first-party `/api/traffic` Pages endpoint and a dedicated D1 binding, configured in `wrangler.jsonc`. Apply `wrangler d1 migrations apply slic-traffic --remote` before deploying. Set `TRAFFIC_SECRET` with `wrangler pages secret put TRAFFIC_SECRET --project-name slic-index`; never put it in a Vite variable or commit it. Collection is restricted to `slic.nonarkara.org`, respects DNT/GPC and stores country/day totals, not raw IPs or browsing URLs. Aggregate reads are cached for up to five minutes; `/traffic` shows the snapshot time.
 
-`src/visitorTracking.ts` is the retired Sheets/Supabase adapter, retained for private-fork compatibility and its privacy regression tests; the production application no longer imports it. Historical data is a redacted country/day snapshot, not a claimed count of unique people. See `docs/security/traffic-rebuild-2026-10-19.md` for counting rules and limitations. Do not commit `.env` files or service-role keys.
+Historical data is a redacted country/day snapshot, not a claimed count of unique people. See `docs/security/traffic-rebuild-2026-10-19.md` for counting rules and limitations. Do not commit `.env` files or service-role keys.
 
 ### Fork without pretending it is still SLIC
 
