@@ -30,7 +30,7 @@ const SRC = path.join(ROOT, "src");
 
 const BASELINE = {
   fontSize: 0,
-  colour: 319,
+  colour: 73,
   zIndex: 0,
   slowMotion: 0,
   badProperty: 0,

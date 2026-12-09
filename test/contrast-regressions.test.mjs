@@ -73,6 +73,8 @@ function hexToRgb(hex) {
   return [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16));
 }
 function parseRgba(value) {
+  const tok = /var\(--cream-(\d+)\)/.exec(value || "");
+  if (tok) return { rgb: CREAM, a: Number(tok[1]) / 100 };
   const n = (value || "").match(/[\d.]+/g);
   if (!n) return null;
   return { rgb: n.slice(0, 3).map(Number), a: n.length > 3 ? Number(n[3]) : 1 };
