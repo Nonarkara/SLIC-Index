@@ -59,8 +59,50 @@ jobs:
       - name: Run regression tests
         run: npm test
 
+      - name: Release gates that need no browser
+        run: |
+          set -o pipefail
+          for g in check:facts check:thumbs check:provenance check:register-coverage check:audit \
+                   check:numbers check:knowledge-rack check:author-name check:contacts; do
+            echo "::group::$g"; npm run "$g"; echo "::endgroup::"
+          done
+
       - name: Build site
         run: npm run build
 
+      - name: Committed dist matches the source
+        run: git diff --exit-code --stat -- dist/index.html
+
       - name: Regenerate methodology PDF
         run: npm run methodology:pdf
+
+  browser-gates:
+    runs-on: ubuntu-latest
+    needs: verify
+    timeout-minutes: 45
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Node dependencies and Chromium
+        run: |
+          npm ci
+          npx playwright-core install --with-deps chromium
+
+      - name: Build site
+        run: npm run build
+
+      - name: Browser gates
+        run: |
+          set -o pipefail
+          for g in check:layout check:footer-nav check:masthead check:clearance check:spider-drag \
+                   check:figures check:payload check:shipability check:spatial:fast; do
+            echo "::group::$g"; npm run "$g"; echo "::endgroup::"
+          done

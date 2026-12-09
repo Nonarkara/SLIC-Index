@@ -1,0 +1,8 @@
+# Secret scan config. Default rules, plus one documented false positive.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Illustrative curl example in src/ideasData.ts (placeholder user:password, not a credential)"
+regexTarget = "line"
+regexes = ['''curl -u admin:district''']
