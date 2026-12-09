@@ -7333,6 +7333,7 @@ details[open].scorecard-derived-formula summary::before {
 }
 
 .metric-plate {
+  container: metric-plate / inline-size;
   display: flex;
   gap: 0.55rem;
   flex: 1 1 0;
@@ -7408,15 +7409,14 @@ a.metric-plate-name:hover {
   flex: 0 0 auto;
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em; /* lowercase at the 11px floor is as wide as the old 9px capitals; the plate has no room for more */
   color: var(--text-dim);
   white-space: nowrap;
 }
 
-/* Where a plate is too narrow for the provenance tag, the tag goes and the
+/* Where a plate is too narrow (its own width, not the viewport's) for the provenance tag, the tag goes and the
    score stays. The tag is a nicety; the score is the number. */
-@media (max-width: 1500px) {
+@container metric-plate (max-width: 255px) {
   .metric-plate-level {
     position: absolute;
     width: 1px;

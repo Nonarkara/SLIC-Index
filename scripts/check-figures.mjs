@@ -526,7 +526,7 @@ try {
   checkCity(await page.evaluate(CITY_PROBE), { scored, city });
 
   /* No label may break inside a word, at any width the gate measures. */
-  for (const width of [1440, 1024, 390]) {
+  for (const width of [1440, 1024, 768, 390]) {
     await page.setViewportSize({ width, height: width > 700 ? 900 : 844 });
     await page.waitForTimeout(400);
     const broken = await page.evaluate(NAME_BREAKS);
