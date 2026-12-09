@@ -357,3 +357,19 @@ Per §13: the same mistake never happens twice.
 
 Removing `box-shadow` from transition lists by splitting on `,` cut through `cubic-bezier(0.16, 1, 0.3, 1)` and left `, 1, 0.3, 1)` behind in two rules. The browser silently dropped both declarations; every gate stayed green. An independent reviewer caught it. `test/design-tokens.test.mjs` now fails on any transition segment that does not start with a property name. Rule: parse with a depth counter, never `split(",")`, and let someone other than the builder read the diff.
 
+## 2026-12-09 · A mechanical remap needs a before/after measurement, not just green gates
+
+Bucketing 531 font sizes into six tokens passed every layout gate and still flattened the hierarchy (32→56px headings, home headline 72→56px, mobile text growing). An independent reviewer flagged it; a script that compares computed font sizes element by element between the old and new build (`fsdiff`: list anything that moved more than 20%) found the full set in one run. Rule: after any bulk value remap, measure computed values old vs new and review the outliers; gates only prove nothing broke, not that nothing changed.
+
+## 2026-12-09 · Bucket a clamp() by its value at a real viewport, not by its cap
+
+`clamp(2rem, 4vw, 3.6rem)` renders 57.6px at 1440 because the 4vw term is the limit, not the cap. Bucketing by the cap sent it to a larger token. Evaluate the clamp at 1440 (and check 390).
+
+## 2026-12-09 · Dynamic class prefixes make a "dead CSS" scan unsafe
+
+`tier-alpha` is built as `tier-${x}`; a literal-substring scan called it dead and deleted live rules. The computed-style comparison caught it (0 differences is the acceptance test). Keep `is-/has-` state classes and any class whose hyphen-prefix appears in source.
+
+## 2026-12-09 · A viewport breakpoint cannot protect a component whose width depends on its container
+
+The plate tag was hidden at `max-width: 1100px` (then 1500px) of the viewport, but plate width stops growing at the 1400px page cap, so wider viewports overflowed anyway and the layout gate (which only sees the viewport edge) could not see it. A container query on the plate's own width (`@container metric-plate (max-width: 255px)`) fixed it everywhere. Probe the thing that overflows (plate right edge vs score right edge) across 10+ widths; a gate that looks at the viewport edge is blind inside the page cap.
+

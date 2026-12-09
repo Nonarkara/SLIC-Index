@@ -36,10 +36,32 @@ the bundle has **937 of 3,586 scored values (26%) with no source URL**, 474 `der
 
 ---
 
-## Progress (updated 2026-12-09)
+## Progress (updated 2026-12-09, evening)
 
 | Step | State |
 |---|---|
+| P1 integrate (#22, #21, close #16, stale branches) | **Done**, deployed |
+| P2 anti-slop system (tokens, ratchet, hook, CI, STYLE.md, agent rules) | **Done** — #23 |
+| P3.1–3.3 shadows, motion, layers · P3.7 logos unboxed · P3.8 emoji/glyphs | **Done** — #26 |
+| P3.4 type scale | **Done** — #28, corrected by #34 after an independent audit (nine fluid tokens; 531 literals → 0) |
+| P3.5 colour | **Done for neutrals/whites** — #29 (319 → 70 literals; the remaining 70 are accent tints and pure-black scrims) |
+| P3.6 grids | **Done** — #31 (every bare `fr` track is `minmax(0, fr)`; 27 → 0) |
+| P3.9 dead CSS | **Done** — #33 (177 rules, 27 selectors; `test/dead-css.test.mjs` guards it) |
+| P3.10 split CityScorecardPage | Not started (step 2 needs D7) |
+| P4.2 data-level labels | Already present (`metric-plate-level`). Now lowercase at the 11px floor and hidden by the plate's own width (container query ≤255px) instead of the viewport; plate-score overflow at 1024–2400px is 0 (was up to 64px). 768–900px still overflows a few plates (pre-existing, name min-content) |
+| P4.3 essay caption + superlatives · P4.4 storage guard, not-found | **Done** — #24 |
+| P4.5 freshness | **Done, warn-only** — #32/#34: 957 of 4,031 dated rows are past their limit; 28 value rows have no date |
+| P5.1 CSP/COOP | **Done** — #30 (named hosts, pinned by test). Traffic API already caps the body on the stream |
+| P5.2–5.3 Supabase removal, orphan scripts, stale docs | **Done** — #25 (+ #23). Build tools stay in `dependencies` until the Render question is answered |
+| P4.1 public claim wording | Waits on D1 |
+| P5.4 repo weight | Waits on D2, D3 |
+
+Found while executing: the PMU-A logo is a 323×156 JPEG with its own blue plate — needs the
+official vector from the owner. `server.js`/express kept (`npm start`; a Render deploy may use it).
+The essay hero caption is defined but never rendered. The audit also noted: `color-mix()` tokens need
+Safari 16.2+; 9px labels are now 11px (legibility gain, tighter plates).
+
+---|---|
 | P1 integrate (#22, #21, close #16, stale branches) | **Done**, deployed |
 | P2 anti-slop system (tokens, ratchet, hook, CI, STYLE.md, agent rules) | **Done** — #23 |
 | P3.1–3.3 shadows, motion, layers · P3.7 logos unboxed · P3.8 emoji/glyphs | **Done** — #26 (independent review found 2 broken transitions; fixed, now gated) |
