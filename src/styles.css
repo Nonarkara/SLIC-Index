@@ -254,7 +254,7 @@ button {
   position: absolute;
   top: -100%;
   left: 1rem;
-  z-index: 9999;
+  z-index: var(--z-skip-link);
   padding: 0.5rem 1rem;
   background: var(--text);
   color: var(--text-inverse);
@@ -263,7 +263,6 @@ button {
   font-weight: 600;
   border-radius: 0;
   text-decoration: none;
-  transition: top 0.15s;
 }
 
 .skip-link:focus {
@@ -632,7 +631,7 @@ section[id] {
 .sidebar-card {
   background: var(--surface-soft);
   border: 1px solid var(--border);
-  transition: border-color 0.2s var(--ease-spring), transform 0.2s var(--ease-spring), box-shadow 0.2s var(--ease-spring);
+  transition: border-color 0.2s var(--ease-spring), transform 0.2s var(--ease-spring);
 }
 
 .hero-stats article:hover,
@@ -2539,10 +2538,10 @@ section[id] {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 1000;
+  z-index: var(--z-masthead);
   width: 100%;
   pointer-events: none;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--dur-slow) cubic-bezier(0.16, 1, 0.3, 1);
   /* The bar is ONE ground: an opaque cream band, edge to edge, the same
      colour as the page it sits on.
      It used to be a translucent dark plate inset inside the viewport, floating
@@ -2682,7 +2681,7 @@ section[id] {
   position: absolute;
   top: calc(100% + 0.35rem);
   left: 50%;
-  z-index: 1001;
+  z-index: var(--z-drawer);
   display: flex;
   flex-direction: column;
   min-width: 11.5rem;
@@ -3062,7 +3061,6 @@ section[id] {
   opacity: 0.88;
   max-width: min(34rem, calc(100% - 4rem));
   line-height: 1.6;
-  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.55);
 }
 
 /* ── Launch Trail ── */
@@ -3442,10 +3440,17 @@ section[id] {
   max-height: 520px;
 }
 
+/* A partner is a mark and its words on the page: no box (law L12).
+   A hairline above separates one partner from the next. */
 .partner-card {
   display: grid;
   gap: 0.75rem;
   align-content: start;
+}
+
+.partner-card:not(.paper-card) {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
 }
 
 .partner-card-logo {
@@ -4164,7 +4169,7 @@ section[id] {
 .pdf-viewer-modal {
   position: fixed;
   inset: 0;
-  z-index: 50;
+  z-index: var(--z-modal);
   display: grid;
   place-items: center;
   padding: 1.25rem;
@@ -4435,7 +4440,7 @@ section[id] {
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--dur-slow) cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .idea-card:hover .idea-card-photo img {
@@ -4929,14 +4934,7 @@ section[id] {
 
 .route-loading-row {
   height: 36px;
-  background: linear-gradient(
-    90deg,
-    var(--surface) 0%,
-    var(--surface-strong) 50%,
-    var(--surface) 100%
-  );
-  background-size: 200% 100%;
-  animation: route-loading-shimmer 1.4s ease-in-out infinite;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 0;
 }
@@ -4945,11 +4943,6 @@ section[id] {
   height: 44px;
   background: var(--surface-strong);
   animation: none;
-}
-
-@keyframes route-loading-shimmer {
-  0% { background-position: 200% 0; }
-  100% { background-position: -200% 0; }
 }
 
 .route-error-retry {
@@ -5038,7 +5031,7 @@ section[id] {
 }
 
 .site-masthead {
-  z-index: 60;
+  z-index: var(--z-masthead);
   padding-top: 0.35rem;
 }
 
@@ -6302,11 +6295,7 @@ section[id] {
   text-transform: uppercase;
   border-radius: 0;
   text-decoration: none;
-  transition:
-    color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: color 0.2s var(--ease-spring), transform 0.2s var(--ease-spring), background-color 0.2s var(--ease-spring);
   position: relative;
   overflow: hidden;
 }
@@ -6317,7 +6306,7 @@ section[id] {
   inset: 0;
   background: var(--accent-amber);
   transform: translateX(-101%);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--dur-slow) cubic-bezier(0.16, 1, 0.3, 1);
   z-index: -1;
   display: none;
 }
@@ -6796,19 +6785,6 @@ section[id] {
   width: 7px;
   height: 7px;
   background: var(--accent-cyan);
-  animation: history-current-pulse 1.8s ease-in-out infinite;
-}
-
-@keyframes history-current-pulse {
-
-  0%,
-  100% {
-    opacity: 0.35;
-  }
-
-  50% {
-    opacity: 1;
-  }
 }
 
 .history-content p {
@@ -6907,7 +6883,6 @@ section[id] {
   width: 7px;
   height: 7px;
   background: var(--accent-cyan);
-  animation: history-current-pulse 1.8s ease-in-out infinite;
 }
 
 .history-archive-grid {
@@ -7347,7 +7322,7 @@ section[id] {
   position: fixed;
   right: 1.5rem;
   bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
-  z-index: 40;
+  z-index: calc(var(--z-sticky) + 1);
   padding: 0;
   background: none;
   border: 0;
@@ -7358,7 +7333,6 @@ section[id] {
 .scorecard-bottom-nav .scorecard-back {
   margin-bottom: 0;
   background: var(--bg);
-  box-shadow: 0 2px 10px rgba(17, 19, 20, 0.08);
 }
 
 @keyframes scorecardBackIn {
@@ -7613,17 +7587,6 @@ section[id] {
   height: 100%;
   object-fit: cover;
   transform: scale(1.02);
-  animation: scorecard-hero-drift 22s ease-in-out infinite alternate;
-}
-
-@keyframes scorecard-hero-drift {
-  from {
-    transform: scale(1.02) translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: scale(1.08) translate3d(0, -1.5%, 0);
-  }
 }
 
 .scorecard-hero-scrim {
@@ -8064,7 +8027,6 @@ details[open].scorecard-derived-formula summary::before {
 
 .scorecard-component-bar-fill {
   height: 100%;
-  transition: width 0.3s ease;
 }
 
 /* ── Equation bar ── */
@@ -9053,7 +9015,7 @@ a.metric-plate-name:hover {
   overflow: hidden;
   aspect-ratio: 3 / 2;
   border: none;
-  animation: reveal-scale 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: reveal-scale var(--dur-slow) cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .v3-city-card-img {
@@ -9063,7 +9025,7 @@ a.metric-plate-name:hover {
   height: 100%;
   object-fit: cover;
   filter: brightness(0.5) saturate(1.1);
-  transition: filter 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--dur-slow) var(--ease-spring);
 }
 
 .v3-city-card--photo:hover .v3-city-card-img {
@@ -9190,12 +9152,7 @@ a.metric-plate-name:hover {
   font-weight: 600;
   color: inherit;
   cursor: pointer;
-  transition:
-    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .v3-tier-chip span {
@@ -9290,9 +9247,7 @@ a.metric-plate-name:hover {
   min-height: 44px;
   border-bottom: 1px solid rgba(248, 245, 240, 0.08);
   cursor: pointer;
-  transition: background-color 140ms ease,
-    padding-left 140ms ease,
-    color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
   font: inherit;
   color: inherit;
   text-align: left;
@@ -9500,7 +9455,7 @@ a.metric-plate-name:hover {
 
 .reveal {
   opacity: 0;
-  animation: reveal-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: reveal-up var(--dur-slow) cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .reveal-delay-1 {
@@ -9516,43 +9471,43 @@ a.metric-plate-name:hover {
 }
 
 .v3-city-card--photo:nth-child(1) {
-  animation-delay: 0.05s;
+  animation-delay: 30ms;
 }
 
 .v3-city-card--photo:nth-child(2) {
-  animation-delay: 0.1s;
+  animation-delay: 60ms;
 }
 
 .v3-city-card--photo:nth-child(3) {
-  animation-delay: 0.15s;
+  animation-delay: 90ms;
 }
 
 .v3-city-card--photo:nth-child(4) {
-  animation-delay: 0.2s;
+  animation-delay: 120ms;
 }
 
 .v3-city-card--photo:nth-child(5) {
-  animation-delay: 0.25s;
+  animation-delay: 150ms;
 }
 
 .v3-city-card--photo:nth-child(6) {
-  animation-delay: 0.3s;
+  animation-delay: 180ms;
 }
 
 .v3-city-card--photo:nth-child(7) {
-  animation-delay: 0.35s;
+  animation-delay: 210ms;
 }
 
 .v3-city-card--photo:nth-child(8) {
-  animation-delay: 0.4s;
+  animation-delay: 240ms;
 }
 
 .v3-city-card--photo:nth-child(9) {
-  animation-delay: 0.45s;
+  animation-delay: 270ms;
 }
 
 .v3-city-card--photo:nth-child(10) {
-  animation-delay: 0.5s;
+  animation-delay: 300ms;
 }
 
 /* ── Tradeoff cards on dark bg ── */
@@ -9624,7 +9579,6 @@ a.metric-plate-name:hover {
   height: 100%;
   border-radius: 0;
   background: var(--pillar-ink);
-  transition: width 0.12s var(--ease-spring);
   pointer-events: none;
 }
 
@@ -10407,7 +10361,7 @@ a.metric-plate-name:hover {
   color: var(--accent-cyan);
   cursor: pointer;
   text-decoration: none;
-  transition: border-color 0.2s, color 0.2s, background-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s, transform 0.2s;
 }
 
 .compare-slic-chip span {
@@ -11103,12 +11057,7 @@ a.metric-plate-name:hover {
   font-size: 0.86rem;
   letter-spacing: 0.02em;
   text-transform: none;
-  transition:
-    transform 180ms ease,
-    background-color 180ms ease,
-    color 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease;
+  transition: transform 180ms ease, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
 }
 
 .v3-cta:hover,
@@ -11303,17 +11252,6 @@ body,
      what made the whole site read monochrome. */
   filter: brightness(0.86);
   transform: scale(1.018);
-  animation: hp-cover-drift 24s ease-out both;
-}
-
-@keyframes hp-cover-drift {
-  from {
-    transform: scale(1.04) translate3d(0, 0, 0);
-  }
-
-  to {
-    transform: scale(1.018) translate3d(0, -0.7rem, 0);
-  }
 }
 
 :is(.hp-headline, .hp-lede, .hp-thesis-title, .v3-alpha-title, .v3-city-card-name, .v3-section-title) {
@@ -11329,7 +11267,7 @@ body,
   margin: 0;
   white-space: pre-line;
   min-height: 0;
-  transition: opacity 0.6s var(--ease-spring), transform 0.6s var(--ease-spring), filter 0.6s var(--ease-spring);
+  transition: opacity var(--dur-slow) var(--ease-spring), transform var(--dur-slow) var(--ease-spring);
   max-width: 20ch;
   color: #fff;
 }
@@ -11990,7 +11928,7 @@ body,
   position: absolute;
   top: 100%;
   left: 1.5rem;
-  z-index: 20;
+  z-index: var(--z-sticky);
   margin-top: 0.5rem;
   background: var(--bg);
   border: 1px solid rgba(0, 0, 0, 0.12);
@@ -12087,7 +12025,6 @@ body,
 .sbs-slic-bar>div {
   height: 100%;
   border-radius: 0;
-  transition: width 0.3s;
 }
 
 /* sbs context block */
@@ -12151,7 +12088,6 @@ body,
 .sbs-pillar-bar>div {
   height: 100%;
   border-radius: 0;
-  transition: width 0.3s;
 }
 
 /*
@@ -13711,7 +13647,7 @@ a.essay-reference-text:hover {
   background: rgba(18, 16, 13, 0.75);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  z-index: 9999;
+  z-index: calc(var(--z-modal) + 1);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -13725,7 +13661,7 @@ a.essay-reference-text:hover {
   background: rgba(18, 16, 13, 0.75);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  z-index: 9999;
+  z-index: calc(var(--z-modal) + 1);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -13756,7 +13692,6 @@ a.essay-reference-text:hover {
   width: min(640px, 100%);
   background: #191714;
   border: 1px solid rgba(248, 245, 240, 0.16);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6), 0 4px 16px rgba(0, 0, 0, 0.4);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -14047,7 +13982,7 @@ a.essay-reference-text:hover {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all 120ms var(--ease-spring);
+  transition: color 120ms var(--ease-spring), background-color 120ms var(--ease-spring), border-color 120ms var(--ease-spring), opacity 120ms var(--ease-spring), transform 120ms var(--ease-spring);
   text-decoration: none;
 }
 
@@ -14072,8 +14007,7 @@ a.essay-reference-text:hover {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   letter-spacing: 0.04em;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-  z-index: 10000;
+  z-index: var(--z-toast);
   animation: toastFadeIn 200ms var(--ease-spring);
 }
 
@@ -14101,8 +14035,8 @@ a.essay-reference-text:hover {
   /* No shadow: a solid ink fill on the cream ground already separates this,
      and the border closes it. ANTI-SLOP.md caps decorative elevation at 3 and
      says to separate with space and rules instead. */
-  transition: all 140ms var(--ease-spring);
-  z-index: 900;
+  transition: color 140ms var(--ease-spring), background-color 140ms var(--ease-spring), border-color 140ms var(--ease-spring), opacity 140ms var(--ease-spring), transform 140ms var(--ease-spring);
+  z-index: calc(var(--z-sticky) + 2);
   opacity: 0.85;
 }
 

@@ -30,14 +30,14 @@ const SRC = path.join(ROOT, "src");
 
 const BASELINE = {
   fontSize: 377,
-  colour: 324,
-  zIndex: 11,
-  slowMotion: 12,
-  badProperty: 15,
-  dropShadow: 3,
-  textShadow: 1,
+  colour: 319,
+  zIndex: 0,
+  slowMotion: 0,
+  badProperty: 0,
+  dropShadow: 0,
+  textShadow: 0,
   inlineStyle: 73,
-  emoji: 412,
+  emoji: 0,
   looseGrid: 27,
 };
 
@@ -89,7 +89,7 @@ export function measure() {
   });
 
   for (const d of declarations("z-index")) {
-    if (!/^(var\(--z-|auto|-?[0-2]\b)/.test(d.value)) add("zIndex", `styles.css:${d.line} ${d.value}`);
+    if (!/^(var\(--z-|calc\(var\(--z-|auto|-?[0-2]\b)/.test(d.value)) add("zIndex", `styles.css:${d.line} ${d.value}`);
   }
 
   for (const prop of ["transition", "transition-duration", "animation", "animation-duration", "animation-delay"]) {
@@ -159,4 +159,24 @@ test("design-token ratchet: no slop count may grow", () => {
   if (lower.length) console.log(`design-tokens: lower these baselines in test/design-tokens.test.mjs → ${lower.join("; ")}`);
   assert.equal(failures.length, 0,
     "A design-token count grew. Use the tokens in src/styles.css :root instead of a literal.\n  " + failures.join("\n  "));
+});
+
+// A transition list edited by hand (or by script) can leave a fragment such as
+// ", 1, 0.3, 1)" behind; the browser then drops the whole declaration silently.
+test("every transition list parses: each top-level segment names a property", () => {
+  const bad = [];
+  for (const d of declarations("transition")) {
+    let depth = 0;
+    const segs = [""];
+    for (const ch of d.value) {
+      if (ch === "(") depth++;
+      if (ch === ")") depth--;
+      if (ch === "," && depth === 0) segs.push("");
+      else segs[segs.length - 1] += ch;
+    }
+    for (const seg of segs) {
+      if (depth !== 0 || !/^\s*(none|all|[a-z-]+)\b/.test(seg) || /^\s*\d/.test(seg)) bad.push(`styles.css:${d.line} "${seg.trim()}"`);
+    }
+  }
+  assert.deepEqual(bad, [], "malformed transition segment(s):\n  " + bad.join("\n  "));
 });
