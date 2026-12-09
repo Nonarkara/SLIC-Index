@@ -30,12 +30,12 @@ const SRC = path.join(ROOT, "src");
 
 const BASELINE = {
   fontSize: 377,
-  colour: 324,
-  zIndex: 11,
-  slowMotion: 12,
-  badProperty: 15,
-  dropShadow: 3,
-  textShadow: 1,
+  colour: 319,
+  zIndex: 0,
+  slowMotion: 0,
+  badProperty: 0,
+  dropShadow: 0,
+  textShadow: 0,
   inlineStyle: 73,
   emoji: 412,
   looseGrid: 27,
@@ -89,7 +89,7 @@ export function measure() {
   });
 
   for (const d of declarations("z-index")) {
-    if (!/^(var\(--z-|auto|-?[0-2]\b)/.test(d.value)) add("zIndex", `styles.css:${d.line} ${d.value}`);
+    if (!/^(var\(--z-|calc\(var\(--z-|auto|-?[0-2]\b)/.test(d.value)) add("zIndex", `styles.css:${d.line} ${d.value}`);
   }
 
   for (const prop of ["transition", "transition-duration", "animation", "animation-duration", "animation-delay"]) {
