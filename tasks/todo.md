@@ -36,6 +36,26 @@ the bundle has **937 of 3,586 scored values (26%) with no source URL**, 474 `der
 
 ---
 
+## Progress (updated 2026-12-09)
+
+| Step | State |
+|---|---|
+| P1 integrate (#22, #21, close #16, stale branches) | **Done**, deployed |
+| P2 anti-slop system (tokens, ratchet, hook, CI, STYLE.md, agent rules) | **Done** — #23 |
+| P3.1–3.3 shadows, motion, layers · P3.7 logos unboxed · P3.8 emoji/glyphs | **Done** — #26 (independent review found 2 broken transitions; fixed, now gated) |
+| P4.3 essay caption + superlatives · P4.4 storage guard, not-found page | **Done** — #24 |
+| P5.2–5.3 Supabase removal, orphan scripts, stale docs, .gitignore | **Done** — #25 (+ #23) |
+| P3.4 type scale (377 literals) · P3.5 colour (319) · P3.6 grids (27) · P3.9 dead CSS · P3.10 scorecard | Next |
+| P4.1 public claim wording | Waits on D1 |
+| P4.2 data-level labels · P4.5 freshness gate · P5.1 CSP/headers/traffic body cap | Next |
+| P5.4 repo weight | Waits on D2, D3 |
+
+Found while executing: the PMU-A logo is a 323×156 JPEG with its own blue plate — needs the
+official vector from the owner. `server.js`/express kept (`npm start`; a Render deploy may use it).
+The essay hero caption is defined but never rendered.
+
+---
+
 ## Decisions only Dr Non can make (answer these before Phase 4/5 — Phases 1–3 do not wait)
 
 | # | Question | Default if no answer |
