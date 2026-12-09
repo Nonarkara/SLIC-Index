@@ -41,6 +41,7 @@
     "check:facts": "node scripts/derive-publication-facts.mjs --check",
     "check:provenance": "python3 scripts/reconcile-source-provenance.py --check",
     "check:thumbs": "node scripts/generate-thumbnails.mjs --check",
+    "check:freshness": "node scripts/check-freshness.mjs",
     "check:payload": "node scripts/check-payload.mjs",
     "check:spatial:fast": "node scripts/audit-spatial.mjs --check scripts/spatial-baseline.json",
     "evidence:harvest": "node scripts/harvest-equaldex-index.mjs --out data/verified_sources/sources/equaldex-harvest.json",
