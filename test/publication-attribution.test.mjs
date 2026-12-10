@@ -1,11 +1,30 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { collaborationLogos } from "../src/brandAssets.ts";
+import { getCopy } from "../src/siteCopy.ts";
 import { slicProfileData } from "../src/slicProfileData.ts";
 import { compareTranslations } from "../src/compareRankingsTranslations.ts";
 
 const locales = ["en", "th", "zh", "ko", "ja"];
 const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+
+test("About identifies the Index and does not publish the former organisation gallery", () => {
+  const page = readFileSync(new URL("../src/SlicProfilePage.tsx", import.meta.url), "utf8");
+  assert.doesNotMatch(page, /profilePhotos|OFFICIAL_SLIC_URL|slic-landing-page/);
+  for (const file of ["profile-team-asean.webp", "profile-group-depa.webp"]) {
+    assert.ok(!existsSync(new URL(`../public/photos/${file}`, import.meta.url)), file);
+    assert.ok(!existsSync(new URL(`../public/thumbs/960/photos/${file}`, import.meta.url)), file);
+  }
+});
+
+test("Mobile AI is credited as a supporter, not a patron", () => {
+  assert.equal(collaborationLogos.filter((logo) => logo.name === "Mobile AI").length, 1);
+  for (const locale of locales) {
+    assert.match(getCopy(locale).footer.collaboration, /\bMobile AI\b/, locale);
+    assert.ok(!slicProfileData[locale].leads.some((card) => card.name === "Mobile AI"));
+  }
+});
 
 // Check claim-bearing fields and concepts, not a snapshot of the prose.
 const terms = {
@@ -38,13 +57,11 @@ function checkAttribution(profile, locale) {
     // In-kind compute is claimed for depa and PMU-A only, never for RCAD.
     assert.equal(card.body.includes(t.support), card.name !== "RCAD", `${locale} ${card.name} support scope`);
   }
-  includes(profile.inspiration, "SLIC", `${locale} inspiration credit`);
   for (const concept of [t.weights, t.proxy, t.limit]) {
     includes(profile.techSummary, concept, `${locale} model limitations`);
   }
   const claims = [profile.title, profile.intro, ...profile.summary,
-    profile.leadsSummary, ...profile.leads.map((c) => c.body),
-    profile.inspiration, profile.publicationSummary].join("\n");
+    profile.leadsSummary, ...profile.leads.map((c) => c.body)].join("\n");
   for (const claim of retiredClaims[locale]) {
     assert.ok(!claims.includes(claim), `${locale}: retired authority claim: ${claim}`);
   }
@@ -57,7 +74,7 @@ test("all five locales identify independent researchers and the four patrons", (
     checkAttribution(p, locale);
     assert.deepEqual(p.leads.map((c) => c.name), ["PMU-A", "RCAD", "depa"]);
     assert.deepEqual(p.techPartners.map((c) => c.name), ["Axiom", "ReTL"]);
-    assert.ok(!("privatePartner" in p), `${locale}: SLIC is an inspiration, not a delivery partner`);
+    assert.ok(!("privatePartner" in p) && !("inspiration" in p), `${locale}: no organisation affiliation`);
     for (const card of [...p.leads, ...p.techPartners]) {
       assert.ok(card.logoSrc, `${locale} ${card.name} mark retained`);
       assert.ok(card.body.length > 40, `${locale} ${card.name} content retained`);

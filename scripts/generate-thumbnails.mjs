@@ -52,6 +52,7 @@ const FILE_RULES = {
   "Logos/depa_logo.png": [256],
   "Logos/rcad-sdw.png": [288],
   "Logos/pmu-a.png": [192],
+  "Logos/mobile-ai.png": [80],
 };
 
 const IMAGE_EXT = new Set([".webp", ".jpg", ".jpeg", ".png"]);

@@ -25,4 +25,5 @@ python3 scripts/key-logo.py logo-sources/logos/rcad-sdw.png \
   public/Logos/rcad-sdw.png --name rcad-sdw
 
 python3 scripts/key-pmua.py
+cp logo-sources/logos/mobile-ai.png public/Logos/mobile-ai.png
 echo "partner logos rebuilt"

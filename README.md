@@ -232,7 +232,7 @@ Custom CSS only — no Tailwind. Design tokens live in `src/styles.css`.
 - Digital Economy Promotion Agency (depa), Ministry of Digital Economy and Society: in-kind computing and platform support
 - Smart City Thailand Office
 
-The idea took its inspiration from SLIC; the SLIC Index is now a separate publication. Patrons do not choose cities, set weights, or change a rank.
+SLIC Index is an independent publication. Patrons do not choose cities, set weights, or change a rank.
 
 The index has no commercial relationship with any city beyond that infrastructure support. No city, developer, government, vendor, or sponsor paid for inclusion, weighting, placement, or editorial treatment. Agency logos are not a claim that SLIC is an official UN, ministry, or cabinet ranking.
 

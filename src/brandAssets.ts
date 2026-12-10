@@ -16,10 +16,8 @@ export interface BrandAsset {
 /**
  * The row of key supporters.
  *
- * Every one of these is a transparent PNG keyed off its paper by
- * `scripts/build-partner-logos.sh`, so none of them carries a white plate
- * onto the cream ground. The sources live in `logo-sources/logos/` and are not
- * published; the keyed marks are what the site serves.
+ * Transparent marks sit directly on the cream. Raster sources live in
+ * `logo-sources/logos/`; the site serves their generated thumbnails.
  *
  * Patrons first (PMU-A, RCAD, depa, Smart City Thailand Office), then the
  * technology partners, in the order the footer sentence names them.
@@ -66,5 +64,12 @@ export const collaborationLogos: BrandAsset[] = [
     alt: "Axiom",
     width: 128,
     height: 127,
+  },
+  {
+    name: "Mobile AI",
+    src: "/thumbs/80/Logos/mobile-ai.png",
+    alt: "Mobile AI",
+    width: 80,
+    height: 68,
   },
 ];
