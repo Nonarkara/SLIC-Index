@@ -145,11 +145,11 @@ export default function AwardsPage({
       ],
       answer: t(
         locale,
-        "SLIC was submitted as a publication. Its scorecards distinguish city data from national proxies and derived values, and link to recorded sources.",
-        "SLIC ส่งเข้าประกวดในฐานะสิ่งพิมพ์ ตารางคะแนนแยกข้อมูลเมืองออกจากข้อมูลระดับประเทศที่ใช้แทนและค่าที่คำนวณขึ้น พร้อมลิงก์แหล่งข้อมูลที่บันทึกไว้",
-        "SLIC 以出版物身份参评。评分卡区分城市数据、国家层面的代理数据和派生值，并提供已记录的来源链接。",
-        "SLIC는 출판물로 출품했습니다. 점수표는 도시 자료와 국가 단위 대리 자료, 산출값을 구분하고 기록된 출처 링크를 제공합니다.",
-        "SLICは出版物として応募しました。スコアカードは都市データ、国レベルの代理データ、算出値を区別し、記録された出典へのリンクを示します。",
+        "The Red Dot dossier presents SLIC as a publication. Its scorecards link to recorded sources and summarize data coverage.",
+        "เอกสารสำหรับ Red Dot นำเสนอ SLIC ในฐานะสิ่งพิมพ์ ตารางคะแนนเชื่อมไปยังแหล่งข้อมูลที่บันทึกไว้และสรุปความครอบคลุมของข้อมูล",
+        "Red Dot 参评材料将 SLIC 作为出版物介绍。评分卡提供已记录的来源链接，并汇总数据覆盖情况。",
+        "Red Dot 자료는 SLIC를 출판물로 소개합니다. 점수표는 기록된 출처를 연결하고 자료 범위를 요약합니다.",
+        "Red Dot向けの資料はSLICを出版物として紹介します。スコアカードは記録された出典へのリンクとデータの網羅状況を示します。",
       ),
       artifact: t(
         locale,
@@ -271,11 +271,11 @@ export default function AwardsPage({
       ],
       answer: t(
         locale,
-        "SLIC reframes how readers consume city rankings. The provocation — 'every ranking is a lie' — is paired with a per-metric source chain so readers can audit any score. Bangkok is the editorial anchor city — pure rank #66 with no public-tier seat, showing that score order and shelf placement diverge in both directions — because the median resident genuinely thrives on local income, not because of soft power or nostalgia, and because the tier rules are not gamed to force the anchor onto the shelf. The advocacy is the publication.",
-        "SLIC ปรับวิธีที่ผู้อ่านบริโภคดัชนีเมือง คำท้าทาย — 'ทุกดัชนีคือเรื่องโกหก' — มาคู่กับห่วงโซ่แหล่งที่มาต่อตัวชี้วัด ผู้อ่านตรวจสอบคะแนนได้ทุกค่า กรุงเทพฯ คือเมืองหลักทางบรรณาธิการ — อันดับล้วน #66 ไม่มีชั้นสาธารณะ แสดงให้เห็นว่าอันดับคะแนนกับการจัดชั้นแยกจากกันได้ทั้งสองทิศ — เพราะคนกรุงเทพฯ ระดับมัธยฐานเจริญงอกงามได้จริงบนรายได้ท้องถิ่น ไม่ใช่เพราะ soft power หรือความรู้สึกหวนรำลึก และเพราะกติกาชั้นไม่ถูกปรับเพื่อดันเมืองหลักขึ้นชั้น การรณรงค์คือสิ่งพิมพ์เอง",
-        "SLIC 重新框定读者消费城市排名的方式。挑衅式提问 ——「每一份排名都是谎言」—— 与逐项指标来源链相配，读者可审计任意分数。曼谷是编辑锚点城市 —— 纯分第 66 名、无公开层级席位，表明分数排序与公开层级可在两个方向上 diverge —— 因为中位居民靠本地收入真正安居，而非因为软实力或怀旧，且层级规则不会为锚点城市破例。倡导即出版物本身。",
-        "SLIC는 독자가 도시 순위를 소비하는 방식을 재구성합니다. 도발 — '모든 순위는 거짓이다' — 은 독자가 모든 점수를 감사할 수 있도록 지표별 출처 체계와 짝을 이룹니다. 방콕은 편집 앵커 도시입니다 — 순수 순위 #66, 공개 등급 없음, 점수 순서와 선반 배치가 양방향으로 갈라질 수 있음을 보여줍니다 — 중위 거주자가 현지 소득으로 실질적으로 번영하기 때문이며, 소프트 파워나 향수 때문이 아니고, 등급 규칙이 앵커를 억지로 올리지 않기 때문입니다. 옹호 자체가 출판물입니다.",
-        "SLICは読者が都市ランキングを消費する方法を再構築します。挑発——「すべてのランキングは嘘だ」——は読者が任意のスコアを監査できるよう指標別の出典チェーンと組み合わせられています。バンコクは編集アンカー都市——純粋ランク#66、公開ティアなし——スコア順位と棚配置が両方向に分岐しうることを示します——中位の居住者が現地所得で本当に繁栄しているためであり、ソフトパワーや郷愁ではなく、ティア規則がアンカーを無理やり載せないためです。アドボカシー自体が出版物です。",
+        "Bangkok illustrates the difference between score rank and public tier. It has a published rank but no tier placement. Its scorecard shows the score calculation, coverage and recorded sources.",
+        "กรุงเทพฯ แสดงความต่างระหว่างอันดับคะแนนกับระดับที่เผยแพร่ โดยมีอันดับที่เผยแพร่แต่ไม่ได้จัดเข้าระดับ ตารางคะแนนแสดงวิธีคำนวณ ความครอบคลุม และแหล่งข้อมูลที่บันทึกไว้",
+        "曼谷说明了分数排名与公开等级的区别：有公布排名，但未列入等级。评分卡显示评分计算、数据覆盖情况和已记录的来源。",
+        "방콕은 점수 순위와 공개 등급의 차이를 보여 줍니다. 발표 순위는 있지만 등급은 없습니다. 점수표에 계산 과정, 자료 범위와 기록된 출처가 나옵니다.",
+        "バンコクは得点順位と公開ティアの違いを示します。順位は公表されていますが、ティアには入りません。スコアカードは計算過程、データの網羅状況、記録された出典を示します。",
       ),
       artifact: t(
         locale,

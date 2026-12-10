@@ -8,7 +8,7 @@
 
 **สร้างเมืองน่าอยู่ · Better City, Better Life.**
 
-The Smart and Liveable Cities Index (SLIC) is a public ranking of cities on what it actually costs to build a life there. It is built as a civic publication, not a black box: the method is in this repo, every published score traces to a source, and a single machine is enough to run it.
+The Smart and Liveable Cities Index (SLIC) is a public ranking of cities on what it actually costs to build a life there. The method, scoring code and published inputs are in this repository, and a single machine is enough to run it.
 
 The published board in this snapshot (`src/data/publishedRankingData.json`, score model `slic-v3.4.0`) covers **163 cities: 158 ranked + 5 watchlist**. Five pillars. **22 scored signals + 3 diagnostics.** No paywall. No proprietary scoring engine. No 12-month lobby cycle.
 
@@ -254,4 +254,4 @@ Underlying statistical series remain under their original publishers’ terms (W
 
 ---
 
-*SLIC is free and public. Scorecards summarize coverage by data level and link to recorded sources. No city, developer, government, vendor, or sponsor paid for inclusion, weighting, placement, or editorial treatment in this index.*
+*SLIC is free and public. Scorecards summarize coverage and link to recorded sources. No city, developer, government, vendor, or sponsor paid for inclusion, weighting, placement, or editorial treatment in this index.*
