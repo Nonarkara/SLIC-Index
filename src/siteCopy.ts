@@ -12,7 +12,7 @@ const siteCopy = {
   en: {
     nav: {
       home: "Home",
-      aboutSlic: "About SLIC",
+      aboutSlic: "About the Index",
       methodology: "Methodology",
       rankings: "Rankings",
       exercise: "Exercise",
@@ -128,9 +128,9 @@ const siteCopy = {
         "This build is designed around public, aggregated, city-level and country-level data. Experimental testimony or social-listening layers must be aggregated and non-personal before publication.",
       coverage:
         "Coverage grades, fallback proxies, and missing-data rules remain visible. High GDP alone does not determine rank.",
-      collaborationLabel: "Prepared in collaboration with",
+      collaborationLabel: "Patrons and partners",
       collaboration:
-        "Created by Non Arkaraprasertkul and Associate Professor Poon Thiengburanathum as a SLIC product prepared in collaboration with the Research and Innovation Acceleration Agency for Competitiveness and Area Development (RCAD), the Ministry of Digital Economy and Society and its Digital Economy Promotion Agency, Smart City Thailand Office, ReTL and Axiom.",
+        "A research publication by Non Arkaraprasertkul and Associate Professor Poon Thiengburanathum. Patrons: PMU-A, the Research and Innovation Acceleration Agency for Competitiveness and Area Development (RCAD), and the Digital Economy Promotion Agency (depa) with its Smart City Thailand Office. Technology partners: ReTL and Axiom. Inspired by SLIC; the Index is independent of it.",
       note:
         "Methodology, weights, and source hierarchy remain declared. The next publishable release must attach trusted source URLs, source tiers, and workbook-derived scores before reopening the public ranking as final.",
     },
@@ -138,7 +138,7 @@ const siteCopy = {
   th: {
     nav: {
       home: "หน้าแรก",
-      aboutSlic: "เกี่ยวกับ SLIC",
+      aboutSlic: "เกี่ยวกับดัชนี",
       methodology: "ระเบียบวิธี",
       rankings: "การจัดอันดับ",
       exercise: "แบบฝึกหาเมือง",
@@ -254,9 +254,9 @@ const siteCopy = {
         "ต้นแบบนี้ออกแบบจากข้อมูลสาธารณะและข้อมูลรวมระดับเมืองและประเทศเท่านั้น ส่วนชั้นข้อมูลทดลองเชิงคำบอกเล่าหรือ social listening ต้องถูกรวมและตัดข้อมูลส่วนบุคคลก่อนเผยแพร่",
       coverage:
         "เกรดความครอบคลุม ตัวแทนข้อมูล และกติกาข้อมูลขาดหายจะถูกเปิดเผยอย่างชัดเจน GDP สูงเพียงอย่างเดียวไม่ทำให้เมืองชนะ",
-      collaborationLabel: "จัดทำร่วมกับ",
+      collaborationLabel: "ผู้อุปถัมภ์และพันธมิตร",
       collaboration:
-        "สร้างโดย Non Arkaraprasertkul และ Associate Professor Poon Thiengburanathum ในฐานะผลิตภัณฑ์ SLIC ที่จัดทำร่วมกับสำนักงานเร่งรัดการวิจัยและนวัตกรรมเพื่อเพิ่มความสามารถการแข่งขันและการพัฒนาพื้นที่ (รวพ.) กระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคมและสำนักงานส่งเสริมเศรษฐกิจดิจิทัล Smart City Thailand Office, ReTL และ Axiom",
+        "งานวิจัยโดย Non Arkaraprasertkul และ Associate Professor Poon Thiengburanathum ผู้อุปถัมภ์: หน่วยบริหารและจัดการทุนด้านการพัฒนาระดับพื้นที่ (บพท.) สำนักงานเร่งรัดการวิจัยและนวัตกรรมเพื่อเพิ่มความสามารถการแข่งขันและการพัฒนาพื้นที่ (รวพ.) และสำนักงานส่งเสริมเศรษฐกิจดิจิทัล (ดีป้า) พร้อมสำนักงานเมืองอัจฉริยะประเทศไทย พันธมิตรเทคโนโลยี: ReTL และ Axiom ได้แรงบันดาลใจจาก SLIC โดยดัชนีเป็นอิสระจาก SLIC",
       note:
         "ระเบียบวิธี น้ำหนัก และลำดับชั้นแหล่งข้อมูลยังคงประกาศอย่างชัดเจน รุ่นที่พร้อมเผยแพร่จริงต้องแนบ URL แหล่งข้อมูล ระดับแหล่งข้อมูล และคะแนนที่ได้จากเวิร์กบุ๊กก่อนเปิดอันดับสาธารณะอีกครั้งในฐานะฉบับสุดท้าย",
     },
@@ -264,7 +264,7 @@ const siteCopy = {
   zh: {
     nav: {
       home: "首页",
-      aboutSlic: "关于 SLIC",
+      aboutSlic: "关于本指数",
       methodology: "方法论",
       rankings: "排名",
       exercise: "匹配练习",
@@ -380,9 +380,9 @@ const siteCopy = {
         "当前版本只面向公开、聚合的城市级与国家级数据。实验性的证词或社交聆听层在公开前必须被聚合并去除个人识别信息。",
       coverage:
         "数据覆盖等级、替代代理与缺失规则会被明确公开。高 GDP 本身不能决定名次。",
-      collaborationLabel: "合作完成",
+      collaborationLabel: "赞助机构与合作伙伴",
       collaboration:
-        "该项目由 Non Arkaraprasertkul 与 Associate Professor Poon Thiengburanathum 共同发起，作为 SLIC 产品，与泰国竞争与区域发展研究与创新加速署（RCAD）、数字经济与社会部及其数字经济促进署、Smart City Thailand Office、ReTL 和 Axiom 协作完成。",
+        "本研究出版物由 Non Arkaraprasertkul 与 Associate Professor Poon Thiengburanathum 完成。赞助机构：PMU-A、泰国竞争与区域发展研究与创新加速署（RCAD）、数字经济促进署（depa）及其泰国智慧城市办公室。技术合作伙伴：ReTL 与 Axiom。构想受 SLIC 启发；本指数独立于 SLIC。",
       note:
         "方法、权重与来源层级保持公开。下一版只有在附齐可信来源 URL、来源层级与工作簿导出分数后，才应重新开放为最终公开榜单。",
     },
@@ -390,7 +390,7 @@ const siteCopy = {
   ko: {
     nav: {
       home: "홈",
-      aboutSlic: "SLIC 소개",
+      aboutSlic: "지수 소개",
       methodology: "방법론",
       rankings: "순위",
       exercise: "도시 매칭",
@@ -506,9 +506,9 @@ const siteCopy = {
         "이 빌드는 공개적이고 집계된 도시 수준 및 국가 수준 데이터를 중심으로 설계되었습니다. 실험적인 증언 또는 소셜 리스닝 레이어는 게시 전에 집계되고 비개인적이어야 합니다.",
       coverage:
         "커버리지 등급, 대체 프록시, 누락 데이터 규칙은 공개됩니다. 높은 GDP만으로는 순위가 결정되지 않습니다.",
-      collaborationLabel: "협력하여 제작",
+      collaborationLabel: "후원 기관 및 파트너",
       collaboration:
-        "Non Arkaraprasertkul과 Poon Thiengburanathum 부교수가 SLIC 제품으로 Research and Innovation Acceleration Agency for Competitiveness and Area Development(RCAD), 디지털 경제사회부 및 디지털 경제 진흥원, 태국 스마트시티 오피스, ReTL, Axiom과 협력하여 제작했습니다.",
+        "Non Arkaraprasertkul과 Poon Thiengburanathum 부교수의 연구 출판물입니다. 후원 기관: PMU-A, 경쟁력 및 지역개발 연구혁신 가속청(RCAD), 디지털 경제 진흥원(depa)과 태국 스마트시티 오피스. 기술 파트너: ReTL, Axiom. SLIC에서 영감을 받았으며 이 지수는 SLIC와 독립되어 있습니다.",
       note:
         "방법론, 가중치, 출처 계층은 계속 공개됩니다. 다음 게시 가능한 릴리스는 최종 공개 순위로 다시 열리기 전에 신뢰할 수 있는 출처 URL, 출처 계층, 워크북 기반 점수를 첨부해야 합니다.",
     },
@@ -516,7 +516,7 @@ const siteCopy = {
   ja: {
     nav: {
       home: "ホーム",
-      aboutSlic: "SLICについて",
+      aboutSlic: "本指数について",
       methodology: "方法論",
       rankings: "ランキング",
       exercise: "都市マッチング",
@@ -632,9 +632,9 @@ const siteCopy = {
         "このビルドは公開された集計済みの都市レベルおよび国レベルのデータを中心に設計されています。実験的な証言やソーシャルリスニング層は公開前に集計・匿名化する必要があります。",
       coverage:
         "カバレッジグレード、代替プロキシ、欠損データルールは公開されます。高いGDPだけでは順位は決まりません。",
-      collaborationLabel: "協力して作成",
+      collaborationLabel: "後援機関とパートナー",
       collaboration:
-        "Non ArkaraprasertkulとPoon Thiengburanathum准教授がSLIC製品として、Research and Innovation Acceleration Agency for Competitiveness and Area Development（RCAD）、デジタル経済社会省およびデジタル経済振興機構、タイスマートシティオフィス、ReTL、Axiomと共同で作成しました。",
+        "Non ArkaraprasertkulとPoon Thiengburanathum准教授による研究出版物です。後援機関：PMU-A、競争力・地域開発研究イノベーション加速機構（RCAD）、デジタル経済振興庁（depa）とタイ・スマートシティ・オフィス。テクノロジーパートナー：ReTLとAxiom。着想はSLICから得ましたが、本指数はSLICから独立しています。",
       note:
         "方法論、重み、出典の階層は公開されています。次の公開可能なリリースは、最終的な公開ランキングとして再開する前に、信頼できる出典URL、出典層、ワークブックから導出したスコアを添付する必要があります。",
     },

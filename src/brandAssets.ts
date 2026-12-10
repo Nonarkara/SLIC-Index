@@ -21,11 +21,17 @@ export interface BrandAsset {
  * onto the cream ground. The sources live in `logo-sources/logos/` and are not
  * published; the keyed marks are what the site serves.
  *
- * The order is the collaboration sentence's order, with the house mark last:
- * the partners are named left to right, and SLIC closes the line as the mark
- * that made them a row in the first place.
+ * Patrons first (PMU-A, RCAD, depa, Smart City Thailand Office), then the
+ * technology partners, in the order the footer sentence names them.
  */
 export const collaborationLogos: BrandAsset[] = [
+  {
+    name: "PMU-A (บพท.)",
+    src: "/thumbs/192/Logos/pmu-a.png",
+    alt: "หน่วยบริหารและจัดการทุนด้านการพัฒนาระดับพื้นที่ (บพท.) — PMU-A",
+    width: 192,
+    height: 134,
+  },
   {
     name: "RCAD (รวพ.)",
     src: "/thumbs/288/Logos/rcad-sdw.png",
@@ -60,12 +66,5 @@ export const collaborationLogos: BrandAsset[] = [
     alt: "Axiom",
     width: 128,
     height: 127,
-  },
-  {
-    name: "SLIC Index",
-    src: "/Logos/slic-index-monogram.png",
-    alt: "SLIC Index",
-    width: 389,
-    height: 174,
   },
 ];

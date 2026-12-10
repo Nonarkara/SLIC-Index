@@ -605,7 +605,7 @@ export default function AwardsPage({
                 onClick={(event) => navigateLink(event, onNavigate, "/about-slic")}
                 style={{ marginLeft: "0.5rem" }}
               >
-                {t(locale, "About SLIC", "เกี่ยวกับ SLIC", "关于 SLIC", "SLIC 소개", "SLICについて")}
+                {t(locale, "About the Index", "เกี่ยวกับดัชนี", "关于本指数", "지수 소개", "本指数について")}
               </a>
             </div>
           </div>

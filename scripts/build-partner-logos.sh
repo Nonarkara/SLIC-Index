@@ -24,4 +24,5 @@ python3 scripts/key-logo.py logo-sources/logos/axiom-minimal.png \
 python3 scripts/key-logo.py logo-sources/logos/rcad-sdw.png \
   public/Logos/rcad-sdw.png --name rcad-sdw
 
+python3 scripts/key-pmua.py
 echo "partner logos rebuilt"

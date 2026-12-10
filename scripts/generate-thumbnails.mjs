@@ -51,6 +51,7 @@ const FILE_RULES = {
   "Logos/smart_city_thailand_logo.png": [128],
   "Logos/depa_logo.png": [256],
   "Logos/rcad-sdw.png": [288],
+  "Logos/pmu-a.png": [192],
 };
 
 const IMAGE_EXT = new Set([".webp", ".jpg", ".jpeg", ".png"]);

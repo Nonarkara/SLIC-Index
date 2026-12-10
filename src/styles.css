@@ -7336,7 +7336,9 @@ details[open].scorecard-derived-formula summary::before {
   container: metric-plate / inline-size;
   display: flex;
   gap: 0.55rem;
-  flex: 1 1 0;
+  /* A basis, not 0: with 0 the strip never wraps and six plates share 720px,
+     pushing scores up to 100px out of their plate between 768 and 1280. */
+  flex: 1 1 14rem;
   min-width: 0;
   margin: 0;
   padding: 0.7rem 0.95rem 0.7rem 0;
@@ -7417,6 +7419,12 @@ a.metric-plate-name:hover {
 /* Where a plate is too narrow (its own width, not the viewport's) for the provenance tag, the tag goes and the
    score stays. The tag is a nicety; the score is the number. */
 @container metric-plate (max-width: 255px) {
+  /* a long value (the Thai enrolment rate) takes two lines instead of pushing the band out */
+  .metric-plate-value {
+    flex: 0 1 auto;
+    white-space: normal;
+  }
+
   .metric-plate-level {
     position: absolute;
     width: 1px;
