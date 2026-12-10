@@ -9,11 +9,11 @@ const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
 
 // Check claim-bearing fields and concepts, not a snapshot of the prose.
 const terms = {
-  en: { independent: "independent", two: "two-person", support: "in-kind", credit: "project credits", absent: "have not been supplied", weights: "weights", proxy: "proxies", limit: "does not guarantee", budget: "household budget", edition: "another year or region", unverified: "not established here", affordability: "affordability" },
-  th: { independent: "อิสระ", two: "สองคน", support: "ไม่ใช่ตัวเงิน", credit: "โครงการให้เครดิต", absent: "ยังไม่มีเอกสาร", weights: "น้ำหนัก", proxy: "ตัวแทนระดับประเทศ", limit: "ไม่ได้รับประกัน", budget: "งบครัวเรือน", edition: "อีกปีหรือภูมิภาค", unverified: "ยังไม่ได้ยืนยัน", affordability: "ความสามารถในการจ่าย" },
-  zh: { independent: "独立", two: "两位", support: "实物支持", credit: "项目将", absent: "尚未收到", weights: "权重", proxy: "代理数据", limit: "并不保证", budget: "家庭预算", edition: "其他年份或地区", unverified: "未核实", affordability: "负担能力" },
-  ko: { independent: "독립", two: "두 연구자", support: "현물 지원", credit: "프로젝트는", absent: "아직 제공되지", weights: "가중치", proxy: "대리 지표", limit: "보장하지", budget: "가계 예산", edition: "다른 연도나 지역", unverified: "확인되지", affordability: "부담 능력" },
-  ja: { independent: "独立", two: "二人", support: "現物支援", credit: "プロジェクトは", absent: "まだ提供されていません", weights: "ウェイト", proxy: "代理指標", limit: "保証しません", budget: "家計簿", edition: "別の年や地域", unverified: "確認していません", affordability: "負担可能性" },
+  en: { independent: "independent", two: "two-person", support: "in-kind", patron: "patron", noSway: "do not choose", weights: "weights", proxy: "proxies", limit: "does not guarantee", budget: "household budget", edition: "another year or region", unverified: "not established here", affordability: "affordability" },
+  th: { independent: "อิสระ", two: "สองคน", support: "ไม่ใช่ตัวเงิน", patron: "ผู้อุปถัมภ์", noSway: "ไม่ได้เลือกเมือง", weights: "น้ำหนัก", proxy: "ตัวแทนระดับประเทศ", limit: "ไม่ได้รับประกัน", budget: "งบครัวเรือน", edition: "อีกปีหรือภูมิภาค", unverified: "ยังไม่ได้ยืนยัน", affordability: "ความสามารถในการจ่าย" },
+  zh: { independent: "独立", two: "两位", support: "实物支持", patron: "赞助机构", noSway: "不挑选城市", weights: "权重", proxy: "代理数据", limit: "并不保证", budget: "家庭预算", edition: "其他年份或地区", unverified: "未核实", affordability: "负担能力" },
+  ko: { independent: "독립", two: "두 연구자", support: "현물 지원", patron: "후원 기관", noSway: "도시를 고르거나", weights: "가중치", proxy: "대리 지표", limit: "보장하지", budget: "가계 예산", edition: "다른 연도나 지역", unverified: "확인되지", affordability: "부담 능력" },
+  ja: { independent: "独立", two: "二人", support: "現物支援", patron: "後援機関", noSway: "都市の選定", weights: "ウェイト", proxy: "代理指標", limit: "保証しません", budget: "家計簿", edition: "別の年や地域", unverified: "確認していません", affordability: "負担可能性" },
 };
 
 const retiredClaims = {
@@ -32,35 +32,38 @@ function checkAttribution(profile, locale) {
   const t = terms[locale];
   includes(profile.title, t.independent, `${locale} publication identity`);
   includes(profile.title, t.two, `${locale} researcher count`);
-  includes(profile.leadsSummary, t.absent, `${locale} agency-record limit`);
+  includes(profile.summary[0], t.noSway, `${locale} patrons have no say over ranks`);
   for (const card of profile.leads) {
-    includes(card.body, t.support, `${locale} ${card.name} support scope`);
-    includes(card.body, t.credit, `${locale} ${card.name} project attribution`);
+    includes(card.body, t.patron, `${locale} ${card.name} patron credit`);
+    // In-kind compute is claimed for depa and PMU-A only, never for RCAD.
+    assert.equal(card.body.includes(t.support), card.name !== "RCAD", `${locale} ${card.name} support scope`);
   }
+  includes(profile.inspiration, "SLIC", `${locale} inspiration credit`);
   for (const concept of [t.weights, t.proxy, t.limit]) {
     includes(profile.techSummary, concept, `${locale} model limitations`);
   }
   const claims = [profile.title, profile.intro, ...profile.summary,
     profile.leadsSummary, ...profile.leads.map((c) => c.body),
-    profile.privateSummary, profile.privatePartner.body, profile.publicationSummary].join("\n");
+    profile.inspiration, profile.publicationSummary].join("\n");
   for (const claim of retiredClaims[locale]) {
     assert.ok(!claims.includes(claim), `${locale}: retired authority claim: ${claim}`);
   }
 }
 
-test("all five locales identify independent researchers and bounded agency support", () => {
+test("all five locales identify independent researchers and the four patrons", () => {
   assert.deepEqual(Object.keys(slicProfileData), locales);
   for (const locale of locales) {
     const p = slicProfileData[locale];
     checkAttribution(p, locale);
-    assert.deepEqual(p.leads.map((c) => c.name), ["DEPA", "PMU-A"]);
+    assert.deepEqual(p.leads.map((c) => c.name), ["PMU-A", "RCAD", "depa"]);
     assert.deepEqual(p.techPartners.map((c) => c.name), ["Axiom", "ReTL"]);
-    assert.equal(p.privatePartner.name, "SLIC");
-    for (const card of [...p.leads, p.privatePartner, ...p.techPartners]) {
+    assert.ok(!("privatePartner" in p), `${locale}: SLIC is an inspiration, not a delivery partner`);
+    for (const card of [...p.leads, ...p.techPartners]) {
       assert.ok(card.logoSrc, `${locale} ${card.name} mark retained`);
       assert.ok(card.body.length > 40, `${locale} ${card.name} content retained`);
     }
-    includes(p.intro, "DEPA", `${locale} agency credit`);
+    includes(p.intro, "depa", `${locale} agency credit`);
+    includes(p.intro, "RCAD", `${locale} agency credit`);
     includes(p.intro, "PMU-A", `${locale} agency credit`);
     includes(p.intro, locale === "th" ? "ดร.นน อัครประเสริฐกุล" : "Non Arkaraprasertkul", `${locale} author`);
     includes(p.intro, "Poon Thiengburanathum", `${locale} coauthor`);

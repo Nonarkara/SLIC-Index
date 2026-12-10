@@ -391,7 +391,7 @@ export default function App() {
 
     const routeTitles: Record<SitePath, Record<Locale, string>> = {
       "/traffic": { en: "Worldwide Reach", th: "การเข้าชมจากทั่วโลก", zh: "全球访问", ko: "전 세계 방문", ja: "世界からのアクセス" },
-      "/about-slic": { en: "About SLIC", th: "เกี่ยวกับ SLIC", zh: "关于 SLIC", ko: "SLIC 소개", ja: "SLICについて" },
+      "/about-slic": { en: "About the Index", th: "เกี่ยวกับดัชนี", zh: "关于本指数", ko: "지수 소개", ja: "本指数について" },
       "/awards": { en: "SLIC Submission Dossier", th: "เอกสารยื่นรางวัล SLIC", zh: "SLIC 投奖案卷", ko: "SLIC 수상 제출 서류", ja: "SLIC 応募資料" },
       "/methodology": { en: "SLIC Methodology", th: "ระเบียบวิธี SLIC", zh: "SLIC 方法论", ko: "SLIC 방법론", ja: "SLIC 方法論" },
       "/data": { en: "SLIC Data and Sources", th: "ข้อมูลและแหล่งอ้างอิง SLIC", zh: "SLIC 数据与来源", ko: "SLIC 데이터 및 출처", ja: "SLICデータと出典" },

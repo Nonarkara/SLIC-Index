@@ -97,42 +97,6 @@ export default function SlicProfilePage({
         <section className="paper-section section">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">{profile.privateLabel}</p>
-              <h2>{profile.privateTitle}</h2>
-            </div>
-            <p className="section-summary">{profile.privateSummary}</p>
-          </div>
-
-          <div className="profile-card-grid coda-grid">
-            <article className="partner-card partner-card-wide">
-              {profile.privatePartner.logoSrc && (
-                <div className="partner-card-logo">
-                  <img
-                    src={thumbSrc(`${BASE}${profile.privatePartner.logoSrc}`, 128)}
-                    alt={`${profile.privatePartner.name} logo`}
-                  />
-                </div>
-              )}
-              <p className="panel-label">{profile.privatePartner.role}</p>
-              <h3>{profile.privatePartner.name}</h3>
-              <p>{profile.privatePartner.body}</p>
-              {profile.privatePartner.url && (
-                <a
-                  className="inline-page-link"
-                  href={profile.privatePartner.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {profile.slicFootnoteLabel}
-                </a>
-              )}
-            </article>
-          </div>
-        </section>
-
-        <section className="paper-section section">
-          <div className="section-heading">
-            <div>
               <p className="eyebrow">{profile.techLabel}</p>
               <h2>{profile.techTitle}</h2>
             </div>
@@ -155,11 +119,11 @@ export default function SlicProfilePage({
               <h2>
                 {t(
                   locale,
-                  "Stages and venues SLIC has appeared on",
-                  "เวทีและงานที่ SLIC ออกตัวจริงต่อสาธารณะ",
-                  "SLIC 公开亮相的舞台与活动",
-                  "SLIC이 공식 발표한 무대와 행사",
-                  "SLICが公式発表したステージと会場",
+                  "Stages and venues the Index has appeared on",
+                  "เวทีและงานที่ดัชนีออกตัวจริงต่อสาธารณะ",
+                  "本指数公开亮相的舞台与活动",
+                  "이 지수가 공식 발표된 무대와 행사",
+                  "本指数が公式発表されたステージと会場",
                 )}
               </h2>
             </div>
@@ -275,17 +239,6 @@ export default function SlicProfilePage({
 
             <a
               className="paper-card profile-logo-card"
-              href={OFFICIAL_SLIC_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <p className="panel-label">{profile.resourceLabel}</p>
-              <h3>{profile.externalLabel}</h3>
-              <p>{profile.slicFootnoteLabel}</p>
-            </a>
-
-            <a
-              className="paper-card profile-logo-card"
               href={appHref("/awards")}
               onClick={(event) => navigateLink(event, onNavigate, "/awards")}
             >
@@ -307,6 +260,13 @@ export default function SlicProfilePage({
               </p>
             </a>
           </div>
+
+          <p className="section-summary">
+            {profile.inspiration}{" "}
+            <a className="inline-page-link" href={OFFICIAL_SLIC_URL} target="_blank" rel="noopener noreferrer">
+              {profile.inspirationLinkLabel}
+            </a>
+          </p>
         </section>
       </main>
 

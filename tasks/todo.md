@@ -36,7 +36,13 @@ the bundle has **937 of 3,586 scored values (26%) with no source URL**, 474 `der
 
 ---
 
-## Progress (updated 2026-12-09, evening)
+## Progress (updated 2026-12-10)
+
+2026-12-10, per Dr Non: patrons are PMU-A, RCAD, depa / Smart City Thailand Office; SLIC is the inspiration only
+and the Index is separate from it. PMU-A mark is a keyed variant (`scripts/key-pmua.py`) until the agency's own
+transparent artwork arrives. Plate overflow at 768-1280px fixed (plates wrap). Note: RCAD was set up to merge
+PMU-A and two sister units — confirm how the agencies want to be credited.
+
 
 | Step | State |
 |---|---|

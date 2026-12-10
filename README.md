@@ -225,12 +225,14 @@ Custom CSS only — no Tailwind. Design tokens live in `src/styles.css`.
 
 **Dr Non Arkaraprasertkul** and **Associate Professor Poon Thiengburanathum**, in the civic-studio practice of **Axiom X Co., Ltd.**, with research-pipeline and presentation collaboration **Axiom × ReTL**.
 
-In-kind computing/platform support and public-interest collaboration (logos on the site, not a rank-for-hire arrangement):
+**Patrons of the project:**
 
-- Ministry of Digital Economy and Society, Thailand
-- Digital Economy Promotion Agency (depa)
+- PMU-A (Program Management Unit for Area Based Development): in-kind computing and platform support
+- RCAD (Research and Innovation Acceleration Agency for Competitiveness and Area Development)
+- Digital Economy Promotion Agency (depa), Ministry of Digital Economy and Society: in-kind computing and platform support
 - Smart City Thailand Office
-- PMU-A (Program Management Unit for Area-Based Development)
+
+The idea took its inspiration from SLIC; the SLIC Index is now a separate publication. Patrons do not choose cities, set weights, or change a rank.
 
 The index has no commercial relationship with any city beyond that infrastructure support. No city, developer, government, vendor, or sponsor paid for inclusion, weighting, placement, or editorial treatment. Agency logos are not a claim that SLIC is an official UN, ministry, or cabinet ranking.
 
