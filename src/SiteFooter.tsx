@@ -217,7 +217,7 @@ export default function SiteFooter({
       {/* The row of key supporters, across the full width of the footer.
           It used to be a third column of the grid: four logos in four
           bordered boxes, wrapped onto two rows, with a hole in the corner
-          and a white plate under each mark. Six marks in one line need the
+          and a white plate under each mark. The marks in one line need the
           width of the page, not the width of a column. */}
       <section className="site-footer-supporters" aria-label={copy.footer.collaborationLabel}>
         <div className="site-footer-supporters-text">

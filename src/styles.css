@@ -2127,7 +2127,7 @@ section[id] {
    scripts/build-partner-logos.sh, so it sits on the ground with nothing
    behind it. The frames this replaced were 390px wide and held a 90px
    logo — a border drawn around nothing, wrapped onto two rows, with a
-   hole in the corner. Six marks in one line need the width of the page,
+   hole in the corner. One line of marks needs the width of the page,
    not the width of a column, so the band is its own section. */
 .site-footer-supporters {
   display: grid;
@@ -2151,17 +2151,18 @@ section[id] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  /* Never wraps. The row is the point: six marks in one line. The height
+  /* Never wraps. The row is the point: all marks in one line. The height
      scales with the viewport so the line still fits on a phone, and the
      spatial gate treats a wrap here as a defect, not as a phone being
      narrow. */
   flex-wrap: nowrap;
-  gap: 0.5rem 1rem;
+  gap: clamp(0.375rem, 1.4vw, 1rem);
 }
 
 .partner-logo {
   display: block;
   flex: 0 1 auto;
+  min-width: 0;
   height: clamp(1.5rem, 4vw, 3.4rem);
   width: auto;
   max-width: 100%;
@@ -3159,7 +3160,6 @@ section[id] {
   border-radius: 0;
 }
 
-.field-ledger,
 .paper-visual-strip {
   display: grid;
   grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
@@ -3168,30 +3168,11 @@ section[id] {
   align-items: start;
 }
 
-.field-ledger-copy h2 {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-size: var(--fs-display);
-  line-height: 1.12;
-  letter-spacing: normal;
-  max-width: 10ch;
-}
-
-.field-ledger-grid {
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 0.85rem;
-}
-
 .photo-frame {
   grid-column: span 6;
   display: grid;
   gap: 0.55rem;
   margin: 0;
-}
-
-.photo-frame-wide {
-  grid-column: span 12;
 }
 
 .photo-frame img {
@@ -3977,10 +3958,6 @@ section[id] {
   gap: 1rem;
 }
 
-.photo-frame-support {
-  grid-column: span 1;
-}
-
 .photo-frame figcaption {
   color: var(--text-soft);
   font-size: var(--fs-small);
@@ -4282,7 +4259,6 @@ section[id] {
   .index-grid,
   .manifesto-layout,
   .ranking-detail-layout,
-  .field-ledger,
   .paper-visual-strip,
   .data-level-grid,
   .data-source-labels,
@@ -4329,8 +4305,7 @@ section[id] {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .photo-frame,
-  .photo-frame-wide {
+  .photo-frame {
     grid-column: span 12;
   }
 
@@ -4405,10 +4380,6 @@ section[id] {
   /* On mobile, hide the iframe (unusable) — the download button is the only action */
   .pdf-viewer-frame-shell {
     display: none;
-  }
-
-  .field-ledger-grid {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   .profile-logo-card {

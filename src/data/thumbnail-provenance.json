@@ -176,17 +176,11 @@
   "photos/city-taipei.webp": {
     "source": "fb4694a968fcb00b31f10b55b324fc98538c738628731901e5a5be51a7fac587"
   },
-  "photos/profile-group-depa.webp": {
-    "source": "525335a66a2579742255ea9f3b1ebe907a53e0e07bee99520f4e45eb1b4f4822"
-  },
   "photos/profile-roundtable.webp": {
     "source": "6966cb1899894357bc8cc7b2c11f4c39ec33f5e54fffd27a90a6125c1d29de68"
   },
   "photos/profile-speaker.webp": {
     "source": "b731b6899efbee207921e669b15d12ab1f4a7e49cb1bf23b87286a874f30ca2c"
-  },
-  "photos/profile-team-asean.webp": {
-    "source": "b5c81d603c79a03c16a87f677f18bf35a0b4bd32c554f7ea5f8b20fefe4ae3a7"
   },
   "photos/report-city-fountain.webp": {
     "source": "4c97738f7dedd42ef4edbe34782ddcc9f2547021b02d81bd25b135a1faae1273"
@@ -262,5 +256,8 @@
   },
   "Logos/pmu-a.png": {
     "source": "c6cd00bd4abbd8752cb476377ff6d7074481bc8f66a4cd264831089b4cc6a711"
+  },
+  "Logos/mobile-ai.png": {
+    "source": "c0df027f4d797d1acd8c549bfa80853e70b066af20fa436a78fb6cdfd131576d"
   }
 }

@@ -193,17 +193,11 @@
   "photos/city-taipei.webp": {
     "960": "thumbs/960/photos/city-taipei.webp"
   },
-  "photos/profile-group-depa.webp": {
-    "960": "thumbs/960/photos/profile-group-depa.webp"
-  },
   "photos/profile-roundtable.webp": {
     "960": "thumbs/960/photos/profile-roundtable.webp"
   },
   "photos/profile-speaker.webp": {
     "960": "thumbs/960/photos/profile-speaker.webp"
-  },
-  "photos/profile-team-asean.webp": {
-    "960": "thumbs/960/photos/profile-team-asean.webp"
   },
   "photos/report-city-fountain.webp": {
     "960": "thumbs/960/photos/report-city-fountain.webp"
@@ -279,5 +273,8 @@
   },
   "Logos/pmu-a.png": {
     "192": "thumbs/192/Logos/pmu-a.png"
+  },
+  "Logos/mobile-ai.png": {
+    "80": "thumbs/80/Logos/mobile-ai.png"
   }
 }

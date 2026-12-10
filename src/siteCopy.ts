@@ -130,7 +130,7 @@ const siteCopy = {
         "Coverage grades, fallback proxies, and missing-data rules remain visible. High GDP alone does not determine rank.",
       collaborationLabel: "Patrons and partners",
       collaboration:
-        "A research publication by Non Arkaraprasertkul and Associate Professor Poon Thiengburanathum. Patrons: PMU-A, the Research and Innovation Acceleration Agency for Competitiveness and Area Development (RCAD), and the Digital Economy Promotion Agency (depa) with its Smart City Thailand Office. Technology partners: ReTL and Axiom. Inspired by SLIC; the Index is independent of it.",
+        "A research publication by Non Arkaraprasertkul and Associate Professor Poon Thiengburanathum. Patrons: PMU-A, the Research and Innovation Acceleration Agency for Competitiveness and Area Development (RCAD), and the Digital Economy Promotion Agency (depa) with its Smart City Thailand Office. Technology partners: ReTL and Axiom. Supporting partner: Mobile AI.",
       note:
         "Methodology, weights, and source hierarchy remain declared. The next publishable release must attach trusted source URLs, source tiers, and workbook-derived scores before reopening the public ranking as final.",
     },
@@ -256,7 +256,7 @@ const siteCopy = {
         "เกรดความครอบคลุม ตัวแทนข้อมูล และกติกาข้อมูลขาดหายจะถูกเปิดเผยอย่างชัดเจน GDP สูงเพียงอย่างเดียวไม่ทำให้เมืองชนะ",
       collaborationLabel: "ผู้อุปถัมภ์และพันธมิตร",
       collaboration:
-        "งานวิจัยโดย Non Arkaraprasertkul และ Associate Professor Poon Thiengburanathum ผู้อุปถัมภ์: หน่วยบริหารและจัดการทุนด้านการพัฒนาระดับพื้นที่ (บพท.) สำนักงานเร่งรัดการวิจัยและนวัตกรรมเพื่อเพิ่มความสามารถการแข่งขันและการพัฒนาพื้นที่ (รวพ.) และสำนักงานส่งเสริมเศรษฐกิจดิจิทัล (ดีป้า) พร้อมสำนักงานเมืองอัจฉริยะประเทศไทย พันธมิตรเทคโนโลยี: ReTL และ Axiom ได้แรงบันดาลใจจาก SLIC โดยดัชนีเป็นอิสระจาก SLIC",
+        "งานวิจัยโดย Non Arkaraprasertkul และ Associate Professor Poon Thiengburanathum ผู้อุปถัมภ์: หน่วยบริหารและจัดการทุนด้านการพัฒนาระดับพื้นที่ (บพท.) สำนักงานเร่งรัดการวิจัยและนวัตกรรมเพื่อเพิ่มความสามารถการแข่งขันและการพัฒนาพื้นที่ (รวพ.) และสำนักงานส่งเสริมเศรษฐกิจดิจิทัล (ดีป้า) พร้อมสำนักงานเมืองอัจฉริยะประเทศไทย พันธมิตรเทคโนโลยี: ReTL และ Axiom พันธมิตรผู้สนับสนุน: Mobile AI",
       note:
         "ระเบียบวิธี น้ำหนัก และลำดับชั้นแหล่งข้อมูลยังคงประกาศอย่างชัดเจน รุ่นที่พร้อมเผยแพร่จริงต้องแนบ URL แหล่งข้อมูล ระดับแหล่งข้อมูล และคะแนนที่ได้จากเวิร์กบุ๊กก่อนเปิดอันดับสาธารณะอีกครั้งในฐานะฉบับสุดท้าย",
     },
@@ -382,7 +382,7 @@ const siteCopy = {
         "数据覆盖等级、替代代理与缺失规则会被明确公开。高 GDP 本身不能决定名次。",
       collaborationLabel: "赞助机构与合作伙伴",
       collaboration:
-        "本研究出版物由 Non Arkaraprasertkul 与 Associate Professor Poon Thiengburanathum 完成。赞助机构：PMU-A、泰国竞争与区域发展研究与创新加速署（RCAD）、数字经济促进署（depa）及其泰国智慧城市办公室。技术合作伙伴：ReTL 与 Axiom。构想受 SLIC 启发；本指数独立于 SLIC。",
+        "本研究出版物由 Non Arkaraprasertkul 与 Associate Professor Poon Thiengburanathum 完成。赞助机构：PMU-A、泰国竞争与区域发展研究与创新加速署（RCAD）、数字经济促进署（depa）及其泰国智慧城市办公室。技术合作伙伴：ReTL 与 Axiom。支持伙伴：Mobile AI。",
       note:
         "方法、权重与来源层级保持公开。下一版只有在附齐可信来源 URL、来源层级与工作簿导出分数后，才应重新开放为最终公开榜单。",
     },
@@ -508,7 +508,7 @@ const siteCopy = {
         "커버리지 등급, 대체 프록시, 누락 데이터 규칙은 공개됩니다. 높은 GDP만으로는 순위가 결정되지 않습니다.",
       collaborationLabel: "후원 기관 및 파트너",
       collaboration:
-        "Non Arkaraprasertkul과 Poon Thiengburanathum 부교수의 연구 출판물입니다. 후원 기관: PMU-A, 경쟁력 및 지역개발 연구혁신 가속청(RCAD), 디지털 경제 진흥원(depa)과 태국 스마트시티 오피스. 기술 파트너: ReTL, Axiom. SLIC에서 영감을 받았으며 이 지수는 SLIC와 독립되어 있습니다.",
+        "Non Arkaraprasertkul과 Poon Thiengburanathum 부교수의 연구 출판물입니다. 후원 기관: PMU-A, 경쟁력 및 지역개발 연구혁신 가속청(RCAD), 디지털 경제 진흥원(depa)과 태국 스마트시티 오피스. 기술 파트너: ReTL, Axiom. 지원 파트너: Mobile AI.",
       note:
         "방법론, 가중치, 출처 계층은 계속 공개됩니다. 다음 게시 가능한 릴리스는 최종 공개 순위로 다시 열리기 전에 신뢰할 수 있는 출처 URL, 출처 계층, 워크북 기반 점수를 첨부해야 합니다.",
     },
@@ -634,7 +634,7 @@ const siteCopy = {
         "カバレッジグレード、代替プロキシ、欠損データルールは公開されます。高いGDPだけでは順位は決まりません。",
       collaborationLabel: "後援機関とパートナー",
       collaboration:
-        "Non ArkaraprasertkulとPoon Thiengburanathum准教授による研究出版物です。後援機関：PMU-A、競争力・地域開発研究イノベーション加速機構（RCAD）、デジタル経済振興庁（depa）とタイ・スマートシティ・オフィス。テクノロジーパートナー：ReTLとAxiom。着想はSLICから得ましたが、本指数はSLICから独立しています。",
+        "Non ArkaraprasertkulとPoon Thiengburanathum准教授による研究出版物です。後援機関：PMU-A、競争力・地域開発研究イノベーション加速機構（RCAD）、デジタル経済振興庁（depa）とタイ・スマートシティ・オフィス。テクノロジーパートナー：ReTLとAxiom。支援パートナー：Mobile AI。",
       note:
         "方法論、重み、出典の階層は公開されています。次の公開可能なリリースは、最終的な公開ランキングとして再開する前に、信頼できる出典URL、出典層、ワークブックから導出したスコアを添付する必要があります。",
     },

@@ -1,6 +1,5 @@
 import type { Locale } from "./types";
 
-export const OFFICIAL_SLIC_URL = "https://nonarkara.github.io/slic-landing-page/slic/";
 const DEPA_URL = "https://www.depa.or.th/";
 const PMUA_URL = "https://www.nxpo.or.th/A/";
 const AXIOM_URL = "https://nonarkara.github.io/Axiom/";
@@ -27,14 +26,9 @@ interface SlicProfileContent {
   techTitle: string;
   techSummary: string;
   techPartners: PartnerCard[];
-  publicationLabel: string;
-  publicationTitle: string;
-  publicationSummary: string;
   resourceLabel: string;
   resourcesTitle: string;
   bridgeBody: string;
-  inspiration: string;
-  inspirationLinkLabel: string;
   methodologyLabel: string;
 }
 
@@ -47,7 +41,6 @@ export const slicProfileData: Record<Locale, SlicProfileContent> = {
     summaryTitle: "Why this framing",
     summary: [
       "Patrons back the project. They do not choose cities, set weights, or change a rank.",
-      "The idea took its inspiration from SLIC. The Index is now a separate publication.",
       "Methodology, weights, scoring, and provenance are all published openly — no paid placement, no sponsor influence on rank.",
     ],
     leadsLabel: "Patrons",
@@ -95,16 +88,10 @@ export const slicProfileData: Record<Locale, SlicProfileContent> = {
         logoSrc: "/Logos/retl_logo.png",
       },
     ],
-    publicationLabel: "Publication context",
-    publicationTitle: "A public-interest index, published in the open.",
-    publicationSummary:
-      "The live board, methodology, Thailand track, and scoring workbook are outputs of this independent research publication. The photos below document convening, dialogue, and the public presentation of the work. They preserve the project's history, but do not themselves establish agency commissioning, publishing authority, endorsement, or independent academic review.",
     resourceLabel: "Resources",
     resourcesTitle: "Go deeper",
     bridgeBody:
       "Open the methodology paper for the full scoring specification, anchors, and source tiers.",
-    inspiration: "The Index grew out of ideas from SLIC and is now independent of it.",
-    inspirationLinkLabel: "About SLIC, the inspiration",
     methodologyLabel: "Open the methodology paper",
   },
   th: {
@@ -115,7 +102,6 @@ export const slicProfileData: Record<Locale, SlicProfileContent> = {
     summaryTitle: "ทำไมต้องจัดกรอบแบบนี้",
     summary: [
       "ผู้อุปถัมภ์สนับสนุนโครงการ แต่ไม่ได้เลือกเมือง กำหนดน้ำหนัก หรือเปลี่ยนอันดับ",
-      "แนวคิดได้แรงบันดาลใจจาก SLIC ปัจจุบันดัชนีเป็นสิ่งพิมพ์แยกต่างหาก",
       "ระเบียบวิธี น้ำหนัก คะแนน และแหล่งอ้างอิงเปิดเผยทั้งหมด ไม่มีตำแหน่งที่ซื้อได้ ไม่มีอิทธิพลของผู้สนับสนุนต่ออันดับ",
     ],
     leadsLabel: "ผู้อุปถัมภ์โครงการ",
@@ -163,16 +149,10 @@ export const slicProfileData: Record<Locale, SlicProfileContent> = {
         logoSrc: "/Logos/retl_logo.png",
       },
     ],
-    publicationLabel: "บริบทของสิ่งพิมพ์",
-    publicationTitle: "ดัชนีเพื่อสาธารณะ เผยแพร่อย่างเปิดเผย",
-    publicationSummary:
-      "บอร์ดแบบสด ระเบียบวิธี เส้นทางประเทศไทย และเวิร์กบุ๊กคะแนนเป็นผลลัพธ์ของสิ่งพิมพ์งานวิจัยอิสระนี้ ภาพด้านล่างบันทึกการประชุม การสนทนา และการนำเสนองานต่อสาธารณะ โดยรักษาประวัติของโครงการไว้ แต่ภาพไม่ได้ยืนยันการว่าจ้าง อำนาจเผยแพร่ การรับรองจากหน่วยงาน หรือการทบทวนทางวิชาการอย่างอิสระ",
     resourceLabel: "ทรัพยากร",
     resourcesTitle: "ลงลึกเพิ่มเติม",
     bridgeBody:
       "เปิดหน้าระเบียบวิธีเพื่อดูข้อกำหนดการให้คะแนน จุดอ้างอิง และระดับแหล่งข้อมูลทั้งหมด",
-    inspiration: "ดัชนีเติบโตจากแนวคิดของ SLIC และปัจจุบันเป็นอิสระจาก SLIC",
-    inspirationLinkLabel: "รู้จัก SLIC ผู้จุดแรงบันดาลใจ",
     methodologyLabel: "เปิดหน้าระเบียบวิธี",
   },
   zh: {
@@ -183,7 +163,6 @@ export const slicProfileData: Record<Locale, SlicProfileContent> = {
     summaryTitle: "为何如此定位",
     summary: [
       "赞助机构支持本项目，但不挑选城市、不设定权重、不改变排名。",
-      "本指数的构想受 SLIC 启发，如今是一份独立的出版物。",
       "方法、权重、评分与数据来源全部公开——没有付费上榜，没有赞助方影响排名。",
     ],
     leadsLabel: "项目赞助机构",
@@ -231,16 +210,10 @@ export const slicProfileData: Record<Locale, SlicProfileContent> = {
         logoSrc: "/Logos/retl_logo.png",
       },
     ],
-    publicationLabel: "发布语境",
-    publicationTitle: "公共利益指数，公开发布。",
-    publicationSummary:
-      "实时榜单、方法论、泰国分榜和评分工作簿是本独立研究出版物的成果。下方照片记录了会议、对话及公开展示，保留项目历史，但照片本身不能证明机构委托、出版授权、认可或独立学术评审。",
     resourceLabel: "资源",
     resourcesTitle: "深入阅读",
     bridgeBody:
       "打开方法论文件查看完整评分规格、锚点与来源分级。",
-    inspiration: "本指数源自 SLIC 的启发，现已独立于 SLIC。",
-    inspirationLinkLabel: "了解启发本指数的 SLIC",
     methodologyLabel: "打开方法论文件",
   },
   ko: {
@@ -251,7 +224,6 @@ export const slicProfileData: Record<Locale, SlicProfileContent> = {
     summaryTitle: "이 접근 방식의 의미",
     summary: [
       "후원 기관은 프로젝트를 지원하지만 도시를 고르거나 가중치를 정하거나 순위를 바꾸지 않습니다.",
-      "이 지수의 발상은 SLIC에서 영감을 받았으며, 지금은 별도의 출판물입니다.",
       "방법론, 가중치, 점수, 출처는 모두 공개됩니다. 유료 게재는 없으며, 후원자가 순위에 영향을 미치지 않습니다.",
     ],
     leadsLabel: "후원 기관",
@@ -299,16 +271,10 @@ export const slicProfileData: Record<Locale, SlicProfileContent> = {
         logoSrc: "/Logos/retl_logo.png",
       },
     ],
-    publicationLabel: "발행 맥락",
-    publicationTitle: "공공이익 인덱스, 공개적으로 발행됩니다.",
-    publicationSummary:
-      "실시간 순위표, 방법론, 태국 트랙 및 점수 워크북은 이 독립 연구 출판물의 결과물입니다. 아래 사진은 회의, 대화 및 공개 발표를 기록하며 프로젝트의 역사를 보존합니다. 사진 자체가 기관 위탁, 발행 권한, 보증 또는 독립 학술 검토를 입증하지는 않습니다.",
     resourceLabel: "리소스",
     resourcesTitle: "더 깊이 살펴보기",
     bridgeBody:
       "방법론 문서를 열어 전체 점수 산정 사양, 앵커, 출처 등급을 확인하십시오.",
-    inspiration: "이 지수는 SLIC의 영감에서 출발했으며 현재는 SLIC와 독립되어 있습니다.",
-    inspirationLinkLabel: "영감을 준 SLIC 알아보기",
     methodologyLabel: "방법론 문서 열기",
   },
   ja: {
@@ -319,7 +285,6 @@ export const slicProfileData: Record<Locale, SlicProfileContent> = {
     summaryTitle: "このフレーミングの意義",
     summary: [
       "後援機関はプロジェクトを支えますが、都市の選定、ウェイトの設定、順位の変更は行いません。",
-      "この指数の着想はSLICから得たもので、現在は独立した出版物です。",
       "方法論、ウェイト、スコア、出典はすべて公開されています。有料掲載はなく、スポンサーが順位に影響を与えることもありません。",
     ],
     leadsLabel: "後援機関",
@@ -367,16 +332,10 @@ export const slicProfileData: Record<Locale, SlicProfileContent> = {
         logoSrc: "/Logos/retl_logo.png",
       },
     ],
-    publicationLabel: "発行の文脈",
-    publicationTitle: "公益インデックス、公開で発行。",
-    publicationSummary:
-      "ライブ順位表、方法論、タイランドトラック、スコアリングワークブックは、この独立した研究出版物の成果です。下の写真は会合、対話、公開発表を記録し、プロジェクトの歴史を残します。ただし写真自体は機関の委託、発行権限、保証、独立した学術審査を証明しません。",
     resourceLabel: "リソース",
     resourcesTitle: "さらに深く読む",
     bridgeBody:
       "方法論文書を開いて、完全なスコアリング仕様、アンカー、出典階層を確認してください。",
-    inspiration: "本指数はSLICの着想から生まれ、現在はSLICから独立しています。",
-    inspirationLinkLabel: "着想の源となったSLICについて",
     methodologyLabel: "方法論文書を開く",
   },
 };

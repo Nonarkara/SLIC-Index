@@ -1,6 +1,5 @@
-import { profilePhotos } from "./profilePhotos";
 import { appHref } from "./routing";
-import { OFFICIAL_SLIC_URL, slicProfileData, type PartnerCard } from "./slicProfileData";
+import { slicProfileData, type PartnerCard } from "./slicProfileData";
 import SiteFooter from "./SiteFooter";
 import type { Locale, SitePath } from "./types";
 import { t } from "./i18n";
@@ -191,31 +190,6 @@ export default function SlicProfilePage({
           </div>
         </section>
 
-        <section className="paper-visual-strip section" aria-label="SLIC publication context">
-          <div className="field-ledger-copy">
-            <p className="eyebrow">{profile.publicationLabel}</p>
-            <h2>{profile.publicationTitle}</h2>
-            <p className="section-summary">{profile.publicationSummary}</p>
-          </div>
-
-          <div className="field-ledger-grid">
-            {profilePhotos.map((photo, index) => (
-              <figure
-                className={index === 2 ? "photo-frame photo-frame-wide" : "photo-frame"}
-                key={photo.id}
-              >
-                <img
-                  src={thumbSrc(`${BASE}${photo.src}`, 960)}
-                  alt={photo.alt}
-                  loading="lazy"
-                  width={photo.width}
-                  height={photo.height}
-                />
-                <figcaption>{photo.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
 
         <section className="paper-section section">
           <div className="section-heading">
@@ -261,12 +235,6 @@ export default function SlicProfilePage({
             </a>
           </div>
 
-          <p className="section-summary">
-            {profile.inspiration}{" "}
-            <a className="inline-page-link" href={OFFICIAL_SLIC_URL} target="_blank" rel="noopener noreferrer">
-              {profile.inspirationLinkLabel}
-            </a>
-          </p>
         </section>
       </main>
 
