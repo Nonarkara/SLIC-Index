@@ -7390,8 +7390,8 @@ a.metric-plate-name:hover {
 /* Where a plate is too narrow (its own width, not the viewport's) for the provenance tag, the tag goes and the
    score stays. The tag is a nicety; the score is the number. */
 @container metric-plate (max-width: 255px) {
-  /* a long value (the Thai enrolment rate) takes two lines instead of pushing the band out */
-  .metric-plate-value {
+  /* Beat the later base rule so long values can wrap on narrow plates. */
+  .metric-plate-read .metric-plate-value {
     flex: 0 1 auto;
     white-space: normal;
   }

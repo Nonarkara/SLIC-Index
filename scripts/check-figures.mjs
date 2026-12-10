@@ -543,6 +543,21 @@ try {
     checkTrace(await page.evaluate(CITY_PROBE), other);
   }
 
+  const thai = await browser.newPage({ viewport: { width: 768, height: 900 } });
+  await thai.addInitScript(() => localStorage.setItem("slic-locale", "th"));
+  await thai.goto(`${base}/city/${CITY}`, { waitUntil: "domcontentloaded" });
+  const education = thai.locator('[data-metric="capability_education_quality"] .metric-plate-read');
+  await education.waitFor({ timeout: 15000 });
+  await thai.evaluate(() => document.fonts.ready);
+  const thaiOverflow = await education.evaluate(el => ({
+    locale: document.documentElement.lang,
+    pixels: el.scrollWidth - el.clientWidth,
+  }));
+  if (thaiOverflow.locale !== "th" || thaiOverflow.pixels > 1) {
+    fail(`Bangkok Thai enrolment @768: locale ${thaiOverflow.locale}, value row spills ${thaiOverflow.pixels}px`);
+  }
+  await thai.close();
+
   await browser.close();
 } catch (error) {
   failures.push(`the gate could not run: ${error.message}`);
