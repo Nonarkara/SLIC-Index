@@ -129,11 +129,11 @@ export default function SlicProfilePage({
             <p className="section-summary">
               {t(
                 locale,
-                "Verified public appearances of SLIC. Used as evidence in award submissions. New events land here only after they are confirmed and recorded.",
-                "เหตุการณ์ที่ตรวจสอบได้ของ SLIC บนเวทีสาธารณะ ใช้เป็นหลักฐานสำหรับการยื่นรางวัล เหตุการณ์ใหม่จะเพิ่มเข้ามาเมื่อตรวจสอบและบันทึกได้แล้ว",
-                "SLIC 在公开舞台上的可核验出席。作为投奖佐证使用。新事件经核验后再补入。",
-                "SLIC의 검증된 공개 발표 기록입니다. 어워드 출품 증빙으로 활용되며, 새로운 행사는 확인 및 기록 후에만 추가됩니다.",
-                "SLICの検証済み公開発表記録です。アワード応募の証憑として使用され、新しいイベントは確認・記録後にのみ追加されます。",
+                "Verified public appearances of SLIC Index. Used as evidence in award submissions. New events land here only after they are confirmed and recorded.",
+                "เหตุการณ์ที่ตรวจสอบได้ของ SLIC Index บนเวทีสาธารณะ ใช้เป็นหลักฐานสำหรับการยื่นรางวัล เหตุการณ์ใหม่จะเพิ่มเข้ามาเมื่อตรวจสอบและบันทึกได้แล้ว",
+                "SLIC Index 在公开舞台上的可核验出席。作为投奖佐证使用。新事件经核验后再补入。",
+                "SLIC Index의 검증된 공개 발표 기록입니다. 어워드 출품 증빙으로 활용되며, 새로운 행사는 확인 및 기록 후에만 추가됩니다.",
+                "SLIC Indexの検証済み公開発表記録です。アワード応募の証憑として使用され、新しいイベントは確認・記録後にのみ追加されます。",
               )}
             </p>
           </div>
@@ -177,7 +177,7 @@ export default function SlicProfilePage({
                 {t(locale, "Additional appearances · tracked via the Submissions link", "งานเพิ่มเติม · ติดตามผ่านลิงก์ Submissions", "更多活动 · 通过投奖案卷链接追踪", "추가 활동 · Submissions 링크를 통해 확인 가능", "その他の活動 · Submissionsリンクで確認可能")}
               </h3>
               <p>
-                {t(locale, "Future conferences, panels, and invited talks land here only after confirmation. See /history for the full development arc of SLIC in the meantime.", "งาน วงสัมมนา และการเชิญพูดในอนาคตจะถูกบันทึกที่นี่เมื่อยืนยันแล้ว ระหว่างนี้สามารถดู /history เพื่ออ่านเส้นทางการพัฒนา SLIC แบบครบถ้วน", "未来的会议、论坛与受邀演讲将在确认后记录于此。在此期间请访问 /history 阅读 SLIC 的完整发展路径。", "향후 컨퍼런스, 패널 및 초청 강연은 확인된 후에만 여기에 기록됩니다. 그동안 SLIC의 전체 개발 과정은 /history에서 확인하세요.", "今後のカンファレンス、パネル、招待講演は確認後にのみここに記録されます。それまでの間、SLICの完全な開発の軌跡については/historyをご覧ください。")}
+                {t(locale, "Future conferences, panels, and invited talks land here only after confirmation. See /history for the full development arc of SLIC Index in the meantime.", "งาน วงสัมมนา และการเชิญพูดในอนาคตจะถูกบันทึกที่นี่เมื่อยืนยันแล้ว ระหว่างนี้สามารถดู /history เพื่ออ่านเส้นทางการพัฒนา SLIC Index แบบครบถ้วน", "未来的会议、论坛与受邀演讲将在确认后记录于此。在此期间请访问 /history 阅读 SLIC Index 的完整发展路径。", "향후 컨퍼런스, 패널 및 초청 강연은 확인된 후에만 여기에 기록됩니다. 그동안 SLIC Index의 전체 개발 과정은 /history에서 확인하세요.", "今後のカンファレンス、パネル、招待講演は確認後にのみここに記録されます。それまでの間、SLIC Indexの完全な開発の軌跡については/historyをご覧ください。")}
               </p>
               <a
                 className="inline-page-link"
@@ -220,7 +220,7 @@ export default function SlicProfilePage({
                 {t(locale, "Submissions", "การยื่นรางวัล", "投奖", "어워드 출품", "アワード応募")}
               </p>
               <h3>
-                {t(locale, "SLIC Submission Dossier", "เอกสารยื่นรางวัล SLIC", "SLIC 投奖案卷", "SLIC 어워드 출품 자료집", "SLIC アワード応募ドシエ")}
+                {t(locale, "SLIC Index Submission Dossier", "เอกสารยื่นรางวัล SLIC Index", "SLIC Index 投奖案卷", "SLIC Index 어워드 출품 자료집", "SLIC Index アワード応募ドシエ")}
               </h3>
               <p>
                 {t(
