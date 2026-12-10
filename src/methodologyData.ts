@@ -1198,7 +1198,7 @@ const coreMethodologyContent: Record<CoreLocale, MethodologyData> = {
       summary:
         "A colleague asked the right question: if Montreal is #1 when you look, and you want to move, invest, or build a life there, you need to know what the city will be like in five years — not only what it scores today.",
       body:
-        "SLIC V3 answers the present. Absolute scores, open sources, no imputation. When better data arrives, ranks move. That is intentional: the board follows the city, not a frozen league table. A five-year look — projecting trajectories from the same transparent inputs — is the next capability. We will not invent fake future ranks. We will build the honest one.",
+        "V3 describes cities as they are measured today. It distinguishes city evidence from national proxies and derived values. Better evidence can change a city's rank. The five-year view is planned, not scored.",
       statusLabel: "Seeded for a future release · not scored yet",
     },
     referencesSection: {
@@ -1736,7 +1736,7 @@ const coreMethodologyContent: Record<CoreLocale, MethodologyData> = {
       summary:
         "เพื่อนร่วมงานถามคำถามที่ถูก: ถ้า Montreal เป็นที่ 1 ตอนที่คุณดู และคุณอยากย้ายไป ลงทุน หรือสร้างชีวิตที่นั่น คุณต้องรู้ว่าเมืองนั้นจะเป็นอย่างไรในอีกห้าปี — ไม่ใช่แค่คะแนนวันนี้",
       body:
-        "SLIC V3 ตอบคำถามปัจจุบัน คะแนนแบบสัมบูรณ์ แหล่งข้อมูลเปิด ไม่มีการเติมตัวเลข เมื่อข้อมูลดีขึ้น อันดับก็ขยับ นั่นตั้งใจ: กระดานตามเมือง ไม่ใช่ตารางลีกที่แช่แข็ง มุมมองห้าปี — ฉายแนวโน้มจากอินพุตชุดเดียวกันที่โปร่งใส — คือความสามารถถัดไป เราจะไม่สร้างอันดับอนาคตปลอม เราจะสร้างอันดับที่ซื่อสัตย์",
+        "V3 อธิบายเมืองจากข้อมูลที่วัดได้ในปัจจุบัน โดยแยกข้อมูลเมืองออกจากข้อมูลระดับประเทศที่ใช้แทนและค่าที่คำนวณขึ้น หลักฐานที่ดีขึ้นอาจเปลี่ยนอันดับเมืองได้ มุมมองห้าปียังอยู่ในแผนและยังไม่ได้ให้คะแนน",
       statusLabel: "เพาะไว้สำหรับเวอร์ชันถัดไป · ยังไม่ให้คะแนน",
     },
     referencesSection: {
@@ -2274,7 +2274,7 @@ const coreMethodologyContent: Record<CoreLocale, MethodologyData> = {
       summary:
         "一位同事问对了：如果蒙特利尔今天是第 1 名，而你想搬去、投资或在那里安家，你需要知道五年后它会怎样——而不只是今天的分数。",
       body:
-        "SLIC V3 回答的是当下。绝对计分、公开来源、不做数据填充。更好的数据到来时，排名会动。这是故意的：榜单跟着城市走，不是冻住的联赛表。五年展望——用同一套透明输入推演轨迹——是下一步能力。我们不会捏造虚假的未来排名。我们要做诚实的那一个。",
+        "V3 描述的是目前可测量的城市状况，区分城市证据、国家层面的代理数据和派生值。更好的证据可能改变城市排名。五年展望仍在计划中，尚未评分。",
       statusLabel: "已作为未来版本种子 · 尚未计分",
     },
     referencesSection: {

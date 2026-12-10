@@ -464,11 +464,11 @@ export default function HomePage({
           <p className="hp-thesis-body">
             {t(
               locale,
-              "Five declared pillars. Twenty-two scored metric lines plus three visible diagnostics, each value traced back to its source. No imputation, no paid placement, no composite buried in a PDF you have to trust. Disagree with the weights? Good — drag them below and see what actually changes. When better data arrives, ranks move — that is the index following the city, not a frozen league table.",
-              "ห้าเสาหลักที่ประกาศชัด ยี่สิบสอง metric line ที่ให้คะแนนพร้อมสาม diagnostic ที่มองเห็นได้ ทุกค่าตรวจสอบกลับไปยังแหล่งที่มาได้ ไม่มีการเติมข้อมูล ไม่มีเมืองจ่ายเงินเพื่อเข้าร่วม ไม่มีสูตรซ่อนในไฟล์ PDF ที่ต้องเชื่อโดยดุษณี ไม่เห็นด้วยกับน้ำหนัก? ดีมาก — ลากด้านล่างแล้วดูว่าอะไรเปลี่ยน เมื่อข้อมูลดีขึ้น อันดับก็ขยับ — นั่นคือดัชนีที่ตามเมือง ไม่ใช่ตารางลีกที่แช่แข็ง",
-              "五个公开支柱。二十二条计分指标加三条可见的诊断指标，每个数值都可追溯到来源。没有数据填充，没有付费排名，没有藏在 PDF 里叫你盲目相信的公式。不同意这些权重？很好——拖动下方滑块，看看什么真的会变。更好的数据到来时，排名会动——这是指数跟着城市走，不是冻住的联赛表。",
-              "다섯 개의 선언된 기둥. 스물두 개의 채점 지표와 세 개의 공개 진단 지표, 각 값은 출처까지 추적 가능합니다. 대체 데이터 없음, 유료 순위 없음, 믿어야만 하는 PDF 속 공식 없음. 가중치에 동의하지 않습니까? 좋습니다 — 아래에서 드래그해 무엇이 실제로 바뀌는지 확인하세요. 더 나은 데이터가 오면 순위가 움직입니다 — 도시가 보드를 움직이는 것이며, 고정된 리그가 아닙니다.",
-              "5つの宣言された柱。採点された22の指標と3つの診断指標、各値はそのソースまで追跡可能。データ補完なし、有料掲載なし、盲目的に信じなければならないPDF内の数式なし。重みに同意しませんか？良い——以下でドラッグして、実際に何が変わるか確認してください。より良いデータが来れば順位は動きます——都市が盤を動かし、凍ったリーグ表ではない、ということです。",
+              "SLIC uses city data where available, alongside national proxies, estimates and derived values. Scorecards show the data level and link to sources where recorded. Try the weights below to see what changes.",
+              "SLIC ใช้ข้อมูลระดับเมืองเมื่อมี พร้อมข้อมูลระดับประเทศที่ใช้แทนค่าของเมือง ค่าประมาณ และค่าที่คำนวณขึ้น ตารางคะแนนระบุระดับข้อมูลและแสดงลิงก์เมื่อมีการบันทึกไว้ ลองปรับน้ำหนักด้านล่างเพื่อดูผล",
+              "SLIC 优先使用城市数据，也使用国家层面的代理数据、估算值和派生值。评分卡标明数据层级，并在有记录时提供来源链接。试着调整下方的权重，看看结果如何变化。",
+              "SLIC는 도시 자료가 있으면 이를 사용하며, 국가 단위 대리 자료와 추정값, 산출값도 사용합니다. 점수표는 자료 수준을 표시하고 기록된 출처 링크를 제공합니다. 아래에서 가중치를 바꿔 결과를 확인해 보세요.",
+              "SLICは入手できる都市データに加え、国レベルの代理データ、推計値、算出値を使います。スコアカードにはデータの区分と、記録がある場合は出典リンクを示します。下で重みを変えて結果を確かめてください。",
             )}
           </p>
           <div className="hp-thesis-links">
@@ -533,11 +533,11 @@ export default function HomePage({
             <h2 className="v3-alpha-title">
               {t(
                 locale,
-                "The publishable ten. Every number traced to a source.",
-                "สิบเมืองที่เผยแพร่ได้จริง ตัวเลขทุกค่าย้อนกลับสู่แหล่งที่มาได้",
-                "可发布的十座城市。每个数字都可追溯至来源。",
-                "발표 가능한 10개 도시. 모든 수치는 출처까지 추적 가능합니다.",
-                "公開可能な10都市。すべての数値はソースまで追跡可能です。",
+                "Ten cities that meet the Alpha criteria.",
+                "สิบเมืองที่ผ่านเกณฑ์ Alpha",
+                "符合 Alpha 标准的十座城市。",
+                "Alpha 기준을 충족하는 10개 도시.",
+                "Alphaの基準を満たす10都市。",
               )}
           </h2>
             <p className="v3-alpha-subtitle">

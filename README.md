@@ -85,7 +85,7 @@ Public sources feed city inputs. Inputs are labelled. Only observed scored metri
 flowchart TD
   A["Public sources<br/>World Bank · IMF · OECD · WHO · UNODC<br/>Numbeo · IQAir · Freedom House · WIPO · UNESCO"] --> B["City inputs<br/>city_inputs.csv + publishedRankingData.json"]
   B --> C["Honesty label per metric<br/>city / national proxy / derived / composite / missing"]
-  C --> D["Normalize 0–100<br/>frozen p05 / p95 anchors · no imputation"]
+  C --> D["Normalize 0–100<br/>frozen p05 / p95 anchors"]
   D --> E["Five pillars<br/>Growth 25 · Viability 22 · Capability 18<br/>Community 15 · Creative 20"]
   E --> F["AMPI across pillars<br/>penalises imbalance"]
   F --> G["Coverage grade A / B / C<br/>B −5 · C −15 · watchlist if too thin"]
@@ -254,4 +254,4 @@ Underlying statistical series remain under their original publishers’ terms (W
 
 ---
 
-*SLIC is free, public, and transparent. Every number traces back to its source. No city, developer, government, vendor, or sponsor paid for inclusion, weighting, placement, or editorial treatment in this index.*
+*SLIC is free and public. Scorecards name the data level and link to sources where recorded. No city, developer, government, vendor, or sponsor paid for inclusion, weighting, placement, or editorial treatment in this index.*
