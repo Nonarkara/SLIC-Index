@@ -464,11 +464,11 @@ export default function HomePage({
           <p className="hp-thesis-body">
             {t(
               locale,
-              "SLIC uses city data where available, alongside national proxies, estimates and derived values. Scorecards show the data level and link to sources where recorded. Try the weights below to see what changes.",
-              "SLIC ใช้ข้อมูลระดับเมืองเมื่อมี พร้อมข้อมูลระดับประเทศที่ใช้แทนค่าของเมือง ค่าประมาณ และค่าที่คำนวณขึ้น ตารางคะแนนระบุระดับข้อมูลและแสดงลิงก์เมื่อมีการบันทึกไว้ ลองปรับน้ำหนักด้านล่างเพื่อดูผล",
-              "SLIC 优先使用城市数据，也使用国家层面的代理数据、估算值和派生值。评分卡标明数据层级，并在有记录时提供来源链接。试着调整下方的权重，看看结果如何变化。",
-              "SLIC는 도시 자료가 있으면 이를 사용하며, 국가 단위 대리 자료와 추정값, 산출값도 사용합니다. 점수표는 자료 수준을 표시하고 기록된 출처 링크를 제공합니다. 아래에서 가중치를 바꿔 결과를 확인해 보세요.",
-              "SLICは入手できる都市データに加え、国レベルの代理データ、推計値、算出値を使います。スコアカードにはデータの区分と、記録がある場合は出典リンクを示します。下で重みを変えて結果を確かめてください。",
+              "SLIC uses city data where available, alongside national proxies, estimates and derived values. Scorecards summarize coverage by data level and link to recorded sources. Try the weights below to see what changes.",
+              "SLIC ใช้ข้อมูลระดับเมืองเมื่อมี พร้อมข้อมูลระดับประเทศที่ใช้แทนค่าของเมือง ค่าประมาณ และค่าที่คำนวณขึ้น ตารางคะแนนสรุปความครอบคลุมตามระดับข้อมูลและแสดงลิงก์แหล่งข้อมูลที่บันทึกไว้ ลองปรับน้ำหนักด้านล่างเพื่อดูผล",
+              "SLIC 优先使用城市数据，也使用国家层面的代理数据、估算值和派生值。评分卡按数据层级汇总覆盖情况，并提供已记录的来源链接。试着调整下方的权重，看看结果如何变化。",
+              "SLIC는 도시 자료가 있으면 이를 사용하며, 국가 단위 대리 자료와 추정값, 산출값도 사용합니다. 점수표는 자료 수준별로 데이터 범위를 요약하고 기록된 출처 링크를 제공합니다. 아래에서 가중치를 바꿔 결과를 확인해 보세요.",
+              "SLICは入手できる都市データに加え、国レベルの代理データ、推計値、算出値を使います。スコアカードでは区分別にデータの網羅状況を示し、記録された出典へのリンクを掲載します。下で重みを変えて結果を確かめてください。",
             )}
           </p>
           <div className="hp-thesis-links">

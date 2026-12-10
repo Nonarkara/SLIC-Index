@@ -254,4 +254,4 @@ Underlying statistical series remain under their original publishers’ terms (W
 
 ---
 
-*SLIC is free and public. Scorecards name the data level and link to sources where recorded. No city, developer, government, vendor, or sponsor paid for inclusion, weighting, placement, or editorial treatment in this index.*
+*SLIC is free and public. Scorecards summarize coverage by data level and link to recorded sources. No city, developer, government, vendor, or sponsor paid for inclusion, weighting, placement, or editorial treatment in this index.*
