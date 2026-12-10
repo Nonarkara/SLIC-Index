@@ -7420,7 +7420,7 @@ a.metric-plate-name:hover {
    score stays. The tag is a nicety; the score is the number. */
 @container metric-plate (max-width: 255px) {
   /* a long value (the Thai enrolment rate) takes two lines instead of pushing the band out */
-  .metric-plate-value {
+  .metric-plate-read .metric-plate-value { /* two classes: the base rule comes later in this file */
     flex: 0 1 auto;
     white-space: normal;
   }
