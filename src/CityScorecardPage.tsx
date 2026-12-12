@@ -1685,7 +1685,10 @@ export default function CityScorecardPage({
             <span className="scorecard-spec-item">
               <em>{copy.dataCoverage}</em>
               <strong>
-                {city.coverageGrade} — {Math.round((city.overallWeightedCoverage ?? 0) * 100)}%
+                {[
+                  coverageGrade,
+                  city.overallWeightedCoverage != null ? `${Math.round(city.overallWeightedCoverage * 100)}%` : null,
+                ].filter(Boolean).join(" — ") || "—"}
               </strong>
             </span>
           </div>
@@ -1738,7 +1741,15 @@ export default function CityScorecardPage({
       <section className="scorecard-equation section">
         <p className="scorecard-equation-label">{isPublished && !isWatchlist ? copy.publishedScoreTrace : copy.exploratoryScoreTrace}</p>
         <p className="scorecard-equation-note">
-          {isPublished ? copy.publishedScoreNote : copy.exploratoryScoreNote}
+          {isWatchlist
+            ? t(locale,
+              "Only pillars with a score enter this calculation. The result is exploratory, not a public rank.",
+              "ใช้เฉพาะเสาหลักที่มีคะแนนในการคำนวณ ผลลัพธ์เป็นคะแนนสำรวจ ไม่ใช่อันดับสาธารณะ",
+              "仅将有评分的支柱纳入计算。结果用于探索，不代表公开排名。",
+              "점수가 있는 기둥만 계산에 포함합니다. 결과는 탐색용이며 공개 순위가 아닙니다.",
+              "スコアのある柱だけを計算に使います。結果は参考値であり、公開順位ではありません。",
+            )
+            : isPublished ? copy.publishedScoreNote : copy.exploratoryScoreNote}
         </p>
         <ScoreTraceEquation
           pillars={pillarScores}

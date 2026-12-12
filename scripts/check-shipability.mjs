@@ -342,6 +342,11 @@ async function auditWatchlist(browser, base) {
       if (!(await marker.getAttribute("aria-label"))?.endsWith(status)) {
         add("blocker", `Map gives the wrong status or grade for ${cityId}`, await marker.getAttribute("aria-label"));
       }
+      if (cityId === "tw-taichung" &&
+          ((await marker.getAttribute("aria-label"))?.includes("Taiwan") ||
+           (await page.locator(".map-focus-banner").textContent()).includes("Taiwan"))) {
+        add("blocker", "Map leaks a withheld country label", cityId);
+      }
 
       await page.locator(".map-focus-banner a").click();
       await page.waitForURL(`**/city/${cityId}`);
@@ -352,6 +357,16 @@ async function auditWatchlist(browser, base) {
         (await hero.locator(".scorecard-score-context").textContent()) !== "Exploratory score" ||
         !bridge.includes("no public rank or tier slot")
       )) add("blocker", `Scorecard presents an official standing for ${cityId}`, bridge);
+      if (!ranked) {
+        const traceNote = await page.locator(".scorecard-equation-note").textContent();
+        const overview = page.locator(".scorecard-spec-item").filter({ has: page.getByText("Data coverage", { exact: true }) });
+        const percentage = `${Math.round(city.overallWeightedCoverage * 100)}%`;
+        const expected = grade ? `${coverageGrade} — ${percentage}` : percentage;
+        if (!traceNote?.includes("Only pillars with a score") ||
+            (await overview.locator("strong").textContent())?.trim() !== expected) {
+          add("blocker", `Scorecard conflates evidence, grade or rank for ${cityId}`, traceNote);
+        }
+      }
       if (ranked && !(bridge.includes(`Pure rank #${city.rank}`) && bridge.includes(`Alpha slot ${city.tierSlot}`))) {
         add("blocker", `Scorecard conflates rank and tier slot for ${cityId}`, bridge);
       }

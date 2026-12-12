@@ -6,6 +6,7 @@ import type { FeatureCollection } from "geojson";
 import land110m from "world-atlas/land-110m.json";
 import publishedData from "./data/publishedRankingData.json";
 import { CITY_COORDINATES } from "./data/cityCoordinates";
+import { displayCountry } from "./cityUtils";
 import { t } from "./i18n";
 import { appHref } from "./routing";
 import { publicCoverageGrade, watchlistLabel } from "./publicationDisplay";
@@ -76,6 +77,10 @@ function mapStatus(city: PublishedCity, locale: Locale) {
   return grade ? `${status} · ${mapCopy.grade[locale]} ${grade}` : status;
 }
 
+function mapCityLabel(city: PublishedCity, locale: Locale) {
+  return [city.displayName, displayCountry(city.country), mapStatus(city, locale)].filter(Boolean).join(" · ");
+}
+
 export default function MapPage({
   onNavigate,
   locale,
@@ -144,14 +149,7 @@ export default function MapPage({
         {focusedCity && (
           <p className="map-focus-banner" role="status">
             <span className="map-focus-banner-dot" aria-hidden="true" />
-            {t(
-              locale,
-              `Focused on ${focusedCity.displayName}, ${focusedCity.country} — open its scorecard.`,
-              `กำลังดู ${focusedCity.displayName}, ${focusedCity.country} — เปิดสรุปคะแนน`,
-              `聚焦于 ${focusedCity.displayName}, ${focusedCity.country} — 打开评分卡`,
-              `${focusedCity.displayName}, ${focusedCity.country}에 포커스 — 스코어카드 열기`,
-              `${focusedCity.displayName}, ${focusedCity.country} にフォーカス中 — スコアカードを開く`,
-            )}{" "}
+            {mapCityLabel(focusedCity, locale)}{" "}
             <a
               href={appHref(`/city/${focusedCity.cityId}`)}
               onClick={(e) => navigateLink(e, onNavigate, `/city/${focusedCity.cityId}`)}
@@ -174,11 +172,11 @@ export default function MapPage({
         <p className="map-subtitle">
           {t(
             locale,
-            "Every SLIC city placed on the globe, coloured by its overall score. Hover a dot for the name and rank; click to open its scorecard.",
-            "ทุกเมืองของ SLIC บนแผนที่โลก สีตามคะแนนรวม เอาเมาส์ชี้เพื่อดูชื่อและอันดับ คลิกเพื่อเปิดสรุปคะแนน",
-            "SLIC 的每座城市都标注在地图上，颜色对应总分。悬停显示名称与排名，点击打开评分卡。",
-            "모든 SLIC 도시가 지구상에 표시되며 전체 점수에 따라 색이 구분됩니다. 점에 마우스를 올리면 이름과 순위가, 클릭하면 성적표가 열립니다.",
-            "すべてのSLIC都市が地球上に配置され、総合スコアで色分けされています。ドットにカーソルを合わせると名前とランクが、クリックするとスコアカードが開きます。",
+            "Colour shows the scores of ranked cities. Grey marks the watchlist. Select a city to open its scorecard.",
+            "สีแสดงคะแนนของเมืองที่มีอันดับ สีเทาคือเมืองในรายชื่อเฝ้าระวัง เลือกเมืองเพื่อเปิดสรุปคะแนน",
+            "颜色代表已排名城市的分数，灰色代表观察名单。选择城市即可打开评分卡。",
+            "색은 순위가 있는 도시의 점수를, 회색은 관찰 목록을 뜻합니다. 도시를 선택해 스코어카드를 여세요.",
+            "色は順位のある都市のスコアを、灰色はウォッチリストを示します。都市を選ぶとスコアカードが開きます。",
           )}
         </p>
 
@@ -208,7 +206,7 @@ export default function MapPage({
                 const isRanked = c.rankingStatus === "Ranked";
                 const r = isRanked ? dotRadius(c.slicScore) : 2.5;
                 const fill = isRanked ? scoreColor(c.slicScore) : "#b8ada0";
-                const tooltip = [c.displayName, c.country, mapStatus(c, locale)].filter(Boolean).join(" · ");
+                const tooltip = mapCityLabel(c, locale);
                 return (
                   <a
                     key={c.cityId}

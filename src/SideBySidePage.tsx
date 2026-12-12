@@ -198,11 +198,11 @@ export default function SideBySidePage({
           <p className="sbs-subtitle">
             {t(
               locale,
-              "Build a custom basket to compare cities. Published Alpha, Beta, and Gamma follow the live public tier protocol; beyond that, Greek letters continue as ten-rank comparison markers.",
-              "สร้างตะกร้าเมืองที่คุณต้องการเปรียบเทียบ Alpha, Beta และ Gamma ใช้ชั้นเผยแพร่จริงของระบบ ส่วนหลังจากนั้นใช้อักษรกรีกเป็นเครื่องหมายเปรียบเทียบทุก 10 อันดับ",
-              "创建自定义篮子来比较城市。Alpha、Beta、Gamma 采用实时公开分层规则；其后继续用希腊字母作为每十名的比较标记。",
-              "비교할 도시 바구니를 만드세요. 알파, 베타, 감마는 실제 공개 분류 기준을 따르며, 그 이후는 10개 순위 단위로 그리스 문자를 비교 표시로 사용합니다.",
-              "比較する都市バスケットを作成してください。アルファ、ベータ、ガンマはライブ公開ティアプロトコルに従い、それ以降はギリシャ文字を10ランクの比較マーカーとして使用します。",
+              "Compare cities pillar by pillar. Public tier slots are separate from rank; watchlist scores are exploratory.",
+              "เปรียบเทียบเมืองทีละเสาหลัก ที่นั่งในชั้นสาธารณะไม่ใช่อันดับ คะแนนของเมืองในรายชื่อเฝ้าระวังเป็นคะแนนสำรวจ",
+              "逐项比较城市的各个支柱。公开层级席位不同于排名；观察名单分数仅供探索使用。",
+              "도시를 지표별로 비교합니다. 공개 등급의 자리는 순위와 별개이며, 관찰 목록 점수는 탐색용입니다.",
+              "都市を柱ごとに比較できます。公開ティアの席は順位とは別で、ウォッチリストのスコアは参考値です。",
             )}
           </p>
 
