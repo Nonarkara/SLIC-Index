@@ -381,6 +381,16 @@ async function auditBasketLinks(browser, base) {
     await fresh.goto(page.url(), { waitUntil: "domcontentloaded" });
     await fresh.locator(".sbs-city-name-btn").first().waitFor();
     await check(fresh, expected, "in a fresh tab");
+    const clipped = await fresh.evaluate(() => {
+      const root = document.documentElement;
+      const original = root.style.fontSize;
+      root.style.fontSize = "200%";
+      const cards = [...document.querySelectorAll(".sbs-column")];
+      const overflowing = cards.filter(card => card.scrollWidth > card.clientWidth + 1).length;
+      root.style.fontSize = original;
+      return overflowing;
+    });
+    if (clipped) add("blocker", "Comparison card clips enlarged text", `${clipped} cards overflow at 200% text size.`);
     await fresh.getByRole("button", { name: "Clear basket" }).click();
     await fresh.reload();
     await fresh.locator(".sbs-empty").waitFor();

@@ -10912,11 +10912,14 @@ body,
 }
 
 .sbs-slic-label {
+  display: inline-block;
+  max-inline-size: calc(100% - var(--space-1));
+  overflow-wrap: anywhere;
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
   letter-spacing: 0.08em;
   color: var(--text-dim);
-  margin-left: 0.35rem;
+  margin-inline-start: var(--space-1);
 }
 
 .sbs-slic-bar {
@@ -10947,7 +10950,13 @@ body,
 .sbs-context-item {
   display: flex;
   justify-content: space-between;
+  column-gap: var(--space-2);
   font-size: var(--fs-small);
+}
+
+.sbs-context-item > * {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
 }
 
 .sbs-context-item span {
