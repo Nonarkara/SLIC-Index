@@ -1495,6 +1495,19 @@ section[id] {
   margin-bottom: var(--space-4);
 }
 
+.profile-summary-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.75rem;
+  line-height: 1.6;
+}
+
+.external-link-card {
+  display: grid;
+  gap: 0.85rem;
+}
+
 .profile-independence {
   max-width: 65ch;
   margin: 0;
@@ -3207,6 +3220,10 @@ section[id] {
 .partner-card:not(.paper-card) {
   padding-top: var(--space-4);
   border-top: 1px solid var(--border);
+}
+
+.partner-card:not(.paper-card) > :is(p, h3) {
+  margin: 0;
 }
 
 .partner-card-logo {

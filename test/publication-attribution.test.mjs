@@ -28,7 +28,7 @@ test("Mobile AI is credited as a supporter, not a patron", () => {
 
 // Check claim-bearing fields and concepts, not a snapshot of the prose.
 const terms = {
-  en: { independent: "independent", two: "two-person", support: "in-kind", patron: "patron", noSway: "do not choose", weights: "weights", proxy: "proxies", limit: "does not guarantee", budget: "household budget", edition: "another year or region", unverified: "not established here", affordability: "affordability" },
+  en: { independent: "independent", two: "two researchers", support: "in-kind", patron: "patron", noSway: "do not choose", weights: "weights", proxy: "proxies", limit: "does not guarantee", budget: "household budget", edition: "another year or region", unverified: "not established here", affordability: "affordability" },
   th: { independent: "อิสระ", two: "สองคน", support: "ไม่ใช่ตัวเงิน", patron: "ผู้อุปถัมภ์", noSway: "ไม่ได้เลือกเมือง", weights: "น้ำหนัก", proxy: "ตัวแทนระดับประเทศ", limit: "ไม่ได้รับประกัน", budget: "งบครัวเรือน", edition: "อีกปีหรือภูมิภาค", unverified: "ยังไม่ได้ยืนยัน", affordability: "ความสามารถในการจ่าย" },
   zh: { independent: "独立", two: "两位", support: "实物支持", patron: "赞助机构", noSway: "不挑选城市", weights: "权重", proxy: "代理数据", limit: "并不保证", budget: "家庭预算", edition: "其他年份或地区", unverified: "未核实", affordability: "负担能力" },
   ko: { independent: "독립", two: "두 연구자", support: "현물 지원", patron: "후원 기관", noSway: "도시를 고르거나", weights: "가중치", proxy: "대리 지표", limit: "보장하지", budget: "가계 예산", edition: "다른 연도나 지역", unverified: "확인되지", affordability: "부담 능력" },
@@ -49,9 +49,10 @@ function includes(text, fragment, label) {
 
 function checkAttribution(profile, locale) {
   const t = terms[locale];
-  includes(profile.title, t.independent, `${locale} publication identity`);
-  includes(profile.title, t.two, `${locale} researcher count`);
-  includes(profile.summary[0], t.noSway, `${locale} patrons have no say over ranks`);
+  includes(profile.eyebrow.toLowerCase(), t.independent, `${locale} publication identity`);
+  includes(profile.independence, t.two, `${locale} researcher count`);
+  includes(profile.independence, t.noSway, `${locale} patrons have no say over ranks`);
+  includes(profile.independence, t.weights, `${locale} published weights`);
   for (const card of profile.leads) {
     includes(card.body, t.patron, `${locale} ${card.name} patron credit`);
     // In-kind compute is claimed for depa and PMU-A only, never for RCAD.
@@ -60,8 +61,8 @@ function checkAttribution(profile, locale) {
   for (const concept of [t.weights, t.proxy, t.limit]) {
     includes(profile.techSummary, concept, `${locale} model limitations`);
   }
-  const claims = [profile.title, profile.intro, ...profile.summary,
-    profile.leadsSummary, ...profile.leads.map((c) => c.body)].join("\n");
+  const claims = [profile.eyebrow, profile.title, profile.intro, profile.independence,
+    profile.leadsLabel, ...profile.leads.map((c) => c.body)].join("\n");
   for (const claim of retiredClaims[locale]) {
     assert.ok(!claims.includes(claim), `${locale}: retired authority claim: ${claim}`);
   }
@@ -79,11 +80,8 @@ test("all five locales identify independent researchers and the four patrons", (
       assert.ok(card.logoSrc, `${locale} ${card.name} mark retained`);
       assert.ok(card.body.length > 40, `${locale} ${card.name} content retained`);
     }
-    includes(p.intro, "depa", `${locale} agency credit`);
-    includes(p.intro, "RCAD", `${locale} agency credit`);
-    includes(p.intro, "PMU-A", `${locale} agency credit`);
     includes(p.intro, locale === "th" ? "ดร.นน อัครประเสริฐกุล" : "Non Arkaraprasertkul", `${locale} author`);
-    includes(p.intro, "Poon Thiengburanathum", `${locale} coauthor`);
+    includes(p.intro, locale === "th" ? "ปุ่น เที่ยงบูรณธรรม" : "Poon Thiengburanathum", `${locale} coauthor`);
   }
 });
 
