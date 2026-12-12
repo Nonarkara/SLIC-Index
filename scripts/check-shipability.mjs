@@ -373,6 +373,21 @@ async function auditBasketLinks(browser, base) {
     await check(fresh, [], "after clearing and reloading");
     await fresh.getByRole("button", { name: "Alpha Leaders" }).click();
     await check(fresh, ["ca-montreal", "us-raleigh", "nl-eindhoven", "dk-copenhagen", "tw-kaohsiung"], "after applying a preset");
+
+    const defaults = await context.newPage();
+    await defaults.goto(base + "/side-by-side", { waitUntil: "domcontentloaded" });
+    await defaults.locator(".sbs-city-name-btn").first().waitFor();
+    const initial = await ids(defaults);
+    await defaults.getByRole("button", { name: "Remove Bangkok" }).click();
+    await defaults.locator('footer a[href$="/side-by-side"]').first().click();
+    await defaults.waitForURL(url => !url.search);
+    await defaults.getByRole("button", { name: "Remove Bangkok" }).waitFor();
+    if ((await ids(defaults)).join(",") !== initial.join(",")) {
+      add("blocker", "Default basket link did not restore the default cities", defaults.url());
+    }
+    await defaults.goBack();
+    await defaults.locator(".sbs-city-name-btn").first().waitFor();
+    await check(defaults, initial.filter(id => id !== "th-bangkok"), "after Back from the default basket");
   } finally {
     await context.close();
   }
