@@ -381,7 +381,7 @@ async function auditBasketLinks(browser, base) {
     await fresh.goto(page.url(), { waitUntil: "domcontentloaded" });
     await fresh.locator(".sbs-city-name-btn").first().waitFor();
     await check(fresh, expected, "in a fresh tab");
-    const enlarged = await fresh.evaluate(() => {
+    const measureEnlarged = (tab) => tab.evaluate(() => {
       const root = document.documentElement;
       const original = root.style.fontSize;
       root.style.fontSize = "200%";
@@ -390,14 +390,21 @@ async function auditBasketLinks(browser, base) {
       const splitAmounts = [...document.querySelectorAll(".sbs-context-amount")].filter(amount => {
         const range = document.createRange();
         range.selectNodeContents(amount);
-        return new Set(Array.from(range.getClientRects(), rect => Math.round(rect.top))).size !== 1;
+        const row = amount.closest(".sbs-context-item").getBoundingClientRect();
+        const rects = Array.from(range.getClientRects());
+        return new Set(rects.map(rect => Math.round(rect.top))).size !== 1 ||
+          rects.some(rect => rect.left < row.left - 1 || rect.right > row.right + 1);
       }).length;
       root.style.fontSize = original;
       return { overflowing, splitAmounts };
     });
-    if (enlarged.overflowing || enlarged.splitAmounts) {
-      add("blocker", "Comparison card breaks enlarged text", `At 200%: ${enlarged.overflowing} overflowing cards, ${enlarged.splitAmounts} broken amounts.`);
+    async function checkEnlarged(tab, label) {
+      const { overflowing, splitAmounts } = await measureEnlarged(tab);
+      if (overflowing || splitAmounts) {
+        add("blocker", `Comparison card breaks enlarged text (${label})`, `At 200%: ${overflowing} overflowing cards, ${splitAmounts} broken or clipped amounts.`);
+      }
     }
+    await checkEnlarged(fresh, "English");
     await fresh.getByRole("button", { name: "Clear basket" }).click();
     await fresh.reload();
     await fresh.locator(".sbs-empty").waitFor();
@@ -419,6 +426,11 @@ async function auditBasketLinks(browser, base) {
     await defaults.goBack();
     await defaults.locator(".sbs-city-name-btn").first().waitFor();
     await check(defaults, initial.filter(id => id !== "th-bangkok"), "after Back from the default basket");
+    const japanese = await context.newPage();
+    await japanese.addInitScript(() => localStorage.setItem("slic-locale", "ja"));
+    await japanese.goto(base + "/side-by-side?cities=it-milan,tw-taichung,us-raleigh", { waitUntil: "domcontentloaded" });
+    await japanese.locator(".sbs-context-amount").first().waitFor();
+    await checkEnlarged(japanese, "Japanese, including the longest amount");
   } finally {
     await context.close();
   }

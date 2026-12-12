@@ -1,0 +1,1 @@
+import{t}from"./SiteFooter-B8L2j5M7.js";function e(r){return t(r,"Watchlist","เฝ้าระวัง","观察名单","관찰 목록","ウォッチリスト")}function n(r){return t(r,"Exploratory score","คะแนนสำรวจ","探索性评分","탐색 점수","参考スコア")}function a(r){return r==="A"||r==="B"||r==="C"?r:null}export{n as e,a as p,e as w};
