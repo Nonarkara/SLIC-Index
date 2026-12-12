@@ -48,31 +48,23 @@ export default function SlicProfilePage({
   return (
     <>
       <header className="rankings-hero section">
-        <div className="rankings-hero-grid">
-          <div>
-            <p className="eyebrow">{profile.eyebrow}</p>
-            <h1 className="rankings-title">{profile.title}</h1>
+        <div className="profile-opening">
+          <p className="eyebrow">{profile.eyebrow}</p>
+          <h1 className="rankings-title">{profile.title}</h1>
+          <div className="profile-opening-copy">
             <p className="hero-intro">{profile.intro}</p>
-
-            <div className="hero-actions">
-              <a
-                className="primary-action"
-                href={appHref("/methodology")}
-                onClick={(event) => navigateLink(event, onNavigate, "/methodology")}
-              >
-                {profile.methodologyLabel}
-              </a>
-            </div>
+            <p className="profile-independence">{profile.independence}</p>
           </div>
 
-          <aside className="paper-card external-link-card">
-            <p className="panel-label">{profile.summaryTitle}</p>
-            <ul className="profile-summary-list">
-              {profile.summary.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </aside>
+          <div className="hero-actions">
+            <a
+              className="primary-action"
+              href={appHref("/methodology")}
+              onClick={(event) => navigateLink(event, onNavigate, "/methodology")}
+            >
+              {profile.methodologyLabel}
+            </a>
+          </div>
         </div>
       </header>
 
@@ -80,10 +72,8 @@ export default function SlicProfilePage({
         <section className="paper-section section">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">{profile.leadsLabel}</p>
-              <h2>{profile.leadsTitle}</h2>
+              <h2>{profile.leadsLabel}</h2>
             </div>
-            <p className="section-summary">{profile.leadsSummary}</p>
           </div>
 
           <div className="profile-card-grid coda-grid">
@@ -197,7 +187,6 @@ export default function SlicProfilePage({
               <p className="eyebrow">{profile.resourceLabel}</p>
               <h2>{profile.resourcesTitle}</h2>
             </div>
-            <p className="section-summary">{profile.bridgeBody}</p>
           </div>
 
           <div className="profile-card-grid coda-grid">

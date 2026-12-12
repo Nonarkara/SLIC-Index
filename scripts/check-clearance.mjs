@@ -189,6 +189,24 @@ try {
             `${route} @${width}: the first line sits ${r.clearance}px under the band (limit ${CLEARANCE}px) — "${r.first.text}"`,
           );
         }
+        if (route === "/about-slic") {
+          // Containment alone cannot see About's former short sidebar
+          // beside an oversized opening. Check when the reader reaches the
+          // next subject as well as how far it is from the last hero action.
+          const opening = await page.evaluate(() => {
+            const action = document.querySelector(".rankings-hero .primary-action");
+            const next = document.querySelector("main h2");
+            if (!action || !next) return null;
+            return {
+              headingTop: next.getBoundingClientRect().top,
+              gap: next.getBoundingClientRect().top - action.getBoundingClientRect().bottom,
+            };
+          });
+          const headingLimit = width >= 1024 ? 600 : 760;
+          if (!opening || opening.headingTop > headingLimit || opening.gap > 110) {
+            failures.push(`${route} @${width}: opening pushes the next heading out of reach: ${JSON.stringify(opening)}`);
+          }
+        }
       } catch (e) {
         failures.push(`${route} @${width}: could not measure — ${String(e.message || e).split("\n")[0]}`);
       } finally {
