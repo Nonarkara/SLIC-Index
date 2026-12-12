@@ -336,8 +336,12 @@ class RouteErrorBoundary extends Component<
   }
 }
 
+function routeAddress() {
+  return window.location.pathname + window.location.search;
+}
+
 export default function App() {
-  const [pathname, setPathname] = useState<string>(() => window.location.pathname + window.location.search);
+  const [{ pathname, revision }, setLocation] = useState(() => ({ pathname: routeAddress(), revision: 0 }));
   const route = resolvePath(pathname);
   const [locale, setLocale] = useState<Locale>(detectLocale);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -364,7 +368,10 @@ export default function App() {
 
   useEffect(() => {
     const syncRoute = () => {
-      setPathname(window.location.pathname + window.location.search);
+      const address = routeAddress();
+      setLocation((current) => current.pathname === address
+        ? current
+        : { pathname: address, revision: current.revision + 1 });
     };
 
     window.addEventListener("popstate", syncRoute);
@@ -423,21 +430,24 @@ export default function App() {
   }, [locale, route, pathname]);
 
   const navigate = (path: SitePath | string) => {
-    const hashIndex = path.indexOf("#");
-    const pathnameOnly = hashIndex >= 0 ? path.slice(0, hashIndex) : path;
-    const fullPath = withBase(pathnameOnly);
     const doc = document as DocumentWithViewTransition;
+    const update = () => {
+      const before = routeAddress();
+      commitRoute(path);
+      const after = routeAddress();
+      // In-place basket edits replace the browser URL without remounting.
+      // Returning to the default URL is still a new navigation.
+      if (before !== after) {
+        setLocation((current) => ({ pathname: after, revision: current.revision + 1 }));
+      }
+    };
 
     if (doc.startViewTransition) {
-      doc.startViewTransition(() => {
-        commitRoute(path);
-        setPathname(fullPath);
-      });
+      doc.startViewTransition(update);
       return;
     }
 
-    commitRoute(path);
-    setPathname(fullPath);
+    update();
   };
 
   return (
@@ -449,7 +459,7 @@ export default function App() {
         onNavigate={navigate}
         onOpenSearch={() => setSearchOpen(true)}
       />
-      <div className="page-frame" id="main-content" key={pathname}>
+      <div className="page-frame" id="main-content" key={revision}>
         <RouteErrorBoundary locale={locale} resetKey={pathname}>
         <Suspense fallback={<RouteLoading locale={locale} />}>
           {route === "/traffic" ? (

@@ -310,6 +310,7 @@ async function auditBrowser(base) {
   try {
     await auditWorkbench(browser, base);
     await auditWatchlist(browser, base);
+    await auditBasketLinks(browser, base);
     await auditThailandComparison(browser, base);
     await auditRoutes(browser, base);
     await auditLocales(browser, base);
@@ -317,6 +318,121 @@ async function auditBrowser(base) {
     await auditLinks(browser, base);
   } finally {
     await browser.close().catch(() => {});
+  }
+}
+
+async function auditBasketLinks(browser, base) {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    locale: "en-GB",
+    extraHTTPHeaders: { DNT: "1", "Sec-GPC": "1" },
+  });
+  try {
+    const page = await context.newPage();
+    const ids = (tab) => tab.locator(".sbs-city-name-btn").evaluateAll(links => links.map(link => link.dataset.cityId));
+    async function check(tab, expected, phase) {
+      const joined = expected.join(",");
+      const address = new URL(tab.url());
+      if ((await ids(tab)).join(",") !== joined || address.searchParams.get("cities") !== joined) {
+        add("blocker", `Comparison basket does not match its URL ${phase}`, `Expected ${joined}; got ${address.search}.`);
+      }
+    }
+
+    await page.goto(base + "/side-by-side?cityA=taichung&cityB=il-haifa", { waitUntil: "domcontentloaded" });
+    await page.locator(".sbs-city-name-btn").first().waitFor();
+    if ((await ids(page)).join(",") !== "tw-taichung,il-haifa") {
+      add("blocker", "Legacy comparison link did not restore its cities", page.url());
+    }
+    const historyLength = await page.evaluate(() => history.length);
+    await page.getByRole("button", { name: "Remove Haifa" }).click();
+    await page.getByRole("button", { name: "Add city to comparison" }).click();
+    await page.locator(".sbs-search").fill("raleigh");
+    await page.locator(".sbs-picker-item").filter({ hasText: "Raleigh" }).click();
+    const expected = ["tw-taichung", "us-raleigh"];
+    await check(page, expected, "after editing");
+    if (await page.evaluate(() => history.length) !== historyLength) {
+      add("blocker", "Basket edits create unwanted Back steps", "Edits must replace the current entry.");
+    }
+    await page.locator('.sbs-city-name-btn[data-city-id="us-raleigh"]').press("Enter");
+    await page.waitForURL("**/city/us-raleigh");
+    await page.goBack();
+    await page.locator(".sbs-city-name-btn").first().waitFor();
+    const waitForVisibleFocus = () => page.waitForFunction(() => {
+      const link = document.activeElement;
+      const grid = link?.closest(".sbs-grid");
+      if (!grid || link.getAttribute("data-city-id") !== "us-raleigh") return false;
+      const target = link.getBoundingClientRect();
+      const track = grid.getBoundingClientRect();
+      return target.left >= track.left - 1 && target.right <= track.right + 1 &&
+        target.top >= 0 && target.bottom <= window.innerHeight;
+    });
+    await waitForVisibleFocus();
+    await check(page, expected, "after returning from a scorecard");
+    await page.goForward();
+    await page.waitForURL("**/city/us-raleigh");
+    await page.goBack();
+    await waitForVisibleFocus();
+    await check(page, expected, "after repeated Back and Forward");
+    await page.reload();
+    await page.locator(".sbs-city-name-btn").first().waitFor();
+    await check(page, expected, "after reload");
+
+    const fresh = await context.newPage();
+    await fresh.goto(page.url(), { waitUntil: "domcontentloaded" });
+    await fresh.locator(".sbs-city-name-btn").first().waitFor();
+    await check(fresh, expected, "in a fresh tab");
+    const measureEnlarged = (tab) => tab.evaluate(() => {
+      const root = document.documentElement;
+      const original = root.style.fontSize;
+      root.style.fontSize = "200%";
+      const cards = [...document.querySelectorAll(".sbs-column")];
+      const overflowing = cards.filter(card => card.scrollWidth > card.clientWidth + 1).length;
+      const splitAmounts = [...document.querySelectorAll(".sbs-context-amount")].filter(amount => {
+        const range = document.createRange();
+        range.selectNodeContents(amount);
+        const row = amount.closest(".sbs-context-item").getBoundingClientRect();
+        const rects = Array.from(range.getClientRects());
+        return new Set(rects.map(rect => Math.round(rect.top))).size !== 1 ||
+          rects.some(rect => rect.left < row.left - 1 || rect.right > row.right + 1);
+      }).length;
+      root.style.fontSize = original;
+      return { overflowing, splitAmounts };
+    });
+    async function checkEnlarged(tab, label) {
+      const { overflowing, splitAmounts } = await measureEnlarged(tab);
+      if (overflowing || splitAmounts) {
+        add("blocker", `Comparison card breaks enlarged text (${label})`, `At 200%: ${overflowing} overflowing cards, ${splitAmounts} broken or clipped amounts.`);
+      }
+    }
+    await checkEnlarged(fresh, "English");
+    await fresh.getByRole("button", { name: "Clear basket" }).click();
+    await fresh.reload();
+    await fresh.locator(".sbs-empty").waitFor();
+    await check(fresh, [], "after clearing and reloading");
+    await fresh.getByRole("button", { name: "Alpha Leaders" }).click();
+    await check(fresh, ["ca-montreal", "us-raleigh", "nl-eindhoven", "dk-copenhagen", "tw-kaohsiung"], "after applying a preset");
+
+    const defaults = await context.newPage();
+    await defaults.goto(base + "/side-by-side", { waitUntil: "domcontentloaded" });
+    await defaults.locator(".sbs-city-name-btn").first().waitFor();
+    const initial = await ids(defaults);
+    await defaults.getByRole("button", { name: "Remove Bangkok" }).click();
+    await defaults.locator('footer a[href$="/side-by-side"]').first().click();
+    await defaults.waitForURL(url => !url.search);
+    await defaults.getByRole("button", { name: "Remove Bangkok" }).waitFor();
+    if ((await ids(defaults)).join(",") !== initial.join(",")) {
+      add("blocker", "Default basket link did not restore the default cities", defaults.url());
+    }
+    await defaults.goBack();
+    await defaults.locator(".sbs-city-name-btn").first().waitFor();
+    await check(defaults, initial.filter(id => id !== "th-bangkok"), "after Back from the default basket");
+    const japanese = await context.newPage();
+    await japanese.addInitScript(() => localStorage.setItem("slic-locale", "ja"));
+    await japanese.goto(base + "/side-by-side?cities=it-milan,tw-taichung,us-raleigh", { waitUntil: "domcontentloaded" });
+    await japanese.locator(".sbs-context-amount").first().waitFor();
+    await checkEnlarged(japanese, "Japanese, including the longest amount");
+  } finally {
+    await context.close();
   }
 }
 

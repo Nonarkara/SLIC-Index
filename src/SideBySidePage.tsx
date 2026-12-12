@@ -1,9 +1,10 @@
 import { ExternalLinkMark } from "./IconMarks";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { displayCountry } from "./cityUtils";
 import { t, localeNumberFormat } from "./i18n";
 import { rankingPublication, type PublishedRankingCity } from "./rankingPublication";
 import { exploratoryScoreLabel, publicCoverageGrade, watchlistLabel } from "./publicationDisplay";
+import { BASKET_LIMIT, readBasketSelection, writeBasketSelection } from "./comparisonBasketUrl";
 import { appHref } from "./routing";
 import SiteFooter from "./SiteFooter";
 import type { Locale, SitePath } from "./types";
@@ -32,6 +33,21 @@ const TIER_GLYPHS = { Alpha: "α", Beta: "β", Gamma: "γ" };
 function resolveBasketCity(id: string) {
   const key = id.trim().toLowerCase();
   return citiesById.get(key) ?? allCities.find((city) => city.cityId.replace(/^[a-z]{2}-/, "") === key);
+}
+
+const preferredIds = ["bangkok", "raleigh", "singapore", "tokyo", "copenhagen"]
+  .flatMap((id) => resolveBasketCity(id)?.cityId ?? []);
+const DEFAULT_IDS = [...preferredIds, ...allCities
+  .filter((city) => city.rankingStatus === "Ranked" && city.manifestStatus === "locked" && !preferredIds.includes(city.cityId))
+  .map((city) => city.cityId),
+].slice(0, BASKET_LIMIT);
+
+function readLocationSelection() {
+  return readBasketSelection(
+    typeof window === "undefined" ? "" : window.location.search,
+    (value) => resolveBasketCity(value)?.cityId,
+    DEFAULT_IDS,
+  );
 }
 
 function getTier(city: BasketCity) {
@@ -112,52 +128,58 @@ export default function SideBySidePage({
   onNavigate: (path: SitePath | string) => void;
   locale: Locale;
 }) {
-  const PREFERRED_DEFAULTS = ["bangkok", "raleigh", "singapore", "tokyo", "copenhagen"];
-  const defaultIds = PREFERRED_DEFAULTS
-    .map((id) => resolveBasketCity(id)?.cityId)
-    .filter((id): id is string => Boolean(id));
-  const fallbackIds = allCities
-    .filter((c) => c.rankingStatus === "Ranked" && c.manifestStatus === "locked" && !defaultIds.includes(c.cityId))
-    .slice(0, 5 - defaultIds.length)
-    .map((c) => c.cityId);
-  const initialIds = [...defaultIds, ...fallbackIds].slice(0, 5);
-
-  const [selectedIds, setSelectedIds] = useState<string[]>(() => {
-    if (typeof window !== "undefined") {
-      const params = new URLSearchParams(window.location.search);
-      const urlCities = params.get("cities")?.split(",").map(s => s.trim().toLowerCase()) || [];
-      const cityA = params.get("cityA")?.toLowerCase();
-      const cityB = params.get("cityB")?.toLowerCase();
-      const combined = [...urlCities, cityA, cityB].filter((id): id is string => Boolean(id));
-      const valid = combined
-        .map(id => resolveBasketCity(id)?.cityId)
-        .filter((id): id is string => Boolean(id));
-      if (valid.length > 0) {
-        return Array.from(new Set(valid)).slice(0, 5);
-      }
-    }
-    return initialIds;
-  });
-
+  const [selectedIds, setSelectedIds] = useState(readLocationSelection);
   const [isAdding, setIsAdding] = useState<boolean>(false);
   const [search, setSearch] = useState("");
   const [announcement, setAnnouncement] = useState<string>("");
+  const columns = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    function restoreSelection() {
+      setSelectedIds(readLocationSelection());
+      setIsAdding(false);
+      setSearch("");
+    }
+    window.addEventListener("popstate", restoreSelection);
+    return () => window.removeEventListener("popstate", restoreSelection);
+  }, []);
+
+  useEffect(() => {
+    const state = history.state;
+    if (typeof state?.slicBasketReturnCity !== "string") return;
+    const link = Array.from(columns.current?.querySelectorAll<HTMLAnchorElement>(".sbs-city-name-btn") ?? [])
+      .find((node) => node.dataset.cityId === state.slicBasketReturnCity);
+    if (link) {
+      link.focus({ preventScroll: true });
+      link.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+    }
+  }, []);
+
+  function updateSelection(ids: string[]) {
+    setSelectedIds(ids);
+    try {
+      const { slicBasketReturnCity: _, ...rest } = history.state ?? {};
+      history.replaceState(rest, "", writeBasketSelection(window.location.href, ids));
+    } catch {
+      setAnnouncement(t(locale, "Changed the basket, but could not update its link.", "แก้ไขตะกร้าแล้ว แต่อัปเดตลิงก์ไม่ได้", "已更改对比栏，但无法更新链接。", "비교 목록은 바뀌었지만 링크를 업데이트하지 못했습니다.", "比較リストは変更しましたが、リンクを更新できませんでした。"));
+    }
+  }
 
   const labels = PILLAR_LABELS[locale];
   const selectedCities = selectedIds.flatMap((id) => citiesById.get(id) ?? []);
-  const maxSelected = selectedIds.length >= 5;
+  const maxSelected = selectedIds.length >= BASKET_LIMIT;
 
   const handleRemove = (indexToRemove: number) => {
     const cityToRemove = citiesById.get(selectedIds[indexToRemove]);
     if (cityToRemove) setAnnouncement(`${cityToRemove.displayName} ${announcementCopy[locale].removed}`);
-    setSelectedIds((prev) => prev.filter((_, i) => i !== indexToRemove));
+    updateSelection(selectedIds.filter((_, i) => i !== indexToRemove));
   };
 
   const handleAdd = (newCityId: string) => {
-    if (selectedIds.includes(newCityId)) return;
+    if (maxSelected || selectedIds.includes(newCityId)) return;
     const cityToAdd = citiesById.get(newCityId);
     if (cityToAdd) setAnnouncement(`${cityToAdd.displayName} ${announcementCopy[locale].added}`);
-    setSelectedIds((prev) => [...prev, newCityId]);
+    updateSelection([...selectedIds, newCityId]);
     setIsAdding(false);
     setSearch("");
   };
@@ -166,10 +188,12 @@ export default function SideBySidePage({
     const valid = presetIds
       .map(id => resolveBasketCity(id)?.cityId)
       .filter((id): id is string => Boolean(id))
-      .slice(0, 5);
+      .slice(0, BASKET_LIMIT);
     if (valid.length > 0) {
-      setSelectedIds(valid);
       setAnnouncement(t(locale, "Loaded preset comparison basket.", "โหลดตะกร้าเปรียบเทียบสำเร็จ", "已载入预设对比组合。", "사전 설정 비교 바구니를 불러왔습니다.", "プリセット比較バスケットを読み込みました。"));
+      setIsAdding(false);
+      setSearch("");
+      updateSelection(valid);
     }
   };
 
@@ -216,7 +240,11 @@ export default function SideBySidePage({
               {selectedCities.length > 0 && (
                 <button
                   type="button"
-                  onClick={() => setSelectedIds([])}
+                  onClick={() => {
+                    setIsAdding(false);
+                    setSearch("");
+                    updateSelection([]);
+                  }}
                   className="exercise-reset-button sbs-preset-clear"
                   style={{ padding: "0.25rem 0.6rem", fontSize: "0.75rem", fontFamily: "var(--font-body)" }}
                 >
@@ -254,7 +282,7 @@ export default function SideBySidePage({
                   <button type="button" className="sbs-chip-remove" onClick={() => handleRemove(idx)} aria-label={t(locale, `Remove ${city.displayName}`, `ลบ ${city.displayName}`, `移除${city.displayName}`, `${city.displayName} 제거`, `${city.displayName}を削除`)}>&times;</button>
                 </div>
               ))}
-              {selectedIds.length < 5 && !isAdding && (
+              {!maxSelected && !isAdding && (
                 <button
                   type="button"
                   className="sbs-chip-add"
@@ -328,7 +356,7 @@ export default function SideBySidePage({
               </p>
             </div>
           )}
-          <div className="sbs-grid" style={{ gridTemplateColumns: `repeat(${selectedCities.length}, minmax(280px, 1fr))` }}>
+          {selectedCities.length > 0 && <div ref={columns} className="sbs-grid" style={{ gridTemplateColumns: `repeat(${selectedCities.length}, minmax(280px, 1fr))` }}>
             {selectedCities.map((city) => {
               const scorecard = `/city/${city.cityId}`;
               const isRanked = city.rankingStatus === "Ranked";
@@ -341,9 +369,13 @@ export default function SideBySidePage({
                 <div className="sbs-city-header">
                   <a
                     href={appHref(scorecard)}
+                    data-city-id={city.cityId}
                     onClick={(e) => {
                       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                       e.preventDefault();
+                      try {
+                        history.replaceState({ ...history.state, slicBasketReturnCity: city.cityId }, "");
+                      } catch { /* Continue to the scorecard if history state is unavailable. */ }
                       onNavigate(scorecard);
                     }}
                     className="sbs-city-name-btn"
@@ -389,7 +421,7 @@ export default function SideBySidePage({
                    {residualIncome != null && (
                      <div className="sbs-context-item">
                        <span>{t(locale, "After essentials", "หลังหักค่าใช้จ่ายจำเป็น", "扣除基本开支后", "필수 지출 후", "必需費控除後")}</span>
-                       <strong>Int$ {Math.round(residualIncome).toLocaleString(localeNumberFormat[locale])}{t(locale, "/mo", "/เดือน", "/月", "/월", "/月")}</strong>
+                       <strong className="sbs-context-amount">Int$ {Math.round(residualIncome).toLocaleString(localeNumberFormat[locale])}{t(locale, "/mo", "/เดือน", "/月", "/월", "/月")}</strong>
                      </div>
                    )}
                 </div>
@@ -424,7 +456,7 @@ export default function SideBySidePage({
               </div>
               );
             })}
-          </div>
+          </div>}
         </section>
       </main>
       <SiteFooter onNavigate={onNavigate} locale={locale} />
