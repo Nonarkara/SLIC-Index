@@ -5,7 +5,8 @@ import SiteFooter from "./SiteFooter";
 import publishedData from "./data/publishedRankingData.json";
 import { t } from "./i18n";
 import { appHref } from "./routing";
-import { scoreCityWithWeights } from "./scoring";
+import { scoreCustomCity } from "./scoring";
+import type { PublishedRankingCity } from "./rankingPublication";
 import {
   INDEX_PROFILES,
   COMPARE_HERO,
@@ -32,12 +33,11 @@ const PILLAR_LABELS: Record<Locale, Record<PillarId, string>> = {
 // equal weights or any other profile from there.
 const CANONICAL_WEIGHTS = publishedData.canonicalWeights as Record<PillarId, number>;
 
-interface PublishedCity {
-  cityId: string; displayName: string; country: string; region: string; rankingStatus: string;
-  pressureScore: number; viabilityScore: number; capabilityScore: number; communityScore: number; creativeScore: number; slicScore: number; rank: number;
-  tierLabel?: "Alpha" | "Beta" | "Gamma" | null;
-}
-const rankedCities = ((publishedData.cities ?? []) as PublishedCity[]).filter((c) => c.rankingStatus === "Ranked");
+type PublishedCity = PublishedRankingCity & Record<`${PillarId}Score`, number>;
+const rankedCities = (publishedData.cities as PublishedCity[])
+  .filter((city) => city.rankingStatus === "Ranked")
+  .sort((a, b) => a.rank - b.rank);
+const publishedTop10 = rankedCities.slice(0, 10);
 
 /* ─── Billionaire capital vs livability: cities present in both datasets ─── */
 /* tfr = country-level total fertility rate, 2023 (UN / World Bank) */
@@ -122,18 +122,6 @@ function scY(s: number): number { return SMT + (1 - s / 100) * SPH; }
 const SREF_Y = scY(53);  // SLIC ≈ 53 reference
 const SREF_X = scX(52);  // billionaire cluster boundary
 
-/** AMPI across pillars — matches the published SLIC aggregation. */
-function scoreCity(city: PublishedCity, weights: Record<PillarId, number>): number {
-  return scoreCityWithWeights({
-    pressure: city.pressureScore,
-    viability: city.viabilityScore,
-    capability: city.capabilityScore,
-    community: city.communityScore,
-    creative: city.creativeScore,
-  }, weights);
-}
-
-
 function navigateLink(
   event: React.MouseEvent<HTMLAnchorElement>,
   onNavigate: (path: SitePath) => void,
@@ -207,11 +195,14 @@ export default function CompareRankingsPage({ onNavigate, locale }: { onNavigate
   }, [pillars]);
   const isCustom = useMemo(() => PILLAR_ORDER.some((id) => weights[id] !== CANONICAL_WEIGHTS[id]), [weights]);
 
-  /* ── Live SLIC results ── */
-  const slicResults = useMemo(() =>
-    rankedCities.map((c) => ({ ...c, customScore: Math.round(scoreCity(c, weights) * 10) / 10 })).sort((a, b) => b.customScore - a.customScore),
-  [weights]);
-  const slicTop10 = slicResults.slice(0, 10);
+  const slicTop10 = useMemo(() => {
+    if (!isCustom) return publishedTop10.map((city) => ({ ...city, shownScore: city.slicScore }));
+    return rankedCities
+      .map((city) => ({ ...city, ...scoreCustomCity(city, weights) }))
+      .sort((a, b) => b.customScoreExact - a.customScoreExact || a.rank - b.rank)
+      .slice(0, 10)
+      .map((city) => ({ ...city, shownScore: city.customScore }));
+  }, [isCustom, weights]);
 
   /* ── Dynamic overlap ── */
   const overlaps = useMemo(() => computeOverlaps(slicTop10.map((c) => c.displayName)), [slicTop10]);
@@ -257,11 +248,6 @@ export default function CompareRankingsPage({ onNavigate, locale }: { onNavigate
     });
   }, []);
 
-  /* ── Published SLIC top 10 (fixed weights, never changes with spider) ── */
-  const publishedTop10 = useMemo(
-    () => [...rankedCities].sort((a, b) => a.rank - b.rank).slice(0, 10),
-    [],
-  );
   const singapore = currentPublishedCity("Singapore");
   const paris = currentPublishedCity("Paris");
 
@@ -296,15 +282,15 @@ export default function CompareRankingsPage({ onNavigate, locale }: { onNavigate
         <div className="compare-matrix-scroll">
           <div
             className="compare-matrix"
-            style={{ gridTemplateColumns: `2.2rem 1.3fr ${INDEX_PROFILES.map(() => "1fr").join(" ")}` }}
+            style={{ gridTemplateColumns: `2.2rem minmax(10rem, 1.3fr) ${INDEX_PROFILES.map(() => "1fr").join(" ")}` }}
           >
             {/* ── All cells rendered as a flat list; CSS grid auto-places row by row ── */}
             {[
               // Header row: rank-label + SLIC + all indexes
               <div key="h-0" className="compare-matrix-rank-label" />,
               <div key="h-slic" className="compare-matrix-hd compare-matrix-hd--slic">
-                <strong>SLIC V3{isCustom ? ` — ${t(locale, "CUSTOM", "ปรับแล้ว", "自定义", "커스텀", "カスタム")}` : ""}</strong>
-                <span>2026 · {rankedCities.length} {t(locale, "cities", "เมือง", "座城市", "개 도시", "都市")} · {t(locale, "LIVE", "สด", "实时", "실시간", "ライブ")}</span>
+                <strong>SLIC V3</strong>
+                <span className="compare-mode">{isCustom ? t(locale, "Exploratory", "ผลทดลอง", "探索结果", "탐색 결과", "試算") : t(locale, "Published", "เผยแพร่แล้ว", "已发布", "공개 순위", "公表順位")}</span>
               </div>,
               ...INDEX_PROFILES.map((profile) => (
                 <div key={`h-${profile.id}`} className="compare-matrix-hd" style={{ borderTopColor: profile.accentHex }}>
@@ -318,9 +304,11 @@ export default function CompareRankingsPage({ onNavigate, locale }: { onNavigate
                 return [
                   <div key={`rk-${i}`} className="compare-matrix-rank">{i + 1}</div>,
                   <div key={`sc-${i}`} className={`compare-matrix-cell compare-matrix-cell--slic${i % 2 === 0 ? " compare-matrix-row-even" : ""} compare-cell--animated`}>
-                    <span className="compare-city">{slic?.displayName}</span>
+                    <div className="compare-cell-line">
+                      <span className="compare-city">{slic?.displayName}</span>
+                      <span className="compare-score">{slic?.shownScore.toFixed(1)}</span>
+                    </div>
                     <span className="compare-country">{slic?.country}</span>
-                    <span className="compare-score">{slic?.customScore.toFixed(1)}</span>
                   </div>,
                   ...INDEX_PROFILES.map((profile) => {
                     const city = profile.topCities[i];

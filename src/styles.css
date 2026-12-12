@@ -8867,10 +8867,14 @@ a.metric-plate-name:hover {
   background: rgba(26, 107, 90, 0.03);
 }
 
-.compare-matrix-cell .compare-score {
-  position: absolute;
-  top: 9px;
-  right: 10px;
+.compare-cell-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-1);
+}
+
+.compare-matrix-cell--slic .compare-score {
   font-size: var(--fs-micro);
   /* opacity: 0.35 put this score at 1.54:1 */
   color: var(--text-dim);
@@ -8906,7 +8910,7 @@ a.metric-plate-name:hover {
     font-size: var(--fs-micro);
   }
 
-  .compare-matrix-hd span {
+  .compare-matrix-hd span:not(.compare-mode) {
     display: none;
   }
 
@@ -9278,11 +9282,13 @@ a.metric-plate-name:hover {
   gap: 8px;
 }
 
-/* On a phone two chips to a row keeps every row even; the chip count is
-   even in the columns the page asked for, not in the width. */
 @media (max-width: 767px) {
   .compare-slic-exclusive-cities {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .compare-slic-exclusive-cities > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 

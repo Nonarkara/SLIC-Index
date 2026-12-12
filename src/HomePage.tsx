@@ -9,7 +9,7 @@ import type { PillarAllocation } from "./ZeroSumAllocator";
 import ZeroSumAllocator from "./ZeroSumAllocator";
 import { t, localeNumberFormat } from "./i18n";
 import { appHref } from "./routing";
-import { scoreCityWithWeights } from "./scoring";
+import { scoreCustomCity } from "./scoring";
 import type { Locale, SitePath } from "./types";
 import { getVisitorStats } from "./firstPartyTraffic";
 import { SCORE_MODEL_VERSION_SHORT } from "./publicationMeta";
@@ -230,34 +230,12 @@ export default function HomePage({
     [weights],
   );
 
-  // Both the top tier cards and the spider results read from this. One source
-  // of truth: the published board, live-scored under the current
-  // weight profile. At the canonical default, this exactly matches each city's
-  // stored slicScore. When the user drags the spider, every tier card updates
-  // in lockstep.
+  // The tier cards and spider share the comparison page's custom scorer.
   const results = useMemo(
     () =>
       publishedBoard
         .filter((city) => city.rankingStatus === "Ranked")
-        .map((city) => {
-          const ampi = scoreCityWithWeights({
-            pressure: city.pressureScore,
-            viability: city.viabilityScore,
-            capability: city.capabilityScore,
-            community: city.communityScore,
-            creative: city.creativeScore,
-          }, weights);
-          // Apply the publication-time coverage penalty (0 for grade A, 5 for B, 15 for C)
-          // so the live customScore matches the published slicScore at canonical weights.
-          const exact = Math.max(0, ampi - city.coveragePenalty);
-          return {
-            ...city,
-            // exact: used for ranking & tier allocation so ties resolve identically to the published board
-            customScoreExact: exact,
-            // rounded: shown in the UI
-            customScore: Math.round(exact * 10) / 10,
-          };
-        })
+        .map((city) => ({ ...city, ...scoreCustomCity(city, weights) }))
         .sort((a, b) => b.customScoreExact - a.customScoreExact),
     [weights],
   );
