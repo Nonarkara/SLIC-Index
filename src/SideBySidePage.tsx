@@ -421,7 +421,7 @@ export default function SideBySidePage({
                    {residualIncome != null && (
                      <div className="sbs-context-item">
                        <span>{t(locale, "After essentials", "หลังหักค่าใช้จ่ายจำเป็น", "扣除基本开支后", "필수 지출 후", "必需費控除後")}</span>
-                       <strong>Int$ {Math.round(residualIncome).toLocaleString(localeNumberFormat[locale])}{t(locale, "/mo", "/เดือน", "/月", "/월", "/月")}</strong>
+                       <strong className="sbs-context-amount">Int$ {Math.round(residualIncome).toLocaleString(localeNumberFormat[locale])}{t(locale, "/mo", "/เดือน", "/月", "/월", "/月")}</strong>
                      </div>
                    )}
                 </div>

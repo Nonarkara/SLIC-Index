@@ -381,16 +381,23 @@ async function auditBasketLinks(browser, base) {
     await fresh.goto(page.url(), { waitUntil: "domcontentloaded" });
     await fresh.locator(".sbs-city-name-btn").first().waitFor();
     await check(fresh, expected, "in a fresh tab");
-    const clipped = await fresh.evaluate(() => {
+    const enlarged = await fresh.evaluate(() => {
       const root = document.documentElement;
       const original = root.style.fontSize;
       root.style.fontSize = "200%";
       const cards = [...document.querySelectorAll(".sbs-column")];
       const overflowing = cards.filter(card => card.scrollWidth > card.clientWidth + 1).length;
+      const splitAmounts = [...document.querySelectorAll(".sbs-context-amount")].filter(amount => {
+        const range = document.createRange();
+        range.selectNodeContents(amount);
+        return new Set(Array.from(range.getClientRects(), rect => Math.round(rect.top))).size !== 1;
+      }).length;
       root.style.fontSize = original;
-      return overflowing;
+      return { overflowing, splitAmounts };
     });
-    if (clipped) add("blocker", "Comparison card clips enlarged text", `${clipped} cards overflow at 200% text size.`);
+    if (enlarged.overflowing || enlarged.splitAmounts) {
+      add("blocker", "Comparison card breaks enlarged text", `At 200%: ${enlarged.overflowing} overflowing cards, ${enlarged.splitAmounts} broken amounts.`);
+    }
     await fresh.getByRole("button", { name: "Clear basket" }).click();
     await fresh.reload();
     await fresh.locator(".sbs-empty").waitFor();
