@@ -289,8 +289,8 @@ export default function CompareRankingsPage({ onNavigate, locale }: { onNavigate
               // Header row: rank-label + SLIC + all indexes
               <div key="h-0" className="compare-matrix-rank-label" />,
               <div key="h-slic" className="compare-matrix-hd compare-matrix-hd--slic">
-                <strong>SLIC V3{isCustom ? ` — ${t(locale, "CUSTOM", "ปรับแล้ว", "自定义", "커스텀", "カスタム")}` : ""}</strong>
-                <span>2026 · {rankedCities.length} {t(locale, "cities", "เมือง", "座城市", "개 도시", "都市")} · {isCustom ? t(locale, "Exploratory", "ผลทดลอง", "探索结果", "탐색 결과", "試算") : t(locale, "Published", "เผยแพร่แล้ว", "已发布", "공개 순위", "公表順位")}</span>
+                <strong>SLIC V3</strong>
+                <span className="compare-mode">{isCustom ? t(locale, "Exploratory", "ผลทดลอง", "探索结果", "탐색 결과", "試算") : t(locale, "Published", "เผยแพร่แล้ว", "已发布", "공개 순위", "公表順位")}</span>
               </div>,
               ...INDEX_PROFILES.map((profile) => (
                 <div key={`h-${profile.id}`} className="compare-matrix-hd" style={{ borderTopColor: profile.accentHex }}>

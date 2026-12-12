@@ -8842,12 +8842,22 @@ a.metric-plate-name:hover {
 
 .compare-matrix-cell--slic {
   background: rgba(26, 107, 90, 0.03);
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-1);
 }
 
-.compare-matrix-cell .compare-score {
-  position: absolute;
-  top: 9px;
-  right: 10px;
+.compare-matrix-cell--slic .compare-city {
+  overflow-wrap: anywhere;
+}
+
+.compare-matrix-cell--slic .compare-country {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.compare-matrix-cell--slic .compare-score {
+  grid-column: 2;
+  grid-row: 1;
   font-size: var(--fs-micro);
   /* opacity: 0.35 put this score at 1.54:1 */
   color: var(--text-dim);
@@ -8883,7 +8893,7 @@ a.metric-plate-name:hover {
     font-size: var(--fs-micro);
   }
 
-  .compare-matrix-hd span {
+  .compare-matrix-hd span:not(.compare-mode) {
     display: none;
   }
 

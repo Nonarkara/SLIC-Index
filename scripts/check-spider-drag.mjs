@@ -311,6 +311,16 @@ async function checkPublishedComparison(page) {
   await page.locator(".compare-reset-btn").click();
   await page.locator(".compare-custom-badge").waitFor({ state: "hidden" });
   await assertPublished("after Reset");
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mode = page.locator(".compare-mode");
+  if (!(await mode.isVisible())) fail("/compare @390: published/custom mode is hidden");
+  const collisions = await rows.evaluateAll((cells) => cells.filter((cell) => {
+    const name = cell.querySelector(".compare-city");
+    const score = cell.querySelector(".compare-score");
+    return name.scrollWidth > name.clientWidth
+      || name.getBoundingClientRect().right > score.getBoundingClientRect().left;
+  }).map((cell) => cell.querySelector(".compare-city").textContent));
+  if (collisions.length) fail(`/compare @390: names and scores collide: ${collisions.join(", ")}`);
 }
 
 let server = null;
