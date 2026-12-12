@@ -8,6 +8,7 @@ import publishedData from "./data/publishedRankingData.json";
 import { CITY_COORDINATES } from "./data/cityCoordinates";
 import { t } from "./i18n";
 import { appHref } from "./routing";
+import { publicCoverageGrade, watchlistLabel } from "./publicationDisplay";
 import SiteFooter from "./SiteFooter";
 import type { Locale, SitePath } from "./types";
 
@@ -65,8 +66,15 @@ function dotRadius(score: number | null): number {
 
 const mapCopy = {
   grade:     { en: "Grade",     th: "เกรด",          zh: "覆盖",   ko: "등급",      ja: "グレード"       },
-  watchlist: { en: "Watchlist", th: "รายชื่อเฝ้าระวัง", zh: "观察名单", ko: "관찰 목록", ja: "ウォッチリスト" },
 };
+
+function mapStatus(city: PublishedCity, locale: Locale) {
+  const grade = publicCoverageGrade(city.coverageGrade);
+  const status = city.rankingStatus === "Ranked"
+    ? `#${city.rank} · SLIC ${city.slicScore?.toFixed(1)}`
+    : watchlistLabel(locale);
+  return grade ? `${status} · ${mapCopy.grade[locale]} ${grade}` : status;
+}
 
 export default function MapPage({
   onNavigate,
@@ -200,13 +208,12 @@ export default function MapPage({
                 const isRanked = c.rankingStatus === "Ranked";
                 const r = isRanked ? dotRadius(c.slicScore) : 2.5;
                 const fill = isRanked ? scoreColor(c.slicScore) : "#b8ada0";
-                const tooltip = isRanked
-                  ? `${c.displayName}, ${c.country} — Rank #${c.rank} (SLIC ${c.slicScore?.toFixed(1)})`
-                  : `${c.displayName}, ${c.country} — ${t(locale, "Watchlist (coverage below publish threshold)", "รายการเฝ้าระวัง (ข้อมูลต่ำกว่าเกณฑ์เผยแพร่)", "观察名单（覆盖率低于发布门槛）", "관찰 목록 (게재 기준 미달)", "観察リスト（公開基準を下回るカバレッジ）")}`;
+                const tooltip = [c.displayName, c.country, mapStatus(c, locale)].filter(Boolean).join(" · ");
                 return (
                   <a
                     key={c.cityId}
                     href={appHref(`/city/${c.cityId}`)}
+                    aria-label={tooltip}
                     onClick={(e) => navigateLink(e, onNavigate, `/city/${c.cityId}`)}
                     onMouseEnter={() => setHoveredId(c.cityId)}
                     onMouseLeave={() => setHoveredId(null)}
@@ -270,9 +277,7 @@ export default function MapPage({
                   fontSize={10}
                   fill="#6b6459"
                 >
-                  {hovered.rankingStatus === "Ranked"
-                    ? `#${hovered.rank} · SLIC ${hovered.slicScore?.toFixed(1)} · ${mapCopy.grade[locale]} ${hovered.coverageGrade}`
-                    : `${mapCopy.watchlist[locale]} · ${mapCopy.grade[locale]} ${hovered.coverageGrade}`}
+                  {mapStatus(hovered, locale)}
                 </text>
               </g>
             )}
@@ -289,7 +294,7 @@ export default function MapPage({
               <span><i style={{ background: "#d96629" }} /> 45–55</span>
               <span><i style={{ background: "#2e7868" }} /> 55–65</span>
               <span><i style={{ background: "#1a6b5a" }} /> ≥65</span>
-              <span><i style={{ background: "#b8ada0" }} /> {t(locale, "Watchlist", "เฝ้าระวัง", "观察名单", "관찰 목록", "観察リスト")}</span>
+              <span><i style={{ background: "#b8ada0" }} /> {watchlistLabel(locale)}</span>
             </div>
           </div>
         </div>

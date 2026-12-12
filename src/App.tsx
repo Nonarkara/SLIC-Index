@@ -40,6 +40,7 @@ type DocumentWithViewTransition = Document & {
 
 /** Strip the Vite base prefix so route matching uses bare paths. */
 function stripBase(pathname: string): string {
+  pathname = pathname.split(/[?#]/, 1)[0];
   if (BASE && pathname.startsWith(BASE)) {
     return pathname.slice(BASE.length) || "/";
   }
@@ -180,7 +181,7 @@ function commitRoute(path: SitePath | string): SitePath {
   const full = withBase(pathnameOnly);
   const nextUrl = hashId ? `${full}#${hashId}` : full;
 
-  if (`${window.location.pathname}${window.location.hash}` !== nextUrl) {
+  if (`${window.location.pathname}${window.location.search}${window.location.hash}` !== nextUrl) {
     window.history.pushState({}, "", nextUrl);
   }
 
@@ -336,7 +337,7 @@ class RouteErrorBoundary extends Component<
 }
 
 export default function App() {
-  const [pathname, setPathname] = useState<string>(() => window.location.pathname);
+  const [pathname, setPathname] = useState<string>(() => window.location.pathname + window.location.search);
   const route = resolvePath(pathname);
   const [locale, setLocale] = useState<Locale>(detectLocale);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -363,7 +364,7 @@ export default function App() {
 
   useEffect(() => {
     const syncRoute = () => {
-      setPathname(window.location.pathname);
+      setPathname(window.location.pathname + window.location.search);
     };
 
     window.addEventListener("popstate", syncRoute);

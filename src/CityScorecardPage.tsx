@@ -9,6 +9,7 @@ import SiteFooter from "./SiteFooter";
 import { t, localeNumberFormat } from "./i18n";
 import { PUBLIC_TIER_RULES } from "./publicTierPolicy.js";
 import { datasetBandLine } from "./publicationMeta";
+import { exploratoryScoreLabel, watchlistLabel } from "./publicationDisplay";
 import type { Locale, SitePath } from "./types";
 import { PILLAR_COLORS, PILLAR_ORDER } from "./pillars";
 import type { PillarId } from "./pillars";
@@ -45,11 +46,11 @@ interface PublishedCity {
   coverageGrade: string;
   coveragePenalty?: number | null;
   overallWeightedCoverage: number | null;
-  pressureScore: number;
-  viabilityScore: number;
-  capabilityScore: number;
-  communityScore: number;
-  creativeScore: number;
+  pressureScore: number | null;
+  viabilityScore: number | null;
+  capabilityScore: number | null;
+  communityScore: number | null;
+  creativeScore: number | null;
   slicScore: number;
   rank: number;
   tierLabel?: "Alpha" | "Beta" | "Gamma" | null;
@@ -805,11 +806,17 @@ const INDUSTRY_LABELS: Record<Locale, Record<string, string>> = {
 };
 
 function computePillarDistance(a: PublishedCity, b: PublishedCity): number {
-  return PILLAR_ORDER.reduce((sum, p) => {
-    const aScore = (a[pillarScoreKey(p)] as number) ?? 50;
-    const bScore = (b[pillarScoreKey(p)] as number) ?? 50;
-    return sum + Math.pow(aScore - bScore, 2);
-  }, 0);
+  let sum = 0;
+  let observed = 0;
+  for (const pillar of PILLAR_ORDER) {
+    const key = pillarScoreKey(pillar);
+    const aScore = a[key];
+    const bScore = b[key];
+    if (aScore == null || bScore == null) continue;
+    sum += (aScore - bScore) ** 2;
+    observed++;
+  }
+  return observed ? sum / observed : Infinity;
 }
 
 type PeerTag = string;
@@ -853,6 +860,7 @@ function findComparableCities(
   return ranked
     .filter((c) => c.cityId !== target.cityId)
     .map((c) => ({ city: c, dist: computePillarDistance(target, c) }))
+    .filter(({ dist }) => Number.isFinite(dist))
     .sort((a, b) => a.dist - b.dist)
     .slice(0, 3)
     .map(({ city }) => ({ city, tags: computePeerTags(target, city) }));
@@ -891,11 +899,7 @@ function formatRankBand(
   locale: Locale,
 ) {
   if (rankingStatus && rankingStatus !== "Ranked") {
-    if (locale === "th") return "เฝ้าระวัง";
-    if (locale === "zh") return "观察名单";
-    if (locale === "ko") return "관찰 목록";
-    if (locale === "ja") return "ウォッチリスト";
-    return "Watchlist";
+    return watchlistLabel(locale);
   }
   if (tierLabel === "Alpha") {
     if (locale === "th") return "α อัลฟา";
@@ -962,10 +966,7 @@ function tierBridgeNote(
   // editorial exclusions). A high pure rank does NOT guarantee Alpha;
   // a "lower" pure rank can earn Alpha if it clears the editorial gates.
 
-  // Watchlist cities are explicitly NOT in the ranked list — they fail the
-  // coverage threshold or hold a special status (conflict zone, missing
-  // pillar). Treat them honestly rather than reusing the "ranked but no
-  // tier" framing.
+  // The published status does not encode the reason for placement.
   if (rankingStatus && rankingStatus !== "Ranked") {
     const headline = locale === "th"
       ? "อยู่ในรายชื่อเฝ้าระวัง"
@@ -978,15 +979,13 @@ function tierBridgeNote(
             : "On the Watchlist";
     return {
       headline,
-      body: locale === "th"
-        ? `เมืองนี้ไม่ได้อยู่ในรายชื่อจัดอันดับสาธารณะ ${rankedCityCount} เมือง และไม่ได้ถือที่นั่งในชั้น Alpha/Beta/Gamma. SLIC วางไว้ในรายชื่อเฝ้าระวังเมื่อข้อมูลที่ตรวจสอบได้สำหรับเสาหนึ่งเสาขึ้นไปยังไม่ครอบคลุม หรือเมื่อบริบทอยู่นอกเส้นแบ่งของระเบียบวิธี (เขตขัดแย้ง สถานะอธิปไตยพิเศษ) ตัวเลขด้านล่างเป็นบันทึกที่เผยแพร่ ไม่ใช่อันดับ`
-        : locale === "zh"
-          ? `本城未列入 ${rankedCityCount} 座已排名城市的公开榜单，也未占 Alpha/Beta/Gamma 任何席位。当一个或多个支柱的城市级证据尚未达到覆盖阈值，或当背景跨出方法论边界（冲突区、特殊主权状态）时，SLIC 将城市归入观察名单。下方数字是已发布的记录，并非排名。`
-          : locale === "ko"
-            ? `이 도시는 ${rankedCityCount}개 도시의 공개 순위 목록에 없으며 Alpha/Beta/Gamma 등급의 자리도 없습니다. SLIC는 하나 이상의 기둥에 대한 검증된 데이터가 적용 범위 기준 미달이거나 컨텍스트가 방법론의 경계 밖에 있을 때(분쟁 지역, 특별 주권 상태) 도시를 관찰 목록에 올립니다. 아래 수치는 공개 기록이며 순위가 아닙니다.`
-            : locale === "ja"
-              ? `この都市は${rankedCityCount}都市の公開ランキングリストに含まれておらず、Alpha/Beta/Gammaのいずれの席も保有していません。SLICは、1つ以上の柱の検証済みデータがカバレッジ基準を下回るか、コンテキストが方法論の境界外にある場合（紛争地域、特別主権状態）、都市をウォッチリストに掲載します。以下の数値は公開記録であり、ランキングではありません。`
-              : `This city is not in the public ranked list of ${rankedCityCount} cities, nor does it hold a seat in any public tier. SLIC places a city on the Watchlist when verified pillar data is below the coverage threshold, or when the context sits outside the methodology's boundary (conflict zone, special sovereignty status). The numbers below are the published record — not a ranking.`,
+      body: t(locale,
+        "This city has no public rank or tier slot. The figures below record the available evidence.",
+        "เมืองนี้ไม่มีอันดับหรือที่นั่งในชั้นสาธารณะ ตัวเลขด้านล่างแสดงหลักฐานที่มี",
+        "本城没有公开名次或层级席位。下方数值仅反映现有证据。",
+        "이 도시는 공개 순위나 등급 자리가 없습니다. 아래 수치는 확인 가능한 근거를 바탕으로 합니다.",
+        "この都市には公開順位もティアの席もありません。以下の数値は入手できた根拠に基づきます。",
+      ),
     };
   }
   if (tierLabel === "Alpha") {
@@ -1108,8 +1107,8 @@ function readCityIdFromLocation(): string {
   return segments[segments.length - 1] ?? "";
 }
 
-function pillarScoreKey(pillar: PillarId): keyof PublishedCity {
-  return `${pillar}Score` as keyof PublishedCity;
+function pillarScoreKey(pillar: PillarId) {
+  return `${pillar}Score` as const;
 }
 
 function pillarCoverageKey(pillar: PillarId): keyof PublishedCity {
@@ -1197,7 +1196,7 @@ function MetricFigure({
 
 function generatePillarNarrative(pillar: PillarId, city: PublishedCity, locale: Locale): string {
   const name = city.displayName;
-  const score = city[pillarScoreKey(pillar)] as number;
+  const score = city[pillarScoreKey(pillar)];
 
   if (score === null || score === undefined) return "";
 
@@ -1267,7 +1266,7 @@ function PillarSection({
   locale: Locale;
   index: number;
 }) {
-  const score = city[pillarScoreKey(pillar)] as number;
+  const score = city[pillarScoreKey(pillar)];
   const coverage = city[pillarCoverageKey(pillar)] as number | null;
   const color = PILLAR_COLORS[pillar];
   const metrics = pillarMetrics?.[pillar] ?? [];
@@ -1434,19 +1433,16 @@ export default function CityScorecardPage({
 
   const pillarScores = PILLAR_ORDER.map((p) => ({
     id: p,
-    score: city[pillarScoreKey(p)] as number,
+    score: city[pillarScoreKey(p)],
     weight: PILLAR_WEIGHTS[p],
     color: PILLAR_COLORS[p],
     label: PILLAR_LABELS[locale]?.[p] ?? PILLAR_LABELS.en[p],
   }));
   const isPublished = city.publicationStatus !== "exercise";
-
-  // Coverage grade is a closed vocabulary. Anything else in that field is a
-  // producer bug, not a grade, and must not reach the reader as one.
+  const isWatchlist = city.rankingStatus === "Watchlist";
+  // Status is not a grade. Older publication rows carry both in this field.
   const COVERAGE_GRADES = new Set(["A", "B", "C"]);
-  const coverageGrade = COVERAGE_GRADES.has(String(city.coverageGrade ?? ""))
-    ? (city.coverageGrade as string)
-    : null;
+  const coverageGrade = COVERAGE_GRADES.has(city.coverageGrade) ? city.coverageGrade : null;
   const cityCtx = CITY_CONTEXT[city.cityId];
   const peers = isPublished ? findComparableCities(city, rankedCities) : [];
   const cityEditorial = getCityEditorialEntry(city.cityId);
@@ -1518,6 +1514,9 @@ export default function CityScorecardPage({
               <div className="scorecard-slic-score">{city.slicScore?.toFixed(1) ?? "—"}</div>
               {city.slicScore != null && city.rankingStatus === "Ranked" && (
                 <p className="scorecard-score-context">{datasetBandLine(locale)}</p>
+              )}
+              {isWatchlist && city.slicScore != null && (
+                <p className="scorecard-score-context">{exploratoryScoreLabel(locale)}</p>
               )}
               <div className="scorecard-rank" title={city.tierReason ?? undefined}>
                 {formatRankBand(city.tierLabel, city.rank, city.rankingStatus, locale)}
@@ -1737,7 +1736,7 @@ export default function CityScorecardPage({
 
       {/* ── Equation bar ── */}
       <section className="scorecard-equation section">
-        <p className="scorecard-equation-label">{isPublished ? copy.publishedScoreTrace : copy.exploratoryScoreTrace}</p>
+        <p className="scorecard-equation-label">{isPublished && !isWatchlist ? copy.publishedScoreTrace : copy.exploratoryScoreTrace}</p>
         <p className="scorecard-equation-note">
           {isPublished ? copy.publishedScoreNote : copy.exploratoryScoreNote}
         </p>
