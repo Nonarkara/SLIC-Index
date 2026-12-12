@@ -304,9 +304,11 @@ export default function CompareRankingsPage({ onNavigate, locale }: { onNavigate
                 return [
                   <div key={`rk-${i}`} className="compare-matrix-rank">{i + 1}</div>,
                   <div key={`sc-${i}`} className={`compare-matrix-cell compare-matrix-cell--slic${i % 2 === 0 ? " compare-matrix-row-even" : ""} compare-cell--animated`}>
-                    <span className="compare-city">{slic?.displayName}</span>
+                    <div className="compare-cell-line">
+                      <span className="compare-city">{slic?.displayName}</span>
+                      <span className="compare-score">{slic?.shownScore.toFixed(1)}</span>
+                    </div>
                     <span className="compare-country">{slic?.country}</span>
-                    <span className="compare-score">{slic?.shownScore.toFixed(1)}</span>
                   </div>,
                   ...INDEX_PROFILES.map((profile) => {
                     const city = profile.topCities[i];
