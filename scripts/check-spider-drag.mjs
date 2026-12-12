@@ -283,6 +283,36 @@ async function checkRoute(page, route) {
   }
 }
 
+async function checkPublishedComparison(page) {
+  const { cities } = JSON.parse(fs.readFileSync("src/data/publishedRankingData.json", "utf8"));
+  const expected = cities.filter((city) => city.rankingStatus === "Ranked")
+    .sort((a, b) => a.rank - b.rank).slice(0, 10)
+    .map((city) => [city.displayName, city.slicScore.toFixed(1)]);
+  const rows = page.locator(".compare-matrix-cell--slic");
+  const external = page.locator(".compare-matrix-cell:not(.compare-matrix-cell--slic)");
+  const read = () => rows.evaluateAll((cells) => cells.map((cell) => [
+    cell.querySelector(".compare-city").textContent,
+    cell.querySelector(".compare-score").textContent,
+  ]));
+  const assertPublished = async (when) => {
+    const actual = await read();
+    if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+      fail(`/compare ${when}: SLIC column differs from the published edition: ${JSON.stringify(actual)}`);
+    }
+  };
+  await page.goto(`${BASE}/compare`, { waitUntil: "domcontentloaded" });
+  await rows.first().waitFor();
+  await assertPublished("on load");
+  const before = await external.allTextContents();
+  await page.locator(".spider-slider-input").first().press("End");
+  await page.locator(".compare-custom-badge").waitFor();
+  if (JSON.stringify(await read()) === JSON.stringify(expected)) fail("/compare: custom weights do not change the SLIC column");
+  if (JSON.stringify(await external.allTextContents()) !== JSON.stringify(before)) fail("/compare: custom weights change external results");
+  await page.locator(".compare-reset-btn").click();
+  await page.locator(".compare-custom-badge").waitFor({ state: "hidden" });
+  await assertPublished("after Reset");
+}
+
 let server = null;
 let BASE = "";
 
@@ -315,6 +345,7 @@ try {
     await checkRoute(page, route);
   }
 
+  await checkPublishedComparison(page);
   await browser.close();
 } catch (error) {
   failures.push(`the gate could not run: ${error.message}`);

@@ -19,3 +19,21 @@ export function scoreCityWithWeights(
   }));
   return ampi(entries).score ?? 0;
 }
+
+type PillarFields = Partial<Record<`${PillarId}ScoreExact`, number | null>>
+  & Record<`${PillarId}Score`, number | null>;
+
+export function scoreCustomCity(
+  city: PillarFields & { coveragePenalty?: number | null },
+  weights: Record<PillarId, number>,
+) {
+  const pillars = {
+    pressure: city.pressureScoreExact ?? city.pressureScore,
+    viability: city.viabilityScoreExact ?? city.viabilityScore,
+    capability: city.capabilityScoreExact ?? city.capabilityScore,
+    community: city.communityScoreExact ?? city.communityScore,
+    creative: city.creativeScoreExact ?? city.creativeScore,
+  };
+  const customScoreExact = Math.max(0, scoreCityWithWeights(pillars, weights) - (city.coveragePenalty ?? 0));
+  return { customScoreExact, customScore: Math.round(customScoreExact * 10) / 10 };
+}
