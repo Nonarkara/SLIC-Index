@@ -1,12 +1,12 @@
 import { ExternalLinkMark } from "./IconMarks";
 import { useState } from "react";
 import { displayCountry } from "./cityUtils";
-import { getExerciseCities } from "./rankingsData";
 import { t, localeNumberFormat } from "./i18n";
-import { rankingPublication } from "./rankingPublication";
+import { rankingPublication, type PublishedRankingCity } from "./rankingPublication";
+import { exploratoryScoreLabel, publicCoverageGrade, watchlistLabel } from "./publicationDisplay";
 import { appHref } from "./routing";
 import SiteFooter from "./SiteFooter";
-import type { FullRankedCity, Locale, SitePath } from "./types";
+import type { Locale, SitePath } from "./types";
 import { PILLAR_COLORS, PILLAR_ORDER } from "./pillars";
 import type { PillarId } from "./pillars";
 
@@ -21,50 +21,29 @@ const PILLAR_LABELS: Record<Locale, Record<PillarId, string>> = {
 };
 
 
-const allCities = getExerciseCities();
-const publishedTierById = new Map(
-  rankingPublication.cities.map((city) => [city.cityId.replace(/^[a-z]{2}-/, ""), city.tierLabel ?? null]),
-);
+type BasketCity = PublishedRankingCity & {
+  metrics?: { pressure_disposable_income_ppp?: { raw: number | null } };
+};
 
+const allCities: BasketCity[] = rankingPublication.cities;
+const citiesById = new Map(allCities.map((city) => [city.cityId, city]));
+const TIER_GLYPHS = { Alpha: "α", Beta: "β", Gamma: "γ" };
 
-function getPublishedTier(city: FullRankedCity): "Alpha" | "Beta" | "Gamma" | null {
-  return city.tierLabel ?? publishedTierById.get(city.id) ?? null;
+function resolveBasketCity(id: string) {
+  const key = id.trim().toLowerCase();
+  return citiesById.get(key) ?? allCities.find((city) => city.cityId.replace(/^[a-z]{2}-/, "") === key);
 }
 
-function getTier(city: FullRankedCity): "alpha" | "beta" | "gamma" | "none" {
-  const publishedTier = getPublishedTier(city);
-  if (publishedTier === "Alpha") return "alpha";
-  if (publishedTier === "Beta") return "beta";
-  if (publishedTier === "Gamma") return "gamma";
-  return "none";
+function getTier(city: BasketCity) {
+  return city.rankingStatus === "Ranked" ? city.tierLabel?.toLowerCase() ?? "none" : "none";
 }
 
-// Greek letter tier system: α/β/γ are colour-coded "elite" tiers (top 30);
-// δ–π extend the glyph distinction for colorblind users through rank 160.
-const TIER_GLYPHS = ["α", "β", "γ", "δ", "ε", "ζ", "η", "θ", "ι", "κ", "λ", "μ", "ν", "ξ", "ο", "π"];
-const TIER_NAMES  = ["Alpha", "Beta", "Gamma", "Delta", "Epsilon", "Zeta", "Eta", "Theta", "Iota", "Kappa", "Lambda", "Mu", "Nu", "Xi", "Omicron", "Pi"];
-
-function getTierIndex(rank: number): number {
-  return Math.ceil(rank / 10) - 1; // 0-indexed
-}
-
-function getTierLabel(city: FullRankedCity, locale: Locale): string {
-  const publishedTier = getPublishedTier(city);
-  if (publishedTier === "Alpha") return t(locale, "α Alpha", "α อัลฟา", "α 阿尔法", "α 알파", "α アルファ");
-  if (publishedTier === "Beta") return t(locale, "β Beta", "β เบตา", "β 贝塔", "β 베타", "β ベータ");
-  if (publishedTier === "Gamma") return t(locale, "γ Gamma", "γ แกมมา", "γ 伽马", "γ 감마", "γ ガンマ");
-  const i = getTierIndex(city.globalRank);
-  if (i >= 0 && i < TIER_GLYPHS.length) return `${TIER_GLYPHS[i]} ${TIER_NAMES[i]}`;
-  return `#${city.globalRank}`;
-}
-
-function getTierGlyph(city: FullRankedCity): string {
-  const publishedTier = getPublishedTier(city);
-  if (publishedTier === "Alpha") return "α";
-  if (publishedTier === "Beta") return "β";
-  if (publishedTier === "Gamma") return "γ";
-  const i = getTierIndex(city.globalRank);
-  return TIER_GLYPHS[i] ?? "·";
+function getStanding(city: BasketCity, locale: Locale) {
+  if (city.rankingStatus !== "Ranked") return watchlistLabel(locale);
+  const rank = `#${city.rank}`;
+  if (!city.tierLabel || city.tierSlot == null) return rank;
+  const slot = t(locale, "slot", "ที่นั่ง", "席位", "자리", "席");
+  return `${rank} · ${city.tierLabel} ${slot} ${city.tierSlot}`;
 }
 
 const announcementCopy: Record<Locale, { added: string; removed: string }> = {
@@ -135,12 +114,12 @@ export default function SideBySidePage({
 }) {
   const PREFERRED_DEFAULTS = ["bangkok", "raleigh", "singapore", "tokyo", "copenhagen"];
   const defaultIds = PREFERRED_DEFAULTS
-    .map((id) => allCities.find((c) => c.id === id)?.id)
+    .map((id) => resolveBasketCity(id)?.cityId)
     .filter((id): id is string => Boolean(id));
   const fallbackIds = allCities
-    .filter((c) => c.coreBoardEligible)
+    .filter((c) => c.rankingStatus === "Ranked" && c.manifestStatus === "locked" && !defaultIds.includes(c.cityId))
     .slice(0, 5 - defaultIds.length)
-    .map((c) => c.id);
+    .map((c) => c.cityId);
   const initialIds = [...defaultIds, ...fallbackIds].slice(0, 5);
 
   const [selectedIds, setSelectedIds] = useState<string[]>(() => {
@@ -151,7 +130,7 @@ export default function SideBySidePage({
       const cityB = params.get("cityB")?.toLowerCase();
       const combined = [...urlCities, cityA, cityB].filter((id): id is string => Boolean(id));
       const valid = combined
-        .map(id => allCities.find(c => c.id === id || c.id === id.replace(/^[a-z]{2}-/, ""))?.id)
+        .map(id => resolveBasketCity(id)?.cityId)
         .filter((id): id is string => Boolean(id));
       if (valid.length > 0) {
         return Array.from(new Set(valid)).slice(0, 5);
@@ -165,19 +144,19 @@ export default function SideBySidePage({
   const [announcement, setAnnouncement] = useState<string>("");
 
   const labels = PILLAR_LABELS[locale];
-  const selectedCities = selectedIds.map((id) => allCities.find((c) => c.id === id)!).filter(Boolean);
+  const selectedCities = selectedIds.flatMap((id) => citiesById.get(id) ?? []);
   const maxSelected = selectedIds.length >= 5;
 
   const handleRemove = (indexToRemove: number) => {
-    const cityToRemove = allCities.find(c => c.id === selectedIds[indexToRemove]);
-    if (cityToRemove) setAnnouncement(`${cityToRemove.name} ${announcementCopy[locale].removed}`);
+    const cityToRemove = citiesById.get(selectedIds[indexToRemove]);
+    if (cityToRemove) setAnnouncement(`${cityToRemove.displayName} ${announcementCopy[locale].removed}`);
     setSelectedIds((prev) => prev.filter((_, i) => i !== indexToRemove));
   };
 
   const handleAdd = (newCityId: string) => {
     if (selectedIds.includes(newCityId)) return;
-    const cityToAdd = allCities.find(c => c.id === newCityId);
-    if (cityToAdd) setAnnouncement(`${cityToAdd.name} ${announcementCopy[locale].added}`);
+    const cityToAdd = citiesById.get(newCityId);
+    if (cityToAdd) setAnnouncement(`${cityToAdd.displayName} ${announcementCopy[locale].added}`);
     setSelectedIds((prev) => [...prev, newCityId]);
     setIsAdding(false);
     setSearch("");
@@ -185,7 +164,7 @@ export default function SideBySidePage({
 
   const handleApplyPreset = (presetIds: string[]) => {
     const valid = presetIds
-      .map(id => allCities.find(c => c.id === id)?.id)
+      .map(id => resolveBasketCity(id)?.cityId)
       .filter((id): id is string => Boolean(id))
       .slice(0, 5);
     if (valid.length > 0) {
@@ -197,13 +176,11 @@ export default function SideBySidePage({
   const filteredCities = search.length >= 1
     ? allCities.filter(
         (c) =>
-          (c.name.toLowerCase().includes(search.toLowerCase()) ||
+          (c.displayName.toLowerCase().includes(search.toLowerCase()) ||
           c.country.toLowerCase().includes(search.toLowerCase())) &&
-          !selectedIds.includes(c.id)
+          !selectedIds.includes(c.cityId)
       ).slice(0, 12)
     : [];
-
-  const maxSlic = Math.max(...selectedCities.map((c) => c.scores.slic), 100);
 
   return (
     <>
@@ -221,11 +198,11 @@ export default function SideBySidePage({
           <p className="sbs-subtitle">
             {t(
               locale,
-              "Build a custom basket to compare cities. Published Alpha, Beta, and Gamma follow the live public tier protocol; beyond that, Greek letters continue as ten-rank comparison markers.",
-              "สร้างตะกร้าเมืองที่คุณต้องการเปรียบเทียบ Alpha, Beta และ Gamma ใช้ชั้นเผยแพร่จริงของระบบ ส่วนหลังจากนั้นใช้อักษรกรีกเป็นเครื่องหมายเปรียบเทียบทุก 10 อันดับ",
-              "创建自定义篮子来比较城市。Alpha、Beta、Gamma 采用实时公开分层规则；其后继续用希腊字母作为每十名的比较标记。",
-              "비교할 도시 바구니를 만드세요. 알파, 베타, 감마는 실제 공개 분류 기준을 따르며, 그 이후는 10개 순위 단위로 그리스 문자를 비교 표시로 사용합니다.",
-              "比較する都市バスケットを作成してください。アルファ、ベータ、ガンマはライブ公開ティアプロトコルに従い、それ以降はギリシャ文字を10ランクの比較マーカーとして使用します。",
+              "Compare cities pillar by pillar. Public tier slots are separate from rank; watchlist scores are exploratory.",
+              "เปรียบเทียบเมืองทีละเสาหลัก ที่นั่งในชั้นสาธารณะไม่ใช่อันดับ คะแนนของเมืองในรายชื่อเฝ้าระวังเป็นคะแนนสำรวจ",
+              "逐项比较城市的各个支柱。公开层级席位不同于排名；观察名单分数仅供探索使用。",
+              "도시를 지표별로 비교합니다. 공개 등급의 자리는 순위와 별개이며, 관찰 목록 점수는 탐색용입니다.",
+              "都市を柱ごとに比較できます。公開ティアの席は順位とは別で、ウォッチリストのスコアは参考値です。",
             )}
           </p>
 
@@ -269,10 +246,12 @@ export default function SideBySidePage({
 
             <div className="sbs-basket-chips">
               {selectedCities.map((city, idx) => (
-                <div key={city.id} className={`sbs-chip tier-${getTier(city)}`}>
-                  <span className="sbs-chip-tier-glyph" aria-label={getTierLabel(city, locale)}>{getTierGlyph(city)}</span>
-                  <span>{city.name}</span>
-                  <button type="button" className="sbs-chip-remove" onClick={() => handleRemove(idx)} aria-label={t(locale, `Remove ${city.name}`, `ลบ ${city.name}`, `移除${city.name}`, `${city.name} 제거`, `${city.name}を削除`)}>&times;</button>
+                <div key={city.cityId} className={`sbs-chip tier-${getTier(city)}`}>
+                  <span className="sbs-chip-tier-glyph" title={getStanding(city, locale)} aria-hidden="true">
+                    {city.rankingStatus === "Ranked" && city.tierLabel ? TIER_GLYPHS[city.tierLabel] : "·"}
+                  </span>
+                  <span>{city.displayName}</span>
+                  <button type="button" className="sbs-chip-remove" onClick={() => handleRemove(idx)} aria-label={t(locale, `Remove ${city.displayName}`, `ลบ ${city.displayName}`, `移除${city.displayName}`, `${city.displayName} 제거`, `${city.displayName}を削除`)}>&times;</button>
                 </div>
               ))}
               {selectedIds.length < 5 && !isAdding && (
@@ -308,11 +287,11 @@ export default function SideBySidePage({
                     {filteredCities.map((c) => (
                       <button
                         type="button"
-                        key={c.id}
+                        key={c.cityId}
                         className="sbs-picker-item"
-                        onClick={() => handleAdd(c.id)}
+                        onClick={() => handleAdd(c.cityId)}
                       >
-                        <strong>{c.name}</strong>
+                        <strong>{c.displayName}</strong>
                         {displayCountry(c.country) && <span>{displayCountry(c.country)}</span>}
                       </button>
                     ))}
@@ -350,33 +329,42 @@ export default function SideBySidePage({
             </div>
           )}
           <div className="sbs-grid" style={{ gridTemplateColumns: `repeat(${selectedCities.length}, minmax(280px, 1fr))` }}>
-            {selectedCities.map((city) => (
-              <div className={`sbs-column tier-border-${getTier(city)}`} key={city.id}>
+            {selectedCities.map((city) => {
+              const scorecard = `/city/${city.cityId}`;
+              const isRanked = city.rankingStatus === "Ranked";
+              const tier = getTier(city);
+              const country = displayCountry(city.country);
+              const grade = publicCoverageGrade(city.coverageGrade);
+              const residualIncome = city.metrics?.pressure_disposable_income_ppp?.raw;
+              return (
+              <div className={`sbs-column tier-border-${tier}`} key={city.cityId}>
                 <div className="sbs-city-header">
                   <a
-                    href={appHref(`/city/${city.id}`)}
+                    href={appHref(scorecard)}
                     onClick={(e) => {
                       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
                       e.preventDefault();
-                      onNavigate(`/city/${city.id}`);
+                      onNavigate(scorecard);
                     }}
                     className="sbs-city-name-btn"
                     style={{ cursor: "pointer", textDecoration: "none" }}
-                    title={t(locale, `View full ${city.name} scorecard`, `ดูสรุปคะแนน ${city.name} ทั้งหมด`, `查看 ${city.name} 完整评分卡`, `${city.name} 전체 스코어카드 보기`, `${city.name}の完全なスコアカードを表示`)}
+                    title={t(locale, `View full ${city.displayName} scorecard`, `ดูสรุปคะแนน ${city.displayName} ทั้งหมด`, `查看 ${city.displayName} 完整评分卡`, `${city.displayName} 전체 스코어카드 보기`, `${city.displayName}の完全なスコアカードを表示`)}
                   >
-                    {city.name}
+                    {city.displayName}
                     <ExternalLinkMark />
                   </a>
-                  {displayCountry(city.country) && <span className="sbs-city-country">{displayCountry(city.country)}</span>}
-                  <span className={`sbs-city-tier tier-text-${getTier(city)}`}>{getTierLabel(city, locale)}</span>
+                  {country
+                    ? <span className="sbs-city-country">{country}</span>
+                    : selectedCities.length > 1 && <span className="sbs-city-country" aria-hidden="true">&nbsp;</span>}
+                  <span className={`sbs-city-tier tier-text-${tier}`}>{getStanding(city, locale)}</span>
                 </div>
 
                 <div className="sbs-slic-score">
-                  <span className="sbs-slic-number">{city.scores.slic}</span>
-                  <span className="sbs-slic-label">SLIC</span>
+                  <span className="sbs-slic-number">{city.slicScore.toFixed(1)}</span>
+                  <span className="sbs-slic-label">{isRanked ? "SLIC" : exploratoryScoreLabel(locale)}</span>
                   <div className="sbs-slic-bar">
                     <div
-                      style={{ width: `${(city.scores.slic / maxSlic) * 100}%`, background: "var(--text)" }}
+                      style={{ width: `${city.slicScore}%`, background: "var(--text)" }}
                     />
                   </div>
                 </div>
@@ -394,33 +382,48 @@ export default function SideBySidePage({
                      <span>{t(locale, "Region", "ภูมิภาค", "区域", "지역", "地域")}</span>
                      <strong>{city.region}</strong>
                    </div>
-                   {city.metrics?.pppIncomePerHead && (
+                   <div className="sbs-context-item">
+                     <span>{t(locale, "Coverage grade", "เกรดข้อมูล", "覆盖等级", "커버리지 등급", "カバレッジ等級")}</span>
+                     <strong>{grade ?? "—"}</strong>
+                   </div>
+                   {residualIncome != null && (
                      <div className="sbs-context-item">
-                       <span>{t(locale, "Income (PPP)", "รายได้ (PPP)", "收入（PPP）", "소득 (PPP)", "所得（PPP）")}</span>
-                       <strong>${Math.round(city.metrics.pppIncomePerHead).toLocaleString(localeNumberFormat[locale])}</strong>
+                       <span>{t(locale, "After essentials", "หลังหักค่าใช้จ่ายจำเป็น", "扣除基本开支后", "필수 지출 후", "必需費控除後")}</span>
+                       <strong>Int$ {Math.round(residualIncome).toLocaleString(localeNumberFormat[locale])}{t(locale, "/mo", "/เดือน", "/月", "/월", "/月")}</strong>
                      </div>
                    )}
                 </div>
 
                 <div className="sbs-pillars">
-                  {PILLAR_ORDER.map((pillar) => (
-                    <div className="sbs-pillar-row" key={pillar}>
+                  {PILLAR_ORDER.map((pillar) => {
+                    const score = city[`${pillar}Score`];
+                    return (
+                    <div className="sbs-pillar-row" key={pillar} data-pillar={pillar}>
                       <span className="sbs-pillar-label">{labels[pillar]}</span>
-                      <span className="sbs-pillar-score">{city.scores[pillar]}</span>
+                      <span className="sbs-pillar-score">
+                        {score != null ? score.toFixed(1) : (
+                          <>
+                            <span aria-hidden="true">—</span>
+                            <span className="visually-hidden">{t(locale, "No pillar score", "ไม่มีคะแนนเสาหลัก", "无支柱评分", "기둥 점수 없음", "柱のスコアなし")}</span>
+                          </>
+                        )}
+                      </span>
                       <div className="sbs-pillar-bar">
-                        <div
+                        {score != null && <div
                           style={{
-                            width: `${city.scores[pillar]}%`,
+                            width: `${score}%`,
                             background: PILLAR_COLORS[pillar],
                           }}
-                        />
+                        />}
                       </div>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
               </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       </main>

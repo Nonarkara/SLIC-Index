@@ -309,6 +309,7 @@ async function auditBrowser(base) {
   const browser = await launchBrowser();
   try {
     await auditWorkbench(browser, base);
+    await auditWatchlist(browser, base);
     await auditThailandComparison(browser, base);
     await auditRoutes(browser, base);
     await auditLocales(browser, base);
@@ -316,6 +317,86 @@ async function auditBrowser(base) {
     await auditLinks(browser, base);
   } finally {
     await browser.close().catch(() => {});
+  }
+}
+
+async function auditWatchlist(browser, base) {
+  const { cities } = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/publishedRankingData.json"), "utf8"));
+  const watchlist = cities.filter(city => city.rankingStatus === "Watchlist");
+  const control = cities.find(city => city.cityId === "us-raleigh");
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    locale: "en-GB",
+    extraHTTPHeaders: { DNT: "1", "Sec-GPC": "1" },
+  });
+  try {
+    const page = await context.newPage();
+    for (const city of [...watchlist, control]) {
+      const { cityId, coverageGrade } = city;
+      const ranked = city.rankingStatus === "Ranked";
+      const grade = ["A", "B", "C"].includes(coverageGrade) ? ` · Grade ${coverageGrade}` : "";
+      const status = (ranked ? `#${city.rank} · SLIC ${city.slicScore.toFixed(1)}` : "Watchlist") + grade;
+      await page.goto(`${base}/map?city=${cityId}`, { waitUntil: "domcontentloaded" });
+      const marker = page.locator(`.map-dots a[href$="/city/${cityId}"]`);
+      await marker.waitFor({ state: "attached" });
+      if (!(await marker.getAttribute("aria-label"))?.endsWith(status)) {
+        add("blocker", `Map gives the wrong status or grade for ${cityId}`, await marker.getAttribute("aria-label"));
+      }
+      if (cityId === "tw-taichung" &&
+          ((await marker.getAttribute("aria-label"))?.includes("Taiwan") ||
+           (await page.locator(".map-focus-banner").textContent()).includes("Taiwan"))) {
+        add("blocker", "Map leaks a withheld country label", cityId);
+      }
+
+      await page.locator(".map-focus-banner a").click();
+      await page.waitForURL(`**/city/${cityId}`);
+      const hero = page.locator(".scorecard-hero");
+      await hero.waitFor();
+      const bridge = await hero.locator(".scorecard-tier-bridge-body").innerText();
+      if (!ranked && (
+        (await hero.locator(".scorecard-score-context").textContent()) !== "Exploratory score" ||
+        !bridge.includes("no public rank or tier slot")
+      )) add("blocker", `Scorecard presents an official standing for ${cityId}`, bridge);
+      if (!ranked) {
+        const traceNote = await page.locator(".scorecard-equation-note").textContent();
+        const overview = page.locator(".scorecard-spec-item").filter({ has: page.getByText("Data coverage", { exact: true }) });
+        const percentage = `${Math.round(city.overallWeightedCoverage * 100)}%`;
+        const expected = grade ? `${coverageGrade} — ${percentage}` : percentage;
+        if (!traceNote?.includes("Only pillars with a score") ||
+            (await overview.locator("strong").textContent())?.trim() !== expected) {
+          add("blocker", `Scorecard conflates evidence, grade or rank for ${cityId}`, traceNote);
+        }
+      }
+      if (ranked && !(bridge.includes(`Pure rank #${city.rank}`) && bridge.includes(`Alpha slot ${city.tierSlot}`))) {
+        add("blocker", `Scorecard conflates rank and tier slot for ${cityId}`, bridge);
+      }
+      if (city.capabilityScore == null && (await page.locator(".scorecard-equation-term").allTextContents()).some(term => term.includes("Capability"))) {
+        add("blocker", `Score trace gives a missing pillar a score for ${cityId}`, "Capability must not enter the equation.");
+      }
+
+      await hero.locator('a[href*="/side-by-side?cities="]').click();
+      await page.waitForURL("**/side-by-side?cities=*");
+      const card = page.locator(".sbs-column");
+      await card.waitFor();
+      const expectedStanding = ranked ? `#${city.rank} · ${city.tierLabel} slot ${city.tierSlot}` : "Watchlist";
+      const standing = await card.locator(".sbs-city-tier").innerText();
+      if (standing !== expectedStanding ||
+          (await card.locator(".sbs-slic-number").innerText()) !== city.slicScore.toFixed(1) ||
+          (await card.locator(".sbs-slic-label").innerText()) !== (ranked ? "SLIC" : "Exploratory score")) {
+        add("blocker", `Basket displays the wrong standing or score for ${cityId}`, standing);
+      }
+      for (const key of ["pressure", "viability", "capability", "community", "creative"]) {
+        const row = card.locator(`[data-pillar="${key}"]`);
+        const score = city[`${key}Score`];
+        if (score == null ? await row.locator('.sbs-pillar-bar > div').count() !== 0
+          || !(await row.locator(".sbs-pillar-score").textContent()).includes("No pillar score")
+          : await row.locator(".sbs-pillar-score").innerText() !== score.toFixed(1)) {
+          add("blocker", `Basket changes the ${key} evidence for ${cityId}`, `Expected ${score ?? "no score"}.`);
+        }
+      }
+    }
+  } finally {
+    await context.close();
   }
 }
 
