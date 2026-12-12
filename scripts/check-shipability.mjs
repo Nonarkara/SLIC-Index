@@ -353,12 +353,26 @@ async function auditBasketLinks(browser, base) {
     if (await page.evaluate(() => history.length) !== historyLength) {
       add("blocker", "Basket edits create unwanted Back steps", "Edits must replace the current entry.");
     }
-    await page.locator('.sbs-city-name-btn[data-city-id="tw-taichung"]').press("Enter");
-    await page.waitForURL("**/city/tw-taichung");
+    await page.locator('.sbs-city-name-btn[data-city-id="us-raleigh"]').press("Enter");
+    await page.waitForURL("**/city/us-raleigh");
     await page.goBack();
     await page.locator(".sbs-city-name-btn").first().waitFor();
-    await page.waitForFunction(() => document.activeElement?.getAttribute("data-city-id") === "tw-taichung");
+    const waitForVisibleFocus = () => page.waitForFunction(() => {
+      const link = document.activeElement;
+      const grid = link?.closest(".sbs-grid");
+      if (!grid || link.getAttribute("data-city-id") !== "us-raleigh") return false;
+      const target = link.getBoundingClientRect();
+      const track = grid.getBoundingClientRect();
+      return target.left >= track.left - 1 && target.right <= track.right + 1 &&
+        target.top >= 0 && target.bottom <= window.innerHeight;
+    });
+    await waitForVisibleFocus();
     await check(page, expected, "after returning from a scorecard");
+    await page.goForward();
+    await page.waitForURL("**/city/us-raleigh");
+    await page.goBack();
+    await waitForVisibleFocus();
+    await check(page, expected, "after repeated Back and Forward");
     await page.reload();
     await page.locator(".sbs-city-name-btn").first().waitFor();
     await check(page, expected, "after reload");

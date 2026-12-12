@@ -149,17 +149,17 @@ export default function SideBySidePage({
     if (typeof state?.slicBasketReturnCity !== "string") return;
     const link = Array.from(columns.current?.querySelectorAll<HTMLAnchorElement>(".sbs-city-name-btn") ?? [])
       .find((node) => node.dataset.cityId === state.slicBasketReturnCity);
-    link?.focus({ preventScroll: true });
-    try {
-      const { slicBasketReturnCity: _, ...rest } = state;
-      history.replaceState(rest, "");
-    } catch { /* History may be unavailable; focus has already been restored. */ }
+    if (link) {
+      link.focus({ preventScroll: true });
+      link.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+    }
   }, []);
 
   function updateSelection(ids: string[]) {
     setSelectedIds(ids);
     try {
-      history.replaceState(history.state, "", writeBasketSelection(window.location.href, ids));
+      const { slicBasketReturnCity: _, ...rest } = history.state ?? {};
+      history.replaceState(rest, "", writeBasketSelection(window.location.href, ids));
     } catch {
       setAnnouncement(t(locale, "Changed the basket, but could not update its link.", "แก้ไขตะกร้าแล้ว แต่อัปเดตลิงก์ไม่ได้", "已更改对比栏，但无法更新链接。", "비교 목록은 바뀌었지만 링크를 업데이트하지 못했습니다.", "比較リストは変更しましたが、リンクを更新できませんでした。"));
     }
