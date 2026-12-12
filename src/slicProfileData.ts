@@ -16,11 +16,8 @@ interface SlicProfileContent {
   eyebrow: string;
   title: string;
   intro: string;
-  summaryTitle: string;
-  summary: string[];
+  independence: string;
   leadsLabel: string;
-  leadsTitle: string;
-  leadsSummary: string;
   leads: PartnerCard[];
   techLabel: string;
   techTitle: string;
@@ -34,19 +31,12 @@ interface SlicProfileContent {
 
 export const slicProfileData: Record<Locale, SlicProfileContent> = {
   en: {
-    eyebrow: "Independent research · with the patronage of Thai public agencies",
-    title: "SLIC Index is an independent two-person research publication",
+    eyebrow: "Independent research",
+    title: "About SLIC Index",
     intro:
-      "The Smart and Liveable Cities Index is a public-interest research publication by Dr Non Arkaraprasertkul and Associate Professor Poon Thiengburanathum. It compares the cost and conditions of living in cities through a declared model. Its patrons are PMU-A, RCAD, and depa with its Smart City Thailand Office.",
-    summaryTitle: "Why this framing",
-    summary: [
-      "Patrons back the project. They do not choose cities, set weights, or change a rank.",
-      "Methodology, weights, scoring, and provenance are all published openly — no paid placement, no sponsor influence on rank.",
-    ],
+      "How well can you live in a city on a local income? Dr Non Arkaraprasertkul and Associate Professor Poon Thiengburanathum created the Smart and Liveable Cities Index to compare the cost and conditions of city life.",
+    independence: "Thai public agencies support the project. The researchers choose the cities, set the weights and publish the method, scores and sources. No city pays to be ranked.",
     leadsLabel: "Patrons",
-    leadsTitle: "The agencies behind the project",
-    leadsSummary:
-      "PMU-A, RCAD, and depa with its Smart City Thailand Office are patrons of the Index. The two researchers remain responsible for the methodology and the published board.",
     leads: [
       {
         name: "PMU-A",
@@ -92,22 +82,15 @@ export const slicProfileData: Record<Locale, SlicProfileContent> = {
     resourcesTitle: "Go deeper",
     bridgeBody:
       "Open the methodology paper for the full scoring specification, anchors, and source tiers.",
-    methodologyLabel: "Open the methodology paper",
+    methodologyLabel: "Read the methodology",
   },
   th: {
-    eyebrow: "งานวิจัยอิสระ · ได้รับการอุปถัมภ์จากหน่วยงานภาครัฐไทย",
-    title: "SLIC Index เป็นสิ่งพิมพ์งานวิจัยอิสระของนักวิจัยสองคน",
+    eyebrow: "งานวิจัยอิสระ",
+    title: "เกี่ยวกับ SLIC Index",
     intro:
-      "ดัชนี Smart and Liveable Cities Index เป็นสิ่งพิมพ์งานวิจัยเพื่อสาธารณะโดย ดร.นน อัครประเสริฐกุล และ Associate Professor Poon Thiengburanathum เปรียบเทียบต้นทุนและเงื่อนไขการใช้ชีวิตในเมืองผ่านแบบจำลองที่ประกาศไว้ ผู้อุปถัมภ์โครงการคือ บพท. (PMU-A), รวพ. (RCAD) และดีป้า (depa) พร้อมสำนักงานเมืองอัจฉริยะประเทศไทย",
-    summaryTitle: "ทำไมต้องจัดกรอบแบบนี้",
-    summary: [
-      "ผู้อุปถัมภ์สนับสนุนโครงการ แต่ไม่ได้เลือกเมือง กำหนดน้ำหนัก หรือเปลี่ยนอันดับ",
-      "ระเบียบวิธี น้ำหนัก คะแนน และแหล่งอ้างอิงเปิดเผยทั้งหมด ไม่มีตำแหน่งที่ซื้อได้ ไม่มีอิทธิพลของผู้สนับสนุนต่ออันดับ",
-    ],
+      "ด้วยรายได้ในท้องถิ่น คุณจะใช้ชีวิตในเมืองหนึ่งได้ดีแค่ไหน? ดร.นน อัครประเสริฐกุล และรองศาสตราจารย์ ปุ่น เที่ยงบูรณธรรม จัดทำ Smart and Liveable Cities Index เพื่อเปรียบเทียบค่าครองชีพและเงื่อนไขการใช้ชีวิตในแต่ละเมือง",
+    independence: "หน่วยงานภาครัฐไทยสนับสนุนโครงการ นักวิจัยเป็นผู้เลือกเมือง กำหนดน้ำหนัก และเผยแพร่วิธีคำนวณ คะแนน และแหล่งข้อมูล ไม่มีเมืองใดจ่ายเงินเพื่อให้ได้รับการจัดอันดับ",
     leadsLabel: "ผู้อุปถัมภ์โครงการ",
-    leadsTitle: "หน่วยงานที่อยู่เบื้องหลังโครงการ",
-    leadsSummary:
-      "บพท. (PMU-A), รวพ. (RCAD) และดีป้า พร้อมสำนักงานเมืองอัจฉริยะประเทศไทย เป็นผู้อุปถัมภ์ดัชนี นักวิจัยสองคนยังคงรับผิดชอบระเบียบวิธีและบอร์ดที่เผยแพร่",
     leads: [
       {
         name: "PMU-A",
@@ -156,19 +139,12 @@ export const slicProfileData: Record<Locale, SlicProfileContent> = {
     methodologyLabel: "เปิดหน้าระเบียบวิธี",
   },
   zh: {
-    eyebrow: "独立研究 · 获泰国公共机构支持",
-    title: "SLIC Index 是两位研究者的独立研究出版物",
+    eyebrow: "独立研究",
+    title: "关于 SLIC Index",
     intro:
-      "智慧宜居城市指数是 Dr Non Arkaraprasertkul 与副教授 Poon Thiengburanathum 的公共利益研究出版物，通过已声明的模型比较城市生活的成本与条件。项目赞助机构为 PMU-A、RCAD，以及 depa 及其泰国智慧城市办公室。",
-    summaryTitle: "为何如此定位",
-    summary: [
-      "赞助机构支持本项目，但不挑选城市、不设定权重、不改变排名。",
-      "方法、权重、评分与数据来源全部公开——没有付费上榜，没有赞助方影响排名。",
-    ],
+      "靠当地收入，在一座城市能过得怎么样？Dr Non Arkaraprasertkul 与副教授 Poon Thiengburanathum 编制智慧宜居城市指数，比较各城市的生活成本与条件。",
+    independence: "泰国公共机构为项目提供支持。研究人员选定城市、设定权重，并公开方法、评分和数据来源。城市无需付费，也不能通过付费上榜。",
     leadsLabel: "项目赞助机构",
-    leadsTitle: "支持本项目的机构",
-    leadsSummary:
-      "PMU-A、RCAD，以及 depa 及其泰国智慧城市办公室是本指数的赞助机构。方法论与公开榜单仍由两位研究者负责。",
     leads: [
       {
         name: "PMU-A",
@@ -217,19 +193,12 @@ export const slicProfileData: Record<Locale, SlicProfileContent> = {
     methodologyLabel: "打开方法论文件",
   },
   ko: {
-    eyebrow: "독립 연구 · 태국 공공기관의 후원",
-    title: "SLIC Index는 두 연구자의 독립 연구 출판물입니다",
+    eyebrow: "독립 연구",
+    title: "SLIC Index 소개",
     intro:
-      "Smart and Liveable Cities Index는 Dr Non Arkaraprasertkul과 Poon Thiengburanathum 부교수의 공익 연구 출판물입니다. 선언된 모델로 도시 생활의 비용과 조건을 비교합니다. 후원 기관은 PMU-A, RCAD, 그리고 depa와 태국 스마트시티 오피스입니다.",
-    summaryTitle: "이 접근 방식의 의미",
-    summary: [
-      "후원 기관은 프로젝트를 지원하지만 도시를 고르거나 가중치를 정하거나 순위를 바꾸지 않습니다.",
-      "방법론, 가중치, 점수, 출처는 모두 공개됩니다. 유료 게재는 없으며, 후원자가 순위에 영향을 미치지 않습니다.",
-    ],
+      "현지 소득으로 그 도시에서 얼마나 잘 살 수 있을까요? Dr Non Arkaraprasertkul과 Poon Thiengburanathum 부교수는 도시의 생활비와 생활 여건을 비교하기 위해 Smart and Liveable Cities Index를 만들었습니다.",
+    independence: "태국 공공기관은 프로젝트를 지원합니다. 도시 선정과 가중치 결정은 연구진이 맡으며, 연구 방법과 점수, 자료 출처를 공개합니다. 순위에 오르기 위해 비용을 지불한 도시는 없습니다.",
     leadsLabel: "후원 기관",
-    leadsTitle: "프로젝트를 뒷받침하는 기관",
-    leadsSummary:
-      "PMU-A, RCAD, 그리고 depa와 태국 스마트시티 오피스가 이 지수의 후원 기관입니다. 방법론과 공개 순위표의 책임은 두 연구자에게 있습니다.",
     leads: [
       {
         name: "PMU-A",
@@ -278,19 +247,12 @@ export const slicProfileData: Record<Locale, SlicProfileContent> = {
     methodologyLabel: "방법론 문서 열기",
   },
   ja: {
-    eyebrow: "独立研究 · タイの公的機関の後援",
-    title: "SLIC Indexは二人の研究者による独立した研究出版物です",
+    eyebrow: "独立研究",
+    title: "SLIC Indexについて",
     intro:
-      "Smart and Liveable Cities Indexは、Dr Non ArkaraprasertkulとPoon Thiengburanathum准教授による公益的な研究出版物です。明示したモデルで都市生活の費用と条件を比較します。後援機関はPMU-A、RCAD、そしてdepaとタイ・スマートシティ・オフィスです。",
-    summaryTitle: "このフレーミングの意義",
-    summary: [
-      "後援機関はプロジェクトを支えますが、都市の選定、ウェイトの設定、順位の変更は行いません。",
-      "方法論、ウェイト、スコア、出典はすべて公開されています。有料掲載はなく、スポンサーが順位に影響を与えることもありません。",
-    ],
+      "現地の収入で、その都市ではどのような暮らしができるでしょうか。Dr Non ArkaraprasertkulとPoon Thiengburanathum准教授は、都市の生活費や暮らしの条件を比較するためにSmart and Liveable Cities Indexを作成しました。",
+    independence: "タイの公的機関がプロジェクトを支援しています。都市の選定と重み付けは研究者が行い、評価方法、スコア、出典を公開します。掲載のために費用を支払った都市はありません。",
     leadsLabel: "後援機関",
-    leadsTitle: "プロジェクトを支える機関",
-    leadsSummary:
-      "PMU-A、RCAD、そしてdepaとタイ・スマートシティ・オフィスが本指数の後援機関です。方法論と公開順位表には引き続き二人の研究者が責任を負います。",
     leads: [
       {
         name: "PMU-A",
