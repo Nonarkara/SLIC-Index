@@ -317,10 +317,13 @@ async function checkPublishedComparison(page) {
   const collisions = await rows.evaluateAll((cells) => cells.filter((cell) => {
     const name = cell.querySelector(".compare-city");
     const score = cell.querySelector(".compare-score");
-    return name.scrollWidth > name.clientWidth
+    const lines = document.createRange();
+    lines.selectNodeContents(name);
+    return lines.getClientRects().length !== 1
+      || name.scrollWidth > name.clientWidth
       || name.getBoundingClientRect().right > score.getBoundingClientRect().left;
   }).map((cell) => cell.querySelector(".compare-city").textContent));
-  if (collisions.length) fail(`/compare @390: names and scores collide: ${collisions.join(", ")}`);
+  if (collisions.length) fail(`/compare @390: names wrap or collide with scores: ${collisions.join(", ")}`);
 }
 
 let server = null;

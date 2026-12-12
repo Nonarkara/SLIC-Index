@@ -282,7 +282,7 @@ export default function CompareRankingsPage({ onNavigate, locale }: { onNavigate
         <div className="compare-matrix-scroll">
           <div
             className="compare-matrix"
-            style={{ gridTemplateColumns: `2.2rem 1.3fr ${INDEX_PROFILES.map(() => "1fr").join(" ")}` }}
+            style={{ gridTemplateColumns: `2.2rem minmax(10rem, 1.3fr) ${INDEX_PROFILES.map(() => "1fr").join(" ")}` }}
           >
             {/* ── All cells rendered as a flat list; CSS grid auto-places row by row ── */}
             {[
