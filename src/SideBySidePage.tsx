@@ -207,6 +207,7 @@ export default function SideBySidePage({
       setAnnouncement(t(locale, "Loaded preset comparison basket.", "โหลดตะกร้าเปรียบเทียบสำเร็จ", "已载入预设对比组合。", "사전 설정 비교 바구니를 불러왔습니다.", "プリセット比較バスケットを読み込みました。"));
       setIsAdding(false);
       setSearch("");
+      columns.current?.scrollTo({ left: 0, behavior: "instant" });
       updateSelection(valid);
       if (presets.current) presets.current.open = false;
       presetToggle.current?.focus();
@@ -252,6 +253,7 @@ export default function SideBySidePage({
               <span className="sbs-basket-count">{selectedCities.length}/{BASKET_LIMIT}</span>
             </div>
 
+            <div className={maxSelected ? "sbs-basket-setup is-full" : "sbs-basket-setup"}>
             <div className="sbs-basket-chips" ref={selectedList}>
               {selectedCities.map((city, idx) => (
                 <div key={city.cityId} className={`sbs-chip tier-${getTier(city)}`}>
@@ -290,15 +292,17 @@ export default function SideBySidePage({
                 </div>
               </details>
               {selectedCities.length > 0 && (
-                <button type="button" className="sbs-action sbs-preset-clear" onClick={() => {
+                <button type="button" className="sbs-action sbs-preset-clear"
+                  aria-label={t(locale, "Clear basket", "ล้างตะกร้า", "清空篮子", "바구니 비우기", "バスケットをクリア")} onClick={() => {
                   setIsAdding(false);
                   setSearch("");
                   updateSelection([]);
                   basketTitle.current?.focus();
                 }}>
-                  {t(locale, "Clear basket", "ล้างตะกร้า", "清空篮子", "바구니 비우기", "バスケットをクリア")}
+                  {t(locale, "Clear", "ล้าง", "清空", "비우기", "クリア")}
                 </button>
               )}
+            </div>
             </div>
 
             {isAdding && (

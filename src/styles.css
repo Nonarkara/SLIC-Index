@@ -10614,6 +10614,7 @@ body,
   border-block-start: 1px solid var(--border);
   padding-block-start: 0.5rem;
   margin-bottom: 0.75rem;
+  container-type: inline-size;
 }
 
 .sbs-empty {
@@ -10703,6 +10704,24 @@ body,
 
 .sbs-chip-name {
   overflow-wrap: anywhere;
+}
+
+/* Five cities share three rows with the controls, not a 2+2+1 chip stack. */
+@container (17rem <= width <= 28rem) {
+  .sbs-basket-setup.is-full {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+  }
+
+  .sbs-basket-setup.is-full .sbs-basket-chips {
+    display: contents;
+  }
+
+  .sbs-basket-setup.is-full:has(details[open]) .sbs-basket-actions {
+    grid-column: 1 / -1;
+  }
 }
 
 .sbs-chip-color {

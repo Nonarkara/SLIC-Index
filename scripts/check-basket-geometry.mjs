@@ -46,6 +46,15 @@ try {
     assert.equal(await page.locator(".sbs-preset-list button:visible").count(), 0, "presets consume no rows until requested");
     console.log(locale, result);
 
+    for (const width of [320, 360, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      const sharedRow = await page.locator(".sbs-basket-setup").evaluate((setup) => {
+        const last = setup.querySelector(".sbs-chip:last-child").getBoundingClientRect();
+        const actions = setup.querySelector(".sbs-basket-actions").getBoundingClientRect();
+        return actions.top < last.bottom && actions.bottom > last.top && actions.left >= last.right - 1;
+      });
+      assert.ok(sharedRow, `${locale} at ${width}: last selected city should share a row with its tools`);
+    }
     if (proof) {
       for (const [width, height] of [[1280, 800], [1440, 900]]) {
         if (locale !== "en") continue;
@@ -79,6 +88,19 @@ try {
     assert.equal(await page.locator(".sbs-presets[open]").count(), 0);
     await page.locator(".sbs-presets summary:focus").waitFor();
     assert.ok(new URL(page.url()).searchParams.get("cities")?.includes("us-raleigh"));
+    await page.evaluate(() => { document.querySelector(".sbs-grid").scrollLeft = 10000; });
+    assert.ok(await page.locator(".sbs-grid").evaluate((rail) => rail.scrollLeft > 0), "test must start from a scrolled result rail");
+    await page.locator(".sbs-presets summary").press("Enter");
+    await page.locator(".sbs-preset-list button").last().press("Enter");
+    assert.equal(await page.locator(".sbs-grid").evaluate((rail) => rail.scrollLeft), 0, "a preset starts at its first city");
+    assert.equal(await page.locator(".sbs-city-name-btn").first().getAttribute("data-city-id"), "dk-copenhagen");
+    if (locale === "en") {
+      await load(page, "?cities=ru-nizhny-novgorod,my-kota-kinabalu,br-florianopolis,tz-dar-es-salaam,do-santo-domingo");
+      await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+      assert.equal(await page.locator(".sbs-chip-name").evaluateAll((names) => names.filter((name) =>
+        name.scrollWidth <= name.clientWidth + 1 && name.getBoundingClientRect().right <= innerWidth).length), 5,
+      "five long names stay readable at 320px with enlarged text");
+    }
     await page.close();
   }
 } finally {

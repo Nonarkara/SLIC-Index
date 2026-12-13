@@ -50,6 +50,7 @@ const cases = [
     replace: `/* sbs basket */
 @media (max-width: 390px) {
   .sbs-basket .sbs-chip {
+    grid-column: 1 / -1;
     flex-basis: 100%;
     padding: 0.4rem 0.75rem;
   }
