@@ -108,3 +108,6 @@ jobs:
                    check:figures check:payload check:shipability check:spatial:fast; do
             echo "::group::$g"; npm run "$g"; echo "::endgroup::"
           done
+
+      - name: Footer task and page-end geometry
+        run: npm run check:footer-geometry

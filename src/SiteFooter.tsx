@@ -193,112 +193,106 @@ export default function SiteFooter({
 
   return (
     <footer className="site-footer section">
+      <nav className="site-footer-nav" aria-label={navAriaLabel}>
+        <a href={appHref("/")} onClick={(event) => navigateLink(event, onNavigate, "/")}>
+          {copy.nav.home}
+        </a>
+        {navGroups.map((group) => {
+          const { label, headingPath, items } = navGroupEntries(group.id, locale);
+          return (
+            <div className="site-footer-nav-group" key={group.id}>
+              {headingPath ? (
+                <a
+                  className="site-footer-nav-label"
+                  href={appHref(headingPath)}
+                  onClick={(event) => navigateLink(event, onNavigate, headingPath)}
+                >
+                  {label}
+                </a>
+              ) : (
+                <p className="site-footer-nav-label">{label}</p>
+              )}
+              {items.map((item) => (
+                <a
+                  key={item.path}
+                  href={appHref(item.path)}
+                  onClick={(event) => navigateLink(event, onNavigate, item.path)}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </div>
+          );
+        })}
+        <div className="site-footer-nav-group site-footer-nav-group--archives">
+          <p className="site-footer-nav-label">
+            {locale === "th" ? "คลัง" : locale === "zh" ? "归档" : locale === "ko" ? "아카이브" : locale === "ja" ? "アーカイブ" : "Archives"}
+          </p>
+          <a href="https://nonarkara.github.io/SLIC-Index-V1/" target="_blank" rel="noopener noreferrer">
+            {archiveLabels.v1}
+          </a>
+          <a href="https://nonarkara.github.io/SLIC-Index-V2/" target="_blank" rel="noopener noreferrer">
+            {archiveLabels.v2}
+          </a>
+        </div>
+      </nav>
+
       <div className="site-footer-grid">
         <div className="site-footer-brand">
           <BrandLockup eyebrow={copy.footer.eyebrow} microCopy={copy.footer.title} />
           <p className="site-footer-summary">{copy.footer.summary}</p>
-          <p className="site-footer-edition" aria-label="V3 final edition">
-            <span className="site-footer-edition-mark">FINAL EDITION</span>
-            <span>·</span>
-            <span>INDEX {SCORE_MODEL_VERSION_SHORT}</span>
-          </p>
         </div>
-
-        <article className="site-footer-card">
-          <p className="panel-label">{copy.footer.transparencyLabel}</p>
-          <ul className="site-footer-brief-list">
-            {footerHighlights.map((item) => (
-              <li key={item}>{item}</li>
+        <section className="site-footer-supporters" aria-label={copy.footer.collaborationLabel}>
+          <div className="site-footer-supporters-text">
+            <p className="panel-label">{copy.footer.collaborationLabel}</p>
+            <p>{copy.footer.collaboration}</p>
+          </div>
+          <div className="partner-logo-strip">
+            {collaborationLogos.map((logo) => (
+              <img
+                className="partner-logo"
+                key={logo.name}
+                src={`${BASE}${logo.src}`}
+                alt={logo.alt}
+                loading="lazy"
+                decoding="async"
+                width={logo.width}
+                height={logo.height}
+              />
             ))}
-          </ul>
-        </article>
+          </div>
+        </section>
       </div>
 
-      {/* The row of key supporters, across the full width of the footer.
-          It used to be a third column of the grid: four logos in four
-          bordered boxes, wrapped onto two rows, with a hole in the corner
-          and a white plate under each mark. The marks in one line need the
-          width of the page, not the width of a column. */}
-      <section className="site-footer-supporters" aria-label={copy.footer.collaborationLabel}>
-        <div className="site-footer-supporters-text">
-          <p className="panel-label">{copy.footer.collaborationLabel}</p>
-          <p>{copy.footer.collaboration}</p>
+      <details className="site-footer-endnotes">
+        <summary>{endnotes.eyebrow}</summary>
+        <div className="site-footer-protocol">
+          <div className="site-footer-card">
+            <p className="panel-label">{copy.footer.transparencyLabel}</p>
+            <ul className="site-footer-brief-list">
+              {footerHighlights.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            <p className="site-footer-note">{footerNote}</p>
+          </div>
+          <div className="site-footer-endnote-grid">
+            {protocolCards.map((card) => (
+              <article className="site-footer-endnote" key={card.label}>
+                <p className="panel-label">{card.label}</p>
+                <p>{card.body}</p>
+              </article>
+            ))}
+          </div>
         </div>
-        <div className="partner-logo-strip">
-          {collaborationLogos.map((logo) => (
-            <img
-              className="partner-logo"
-              key={logo.name}
-              src={`${BASE}${logo.src}`}
-              alt={logo.alt}
-              loading="lazy"
-              decoding="async"
-              width={logo.width}
-              height={logo.height}
-            />
-          ))}
-        </div>
-      </section>
-
-      <div className="site-footer-endnotes">
-        <div className="section-heading compact-heading">
-          <p className="eyebrow">{endnotes.eyebrow}</p>
-        </div>
-        <div className="site-footer-endnote-grid">
-          {protocolCards.map((card) => (
-            <article className="site-footer-endnote" key={card.label}>
-              <p className="panel-label">{card.label}</p>
-              <p>{card.body}</p>
-            </article>
-          ))}
-        </div>
-      </div>
+      </details>
 
       <div className="site-footer-bottom">
-        <nav className="site-footer-nav" aria-label={navAriaLabel}>
-          <a href={appHref("/")} onClick={(event) => navigateLink(event, onNavigate, "/")}>
-            {copy.nav.home}
-          </a>
-          {navGroups.map((group) => {
-            const { label, headingPath, items } = navGroupEntries(group.id, locale);
-            return (
-              <div className="site-footer-nav-group" key={group.id}>
-                {headingPath ? (
-                  <a
-                    className="site-footer-nav-label"
-                    href={appHref(headingPath)}
-                    onClick={(event) => navigateLink(event, onNavigate, headingPath)}
-                  >
-                    {label}
-                  </a>
-                ) : (
-                  <p className="site-footer-nav-label">{label}</p>
-                )}
-                {items.map((item) => (
-                  <a
-                    key={item.path}
-                    href={appHref(item.path)}
-                    onClick={(event) => navigateLink(event, onNavigate, item.path)}
-                  >
-                    {item.label}
-                  </a>
-                ))}
-              </div>
-            );
-          })}
-          <div className="site-footer-nav-group site-footer-nav-group--archives">
-            <p className="site-footer-nav-label">
-              {locale === "th" ? "คลัง" : locale === "zh" ? "归档" : locale === "ko" ? "아카이브" : locale === "ja" ? "アーカイブ" : "Archives"}
-            </p>
-            <a href="https://nonarkara.github.io/SLIC-Index-V1/" target="_blank" rel="noopener noreferrer">
-              {archiveLabels.v1}
-            </a>
-            <a href="https://nonarkara.github.io/SLIC-Index-V2/" target="_blank" rel="noopener noreferrer">
-              {archiveLabels.v2}
-            </a>
-          </div>
-        </nav>
-        <p className="site-footer-note">{footerNote}</p>
+        <p className="site-footer-edition" aria-label="V3 final edition">
+          <span className="site-footer-edition-mark">FINAL EDITION</span>
+          <span>·</span>
+          <span>INDEX {SCORE_MODEL_VERSION_SHORT}</span>
+        </p>
         <p className="site-footer-vintage">{vintageNote}</p>
         <p className="site-footer-citation">{citation}</p>
       </div>

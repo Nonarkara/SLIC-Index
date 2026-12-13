@@ -32,6 +32,7 @@
     "check:knowledge-rack": "node scripts/check-knowledge-rack.mjs",
     "check:author-name": "node scripts/check-author-name.mjs",
     "check:masthead": "node scripts/check-masthead.mjs",
+    "check:footer-geometry": "node scripts/check-footer-geometry.mjs",
     "check:numbers": "node scripts/check-numbers.mjs",
     "check:spider-drag": "node scripts/check-spider-drag.mjs",
     "check:figures": "node scripts/check-figures.mjs",
