@@ -133,6 +133,17 @@ export default function SideBySidePage({
   const [search, setSearch] = useState("");
   const [announcement, setAnnouncement] = useState<string>("");
   const columns = useRef<HTMLDivElement>(null);
+  const presets = useRef<HTMLDetailsElement>(null);
+  const presetToggle = useRef<HTMLElement>(null);
+  const addButton = useRef<HTMLButtonElement>(null);
+  const basketTitle = useRef<HTMLHeadingElement>(null);
+  const selectedList = useRef<HTMLDivElement>(null);
+
+  function closePicker() {
+    setIsAdding(false);
+    setSearch("");
+    addButton.current?.focus();
+  }
 
   useEffect(() => {
     function restoreSelection() {
@@ -172,6 +183,8 @@ export default function SideBySidePage({
   const handleRemove = (indexToRemove: number) => {
     const cityToRemove = citiesById.get(selectedIds[indexToRemove]);
     if (cityToRemove) setAnnouncement(`${cityToRemove.displayName} ${announcementCopy[locale].removed}`);
+    const buttons = selectedList.current?.querySelectorAll<HTMLButtonElement>("button");
+    (buttons?.[indexToRemove + 1] ?? buttons?.[indexToRemove - 1] ?? basketTitle.current)?.focus();
     updateSelection(selectedIds.filter((_, i) => i !== indexToRemove));
   };
 
@@ -180,6 +193,7 @@ export default function SideBySidePage({
     const cityToAdd = citiesById.get(newCityId);
     if (cityToAdd) setAnnouncement(`${cityToAdd.displayName} ${announcementCopy[locale].added}`);
     updateSelection([...selectedIds, newCityId]);
+    (selectedIds.length + 1 === BASKET_LIMIT ? basketTitle.current : addButton.current)?.focus();
     setIsAdding(false);
     setSearch("");
   };
@@ -193,7 +207,10 @@ export default function SideBySidePage({
       setAnnouncement(t(locale, "Loaded preset comparison basket.", "โหลดตะกร้าเปรียบเทียบสำเร็จ", "已载入预设对比组合。", "사전 설정 비교 바구니를 불러왔습니다.", "プリセット比較バスケットを読み込みました。"));
       setIsAdding(false);
       setSearch("");
+      columns.current?.scrollTo({ left: 0, behavior: "instant" });
       updateSelection(valid);
+      if (presets.current) presets.current.open = false;
+      presetToggle.current?.focus();
     }
   };
 
@@ -231,85 +248,77 @@ export default function SideBySidePage({
           </p>
 
           <div className="sbs-basket">
-            <h2 className="sbs-basket-title">{t(locale, "Your compare basket", "ตะกร้าเปรียบเทียบของคุณ", "你的比较篮子", "내 비교 바구니", "あなたの比較バスケット")}</h2>
-            
-            <div className="sbs-preset-bar">
-              <span className="sbs-preset-label">
-                {t(locale, "Presets:", "ชุดเปรียบเทียบ:", "预设组合：", "사전 설정:", "プリセット:")}
-              </span>
-              {selectedCities.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsAdding(false);
-                    setSearch("");
-                    updateSelection([]);
-                  }}
-                  className="exercise-reset-button sbs-preset-clear"
-                  style={{ padding: "0.25rem 0.6rem", fontSize: "0.75rem", fontFamily: "var(--font-body)" }}
-                >
-                  {t(locale, "Clear basket", "ล้างตะกร้า", "清空篮子", "바구니 비우기", "バスケットをクリア")}
-                </button>
-              )}
-              {/*
-                The presets are their own row. Wrapped in with the label and
-                the clear button, the row broke 5+1 and left "Clear basket"
-                alone on a line under four presets — a toolbar that had lost
-                its shape.
-              */}
-              <span className="sbs-preset-list">
-                {PRESET_BASKETS.map((preset) => (
-                  <button
-                    key={preset.id}
-                    type="button"
-                    onClick={() => handleApplyPreset(preset.cityIds)}
-                    className="exercise-preset-button"
-                    style={{ padding: "0.25rem 0.6rem", fontSize: "0.75rem", fontFamily: "var(--font-body)" }}
-                  >
-                    {preset.label[locale]}
-                  </button>
-                ))}
-              </span>
+            <div className="sbs-basket-heading">
+              <h2 className="sbs-basket-title" ref={basketTitle} tabIndex={-1}>{t(locale, "Selected cities", "เมืองที่เลือก", "已选城市", "선택한 도시", "選択した都市")}</h2>
+              <span className="sbs-basket-count">{selectedCities.length}/{BASKET_LIMIT}</span>
             </div>
 
-            <div className="sbs-basket-chips">
+            <div className={maxSelected ? "sbs-basket-setup is-full" : "sbs-basket-setup"}>
+            <div className="sbs-basket-chips" ref={selectedList}>
               {selectedCities.map((city, idx) => (
                 <div key={city.cityId} className={`sbs-chip tier-${getTier(city)}`}>
                   <span className="sbs-chip-tier-glyph" title={getStanding(city, locale)} aria-hidden="true">
                     {city.rankingStatus === "Ranked" && city.tierLabel ? TIER_GLYPHS[city.tierLabel] : "·"}
                   </span>
-                  <span>{city.displayName}</span>
+                  <span className="sbs-chip-name">{city.displayName}</span>
                   <button type="button" className="sbs-chip-remove" onClick={() => handleRemove(idx)} aria-label={t(locale, `Remove ${city.displayName}`, `ลบ ${city.displayName}`, `移除${city.displayName}`, `${city.displayName} 제거`, `${city.displayName}を削除`)}>&times;</button>
                 </div>
               ))}
-              {!maxSelected && !isAdding && (
+            </div>
+
+            <div className="sbs-basket-actions">
+              {!maxSelected && (
                 <button
                   type="button"
+                  ref={addButton}
                   className="sbs-chip-add"
-                  onClick={() => setIsAdding(true)}
+                  aria-expanded={isAdding}
+                  onClick={() => isAdding ? closePicker() : setIsAdding(true)}
                   aria-label={t(locale, "Add city to comparison", "เพิ่มเมืองเพื่อเปรียบเทียบ", "添加城市进行比较", "비교에 도시 추가", "比較に都市を追加")}
                 >
                   + {t(locale, "Add City", "เพิ่มเมือง", "添加城市", "도시 추가", "都市を追加")}
                 </button>
               )}
-              {maxSelected && (
-                <span className="sbs-chip-limit" role="status">
-                  {t(locale, "5/5 selected. Remove one to add another.", "เลือกครบ 5/5 แล้ว ลบหนึ่งเมืองเพื่อเพิ่มเมืองอื่น", "已选 5/5。移除一座城市后可再添加。", "최대 5개 도시에 도달했습니다. 하나를 제거하면 다른 도시를 추가할 수 있습니다.", "5都市の上限に達しました。一つ削除すると追加できます。")}
-                </span>
+              <details ref={presets} className="sbs-presets">
+                <summary ref={presetToggle} className="sbs-action">
+                  {t(locale, "Presets", "ชุดเปรียบเทียบ", "预设组合", "사전 설정", "プリセット")}
+                </summary>
+                <div className="sbs-preset-list">
+                  {PRESET_BASKETS.map((preset) => (
+                    <button key={preset.id} type="button" className="sbs-action" onClick={() => handleApplyPreset(preset.cityIds)}>
+                      {preset.label[locale]}
+                    </button>
+                  ))}
+                </div>
+              </details>
+              {selectedCities.length > 0 && (
+                <button type="button" className="sbs-action sbs-preset-clear"
+                  aria-label={t(locale, "Clear basket", "ล้างตะกร้า", "清空篮子", "바구니 비우기", "バスケットをクリア")} onClick={() => {
+                  setIsAdding(false);
+                  setSearch("");
+                  updateSelection([]);
+                  basketTitle.current?.focus();
+                }}>
+                  {t(locale, "Clear", "ล้าง", "清空", "비우기", "クリア")}
+                </button>
               )}
+            </div>
             </div>
 
             {isAdding && (
-              <div className="sbs-picker">
+              <div className="sbs-picker" onKeyDown={(event) => {
+                if (event.key === "Escape") closePicker();
+              }}>
                 <input
                   className="sbs-search"
                   type="text"
                   placeholder={t(locale, "Search city...", "ค้นหาเมือง...", "搜索城市...", "도시 검색...", "都市を検索...")}
+                  aria-label={t(locale, "Search cities", "ค้นหาเมือง", "搜索城市", "도시 검색", "都市を検索")}
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   autoFocus
                 />
-                <button type="button" className="sbs-picker-close" onClick={() => setIsAdding(false)}>&times;</button>
+                <button type="button" className="sbs-picker-close" onClick={closePicker} aria-label={t(locale, "Close city search", "ปิดการค้นหาเมือง", "关闭城市搜索", "도시 검색 닫기", "都市検索を閉じる")}>&times;</button>
                 {filteredCities.length > 0 && (
                   <div className="sbs-picker-list">
                     {filteredCities.map((c) => (

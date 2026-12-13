@@ -104,7 +104,7 @@ jobs:
       - name: Browser gates
         run: |
           set -o pipefail
-          for g in check:layout check:footer-nav check:masthead check:clearance check:spider-drag \
+          for g in check:layout check:basket-geometry check:footer-nav check:masthead check:clearance check:spider-drag \
                    check:figures check:payload check:shipability check:spatial:fast; do
             echo "::group::$g"; npm run "$g"; echo "::endgroup::"
           done
