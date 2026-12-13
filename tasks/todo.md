@@ -36,6 +36,19 @@ the bundle has **937 of 3,586 scored values (26%) with no source URL**, 474 `der
 
 ---
 
+## Decisions taken on Dr Non's instruction "decide for me" (2026-12-13)
+
+| ID | Decision |
+|---|---|
+| D4 | `/awards` stays public as the submission dossier; the stale internal Calendar block is removed |
+| D5 | Already worded: methodology says transit is inactive (7 of 158 cities). No change |
+| D6 | Leave: ฉัน is the reader's own voice in the imagined questions |
+| D7 | No visual restructure: the scorecard already has one winner (hero score) then pillar scores, with ruled plates. Only a code split remains, with no visual change |
+| D8 | Leave authorship order as published |
+| D9 | No Cloudflare rule created: it is an account change, to be made by Dr Non |
+| D1 | Handled by Codex in #37 |
+| D2, D3 | Still reserved: deleting PDFs and purging git history are destructive, not design |
+
 ## Progress (updated 2026-12-10)
 
 2026-12-10, per Dr Non: patrons are PMU-A, RCAD, depa / Smart City Thailand Office; SLIC is the inspiration only
