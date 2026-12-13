@@ -430,65 +430,6 @@ export default function AwardsPage({
     },
   ];
 
-  const calendarTitle = t(
-    locale,
-    "Submission calendar",
-    "ปฏิทินการยื่น",
-    "投奖日历",
-    "제출 일정",
-    "出品カレンダー",
-  );
-
-  const calendarRows = [
-    {
-      award: t(
-        locale,
-        "Red Dot Brands & Communication — Editorial Design",
-        "Red Dot Brands & Communication — Editorial Design",
-        "Red Dot 品牌与传播设计 — 编辑设计",
-        "Red Dot 브랜드 및 커뮤니케이션 디자인 — 편집 디자인",
-        "Red Dot ブランド＆コミュニケーションデザイン — エディトリアルデザイン",
-      ),
-      status: t(locale, "Closed (May 2026)", "ปิดรับ (พ.ค. 2569)", "已截止（2026 年 5 月）", "마감 (2026년 5월)", "締め切り（2026年5月）"),
-      next: t(locale, "Early Bird ~Feb 2027", "Early Bird ~ก.พ. 2570", "Early Bird ~2027 年 2 月", "얼리버드 ~2027년 2월", "アーリーバード〜2027年2月"),
-    },
-    {
-      award: t(
-        locale,
-        "DEmark — System Service & Digital Platform",
-        "DEmark — System Service & Digital Platform",
-        "DEmark — 系统服务与数字平台",
-        "DEmark — 시스템 서비스 및 디지털 플랫폼",
-        "DEmark — システムサービス＆デジタルプラットフォーム",
-      ),
-      status: t(locale, "Closed (May 2026)", "ปิดรับ (พ.ค. 2569)", "已截止（2026 年 5 月）", "마감 (2026년 5월)", "締め切り（2026年5月）"),
-      next: t(locale, "Q1 2027", "ไตรมาส 1 ปี 2570", "2027 Q1", "2027년 1분기", "2027年Q1"),
-    },
-    {
-      award: t(
-        locale,
-        "CEA Creative Technology Award",
-        "CEA Creative Technology Award",
-        "CEA 创造性技术奖",
-        "CEA 창의 기술상",
-        "CEA クリエイティブテクノロジー賞",
-      ),
-      status: t(locale, "Open window Jun–Aug 2026 — confirm via DEPA channel", "ช่วงเปิดรับ มิ.ย.–ส.ค. 2569 — ยืนยันผ่านช่องทาง DEPA", "2026 年 6–8 月开放窗口 —— 通过 DEPA 渠道确认", "2026년 6–8월 개방 창구 — DEPA 채널을 통해 확인", "2026年6〜8月開放ウィンドウ — DEPAチャンネルで確認"),
-      next: t(locale, "2026 cycle — confirm via DEPA channel", "รอบปี 2569 — ยืนยันผ่านช่องทาง DEPA", "2026 周期 —— 通过 DEPA 渠道确认", "2026 사이클 — DEPA 채널을 통해 확인", "2026サイクル — DEPAチャンネルで確認"),
-    },
-    {
-      award: t(
-        locale,
-        "CEA Creative Advocacy Award",
-        "CEA Creative Advocacy Award",
-        "CEA 创造性倡导奖",
-        "CEA 창의 옹호상",
-        "CEA クリエイティブアドボカシー賞",
-      ),
-      status: t(locale, "Open window Jun–Aug 2026 — confirm via DEPA channel", "ช่วงเปิดรับ มิ.ย.–ส.ค. 2569 — ยืนยันผ่านช่องทาง DEPA", "2026 年 6–8 月开放窗口 —— 通过 DEPA 渠道确认", "2026년 6–8월 개방 창구 — DEPA 채널을 통해 확인", "2026年6〜8月開放ウィンドウ — DEPAチャンネルで確認"),
-      next: t(locale, "2026 cycle companion entry", "รายการคู่ในรอบปี 2569", "2026 周期同投", "2026 사이클 동반 출품", "2026サイクル同時出品"),
-    },
-  ];
 
   const allRoutesTitle = t(
     locale,
@@ -692,37 +633,6 @@ export default function AwardsPage({
                 <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.85rem", color: "var(--text-soft)" }}>
                   {row.placeholder}
                 </p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="paper-section section">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">{t(locale, "Calendar", "ปฏิทิน", "日历", "일정", "カレンダー")}</p>
-              <h2>{calendarTitle}</h2>
-            </div>
-            <p className="section-summary">
-              {t(
-                locale,
-                "Red Dot 2026 and DEmark 2026 closed in May 2026. CEA 2026 packet is the only one of the four likely live for this calendar year.",
-                "Red Dot 2026 และ DEmark 2026 ปิดรับในเดือน พ.ค. 2569 มีเพียง CEA 2026 ที่น่าจะเปิดรับในปฏิทินปีนี้",
-                "Red Dot 2026 与 DEmark 2026 已于 2026 年 5 月截止。四项中仅 CEA 2026 在本年度仍有可能开放。",
-                "Red Dot 2026과 DEmark 2026은 2026년 5월에 마감되었습니다. 4개 중 CEA 2026만이 올해 개방될 가능성이 있습니다.",
-                "Red Dot 2026とDEmark 2026は2026年5月に締め切りました。4つのうちCEA 2026のみが今年度に開放される可能性があります。",
-              )}
-            </p>
-          </div>
-
-          <div className="profile-card-grid coda-grid">
-            {calendarRows.map((row) => (
-              <article className="paper-card" key={row.award}>
-                <p className="panel-label">{row.award}</p>
-                <p style={{ fontFamily: "var(--font-mono)", fontSize: "0.85rem" }}>
-                  {row.status}
-                </p>
-                <p style={{ marginTop: "0.5rem", color: "var(--text-soft)" }}>{row.next}</p>
               </article>
             ))}
           </div>
