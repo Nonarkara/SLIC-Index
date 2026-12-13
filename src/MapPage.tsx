@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
@@ -31,15 +31,16 @@ interface CityPoint extends PublishedCity {
 
 const VIEW_W = 1200;
 const VIEW_H = 600;
-
+const TOUCH_RADIUS = 22;
+const SCORE_BANDS = [["<35", 0], ["35–45", 35], ["45–55", 45], ["55–65", 55], ["≥65", 65]] as const;
 
 function navigateLink(
-  event: React.MouseEvent<HTMLAnchorElement | SVGCircleElement>,
+  event: React.MouseEvent<HTMLAnchorElement | SVGAElement>,
   onNavigate: (path: SitePath) => void,
-  path: SitePath | string,
+  path: SitePath | `/city/${string}`,
 ) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  event.stopPropagation();
   onNavigate(path as SitePath);
 }
 
@@ -89,6 +90,11 @@ export default function MapPage({
   locale: Locale;
 }) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [query, setQuery] = useState("");
+  const [nearby, setNearby] = useState<CityPoint[] | null>(null);
+  const tapPoint = useRef<{ x: number; y: number } | null>(null);
+  const searchRef = useRef<HTMLInputElement>(null);
+  const resultStatusRef = useRef<HTMLParagraphElement>(null);
 
   // Project geometry once
   const { landPath, cityPoints } = useMemo(() => {
@@ -118,8 +124,6 @@ export default function MapPage({
     return { landPath, cityPoints: cities };
   }, []);
 
-  const hovered = useMemo(() => cityPoints.find((c) => c.cityId === hoveredId) ?? null, [cityPoints, hoveredId]);
-
   // `?city=<id>` focuses the map on a specific city. From the city
   // scorecard "View on World Map" CTA the param carries the full cityId
   // (e.g. "th-bangkok"); accept the bare slug too for pasted links.
@@ -133,63 +137,80 @@ export default function MapPage({
     return match ?? null;
   }, [cityPoints]);
 
-  // If we arrived with ?city=, the focus state should drive both the
-  // visible label AND the hover ring. Keep them in sync.
-  useEffect(() => {
-    if (focusedCity) setHoveredId(focusedCity.cityId);
-  }, [focusedCity]);
-
   const cityCount = cityPoints.length;
   const rankedCount = cityPoints.filter((city) => city.rankingStatus === "Ranked").length;
+  const hovered = cityPoints.find((city) => city.cityId === hoveredId);
+  const needle = query.trim().toLocaleLowerCase(locale);
+  const results = nearby ?? (needle ? cityPoints.filter((city) =>
+    city.displayName.toLocaleLowerCase(locale).includes(needle)
+  ).sort((a, b) => a.displayName.localeCompare(b.displayName, locale)) : null);
+  const resultStatus = nearby
+    ? nearby.length
+      ? t(locale, `Cities near your tap (${nearby.length})`, `เมืองใกล้จุดที่แตะ (${nearby.length})`, `点击位置附近的城市（${nearby.length}）`, `터치한 곳 주변 도시 (${nearby.length})`, `タップした地点の近くの都市（${nearby.length}）`)
+      : t(locale, "No cities near that point.", "ไม่มีเมืองใกล้จุดที่แตะ", "该位置附近没有城市。", "이 지점 주변에 도시가 없습니다.", "この地点の近くに都市はありません。")
+    : results?.length
+      ? t(locale, `Matching cities (${results.length})`, `เมืองที่ตรงกับคำค้น (${results.length})`, `匹配的城市（${results.length}）`, `검색 결과 (${results.length})`, `検索結果（${results.length}）`)
+      : results
+        ? t(locale, "No matching cities.", "ไม่พบเมืองที่ตรงกับคำค้น", "没有匹配的城市。", "일치하는 도시가 없습니다.", "該当する都市がありません。")
+        : "";
+
+  function selectNearTap(event: React.MouseEvent<SVGSVGElement>) {
+    const tap = tapPoint.current;
+    tapPoint.current = null;
+    if (!tap || event.detail === 0) return;
+    const matrix = event.currentTarget.getScreenCTM();
+    if (!matrix) return;
+
+    // WebKit can retarget the click to a tiny nearby link. Use the original
+    // touch coordinates and measure the radius in CSS pixels.
+    const cities = cityPoints.map((city) => {
+      const point = new DOMPoint(city.x, city.y).matrixTransform(matrix);
+      return { city, distance: Math.hypot(point.x - tap.x, point.y - tap.y) };
+    }).filter(({ distance }) => distance <= TOUCH_RADIUS)
+      .sort((a, b) => a.distance - b.distance)
+      .map(({ city }) => city);
+
+    event.preventDefault();
+    event.stopPropagation();
+    setNearby(cities);
+    setQuery("");
+    setHoveredId(cities.length === 1 ? cities[0].cityId : null);
+    resultStatusRef.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }
 
   return (
     <>
       <main>
       <section className="map-page section">
-        {focusedCity && (
-          <p className="map-focus-banner" role="status">
-            <span className="map-focus-banner-dot" aria-hidden="true" />
-            {mapCityLabel(focusedCity, locale)}{" "}
-            <a
-              href={appHref(`/city/${focusedCity.cityId}`)}
-              onClick={(e) => navigateLink(e, onNavigate, `/city/${focusedCity.cityId}`)}
-            >
-              {t(locale, "Open scorecard →", "เปิดสรุปคะแนน →", "打开评分卡 →", "스코어카드 열기 →", "スコアカードを開く →")}
-            </a>
-          </p>
-        )}
-        <p className="eyebrow">{t(locale, "GLOBAL MAP", "แผนที่โลก", "全球地图", "SLIC 글로벌 지도", "SLICグローバルマップ")}</p>
         <h1 className="map-title">
-          {t(
-            locale,
-            `${cityCount} cities. One fixed instrument.`,
-            `${cityCount} เมือง. เครื่องมือวัดเดียว.`,
-            `${cityCount} 座城市。一套固定的量尺。`,
-            `${cityCount}개 도시. 하나의 고정 지표.`,
-            `${cityCount}都市。一つの固定された指標。`,
-          )}
+          {t(locale, "City map", "แผนที่เมือง", "城市地图", "도시 지도", "都市地図")}
         </h1>
-        <p className="map-subtitle">
-          {t(
-            locale,
-            "Colour shows the scores of ranked cities. Grey marks the watchlist. Select a city to open its scorecard.",
-            "สีแสดงคะแนนของเมืองที่มีอันดับ สีเทาคือเมืองในรายชื่อเฝ้าระวัง เลือกเมืองเพื่อเปิดสรุปคะแนน",
-            "颜色代表已排名城市的分数，灰色代表观察名单。选择城市即可打开评分卡。",
-            "색은 순위가 있는 도시의 점수를, 회색은 관찰 목록을 뜻합니다. 도시를 선택해 스코어카드를 여세요.",
-            "色は順位のある都市のスコアを、灰色はウォッチリストを示します。都市を選ぶとスコアカードが開きます。",
-          )}
-        </p>
 
+        <div className="map-instrument">
+        <a
+          className="skip-link map-skip"
+          href="#map-city-search"
+          onClick={(event) => {
+            event.preventDefault();
+            searchRef.current?.focus();
+          }}
+        >
+          {t(locale, "Skip map pins and find a city", "ข้ามหมุดแผนที่ไปค้นหาเมือง", "跳过地图标记，查找城市", "지도 표시를 건너뛰고 도시 찾기", "地図上のピンを飛ばして都市を探す")}
+        </a>
         <div className="map-wrapper">
           <svg
             viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-            role="img"
+            role="group"
             aria-label={t(locale, "World map of SLIC cities", "แผนที่โลกของเมือง SLIC", "SLIC 城市世界地图", "SLIC 도시 세계 지도", "SLIC都市の世界地図")}
             className="map-svg"
+            onPointerDownCapture={(event) => {
+              tapPoint.current = event.isPrimary && (event.pointerType === "touch" || event.pointerType === "pen")
+                ? { x: event.clientX, y: event.clientY }
+                : null;
+            }}
+            onPointerCancelCapture={() => { tapPoint.current = null; }}
+            onClickCapture={selectNearTap}
           >
-            {/* Graticule feel: soft background */}
-            <rect x={0} y={0} width={VIEW_W} height={VIEW_H} fill="none" />
-
             {/* Land mass */}
             <path
               d={landPath}
@@ -205,7 +226,7 @@ export default function MapPage({
                 const isFocused = c.cityId === focusedCity?.cityId;
                 const isRanked = c.rankingStatus === "Ranked";
                 const r = isRanked ? dotRadius(c.slicScore) : 2.5;
-                const fill = isRanked ? scoreColor(c.slicScore) : "#b8ada0";
+                const fill = isRanked ? scoreColor(c.slicScore) : "var(--map-watchlist)";
                 const tooltip = mapCityLabel(c, locale);
                 return (
                   <a
@@ -218,18 +239,18 @@ export default function MapPage({
                     onFocus={() => setHoveredId(c.cityId)}
                     onBlur={() => setHoveredId(null)}
                   >
-                    {isFocused && isRanked && (
+                    {isFocused && (
                       <circle
                         cx={c.x}
                         cy={c.y}
                         r={r + 9}
                         fill="none"
-                        stroke={fill}
+                        stroke="currentColor"
                         strokeWidth={1.6}
                         strokeOpacity={0.7}
                       />
                     )}
-                    {isHovered && !isFocused && isRanked && (
+                    {isHovered && !isFocused && (
                       <circle
                         cx={c.x}
                         cy={c.y}
@@ -239,6 +260,7 @@ export default function MapPage({
                       />
                     )}
                     <circle
+                      className="map-city-marker"
                       cx={c.x}
                       cy={c.y}
                       r={r}
@@ -246,7 +268,6 @@ export default function MapPage({
                       fillOpacity={isHovered || isFocused ? 1 : (isRanked ? 0.88 : 0.55)}
                       stroke={isFocused ? "#1c1914" : "#ffffff"}
                       strokeWidth={isFocused ? 1.6 : (isRanked ? 0.8 : 0.5)}
-                      style={{ cursor: "pointer", transition: "r 0.12s cubic-bezier(0.16, 1, 0.3, 1)" }}
                     >
                       <title>{tooltip}</title>
                     </circle>
@@ -287,33 +308,79 @@ export default function MapPage({
               {t(locale, "SLIC score", "คะแนน SLIC", "SLIC 分数", "SLIC 점수", "SLICスコア")}
             </span>
             <div className="map-legend-scale">
-              <span><i style={{ background: "#a72144" }} /> &lt;35</span>
-              <span><i style={{ background: "#8c4a2a" }} /> 35–45</span>
-              <span><i style={{ background: "#d96629" }} /> 45–55</span>
-              <span><i style={{ background: "#2e7868" }} /> 55–65</span>
-              <span><i style={{ background: "#1a6b5a" }} /> ≥65</span>
-              <span><i style={{ background: "#b8ada0" }} /> {watchlistLabel(locale)}</span>
+              {SCORE_BANDS.map(([label, threshold]) => (
+                <span key={label}><i style={{ "--map-swatch": scoreColor(threshold) } as React.CSSProperties} /> {label}</span>
+              ))}
             </div>
+            <span className="map-legend-watchlist"><i /> {watchlistLabel(locale)}</span>
           </div>
+        </div>
+
+        <div className="map-lookup">
+          <label htmlFor="map-city-search">
+            {t(locale, "Find a city", "ค้นหาเมือง", "查找城市", "도시 찾기", "都市を探す")}
+          </label>
+          <input
+            ref={searchRef}
+            id="map-city-search"
+            type="search"
+            value={query}
+            placeholder={t(locale, "e.g. Bangkok", "เช่น Bangkok", "例如 Bangkok", "예: Bangkok", "例：Bangkok")}
+            autoComplete="off"
+            onChange={(event) => {
+              setQuery(event.target.value);
+              setNearby(null);
+              setHoveredId(null);
+            }}
+          />
+          <p className="map-result-status" ref={resultStatusRef} role="status">{resultStatus}</p>
+          {results && results.length > 0 && (
+            <ul className="map-city-results">
+              {results.map((city) => (
+                <li key={city.cityId}>
+                  <a
+                    href={appHref(`/city/${city.cityId}`)}
+                    onClick={(event) => navigateLink(event, onNavigate, `/city/${city.cityId}`)}
+                    onFocus={() => setHoveredId(city.cityId)}
+                    onBlur={() => setHoveredId(null)}
+                  >
+                    <strong>{[city.displayName, displayCountry(city.country)].filter(Boolean).join(" · ")}</strong>
+                    <span>{mapStatus(city, locale)}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+          {focusedCity && !results && (
+            <p className="map-focus-banner">
+              {mapCityLabel(focusedCity, locale)}{" "}
+              <a
+                href={appHref(`/city/${focusedCity.cityId}`)}
+                onClick={(event) => navigateLink(event, onNavigate, `/city/${focusedCity.cityId}`)}
+              >
+                {t(locale, "Open scorecard →", "เปิดสรุปคะแนน →", "打开评分卡 →", "스코어카드 열기 →", "スコアカードを開く →")}
+              </a>
+            </p>
+          )}
+        </div>
         </div>
 
         <div className="map-footer-note">
           <p>
             {t(
               locale,
-              `${rankedCount} ranked cities shown. The map is not an equal-opportunity sample: SLIC's current coverage leans to Asia-Pacific and Europe, with recent additions of London, New York, and Tokyo as global reference cities. See the`,
-              `เมืองที่ติดอันดับ ${rankedCount} แห่ง แผนที่ไม่ใช่กลุ่มตัวอย่างที่เท่าเทียม SLIC เน้นเอเชีย-แปซิฟิกและยุโรป โดยเพิ่ม London, New York, Tokyo เป็นเมืองอ้างอิงระดับโลกไม่นานมานี้ ดูเพิ่มที่`,
-              `显示 ${rankedCount} 座已排名城市。地图不是等机会样本：SLIC 当前覆盖偏向亚太与欧洲，最近新增 London、New York、Tokyo 作为全球参考城市。详见`,
-              `${rankedCount}개의 순위 지정 도시가 표시됩니다. 지도는 균등한 표본이 아닙니다. SLIC의 현재 커버리지는 아시아태평양과 유럽에 치우쳐 있으며, 최근 런던, 뉴욕, 도쿄가 글로벌 참조 도시로 추가되었습니다.`,
-              `${rankedCount}都市がランク付きで表示されています。地図は均等なサンプルではありません。SLICの現在のカバレッジはアジア太平洋とヨーロッパに偏っており、最近ロンドン、ニューヨーク、東京がグローバル参照都市として追加されました。`,
+              `${cityCount} cities, ${rankedCount} ranked. Coverage is concentrated in Asia-Pacific and Europe.`,
+              `ทั้งหมด ${cityCount} เมือง จัดอันดับ ${rankedCount} เมือง ส่วนใหญ่อยู่ในเอเชียแปซิฟิกและยุโรป`,
+              `共覆盖 ${cityCount} 座城市，其中 ${rankedCount} 座参与排名。覆盖范围以亚太和欧洲为主。`,
+              `전체 ${cityCount}개 도시 중 ${rankedCount}개에 순위를 매겼습니다. 조사 범위는 아시아태평양과 유럽에 집중되어 있습니다.`,
+              `対象の ${cityCount} 都市のうち、${rankedCount} 都市を順位付けしています。対象は主にアジア太平洋と欧州です。`,
             )}{" "}
             <a
               href={appHref("/methodology")}
               onClick={(e) => navigateLink(e, onNavigate, "/methodology")}
             >
-              {t(locale, "methodology", "ระเบียบวิธี", "方法论", "방법론", "方法論")}
+              {t(locale, "Methodology →", "ระเบียบวิธี →", "方法论 →", "방법론 →", "方法論 →")}
             </a>
-            .
           </p>
         </div>
       </section>
