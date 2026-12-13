@@ -310,6 +310,7 @@ async function auditBrowser(base) {
   try {
     await auditWorkbench(browser, base);
     await auditWatchlist(browser, base);
+    await auditCityMap(browser, base);
     await auditBasketLinks(browser, base);
     await auditThailandComparison(browser, base);
     await auditRoutes(browser, base);
@@ -318,6 +319,114 @@ async function auditBrowser(base) {
     await auditLinks(browser, base);
   } finally {
     await browser.close().catch(() => {});
+  }
+}
+
+async function auditCityMap(browser, base) {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    locale: "en-GB",
+    extraHTTPHeaders: { DNT: "1", "Sec-GPC": "1" },
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto(base + "/map", { waitUntil: "domcontentloaded" });
+    const svg = page.locator(".map-svg");
+    const search = page.getByRole("searchbox", { name: "Find a city" });
+    const marker = svg.locator('a[href$="/city/il-haifa"] .map-city-marker');
+    await marker.waitFor();
+    const map = await svg.boundingBox();
+    const finder = await search.boundingBox();
+    if (map.y > 200 || finder.y + finder.height > 630 || finder.height < 44) {
+      add("blocker", "Phone map buries the city finder", JSON.stringify({ map, finder }));
+    }
+
+    // An offset from the two tiny circles is a real touch, not locator.click().
+    const haifa = await marker.boundingBox();
+    const result = id => page.locator(`.map-city-results a[href$="/city/${id}"]`);
+    await page.touchscreen.tap(haifa.x + haifa.width / 2 - 10, haifa.y + haifa.height / 2);
+    if (!await result("il-haifa").isVisible() || !await result("il-tel-aviv").isVisible() ||
+        !page.url().endsWith("/map")) {
+      add("blocker", "An imprecise map tap did not offer both overlapping cities", page.url());
+      return;
+    }
+    const haifaChoice = result("il-haifa");
+    if (!(await haifaChoice.textContent()).includes("Watchlist · Grade A") ||
+        (await haifaChoice.boundingBox()).height < 44) {
+      add("blocker", "Map touch result lost its grade or tap target", await haifaChoice.textContent());
+    }
+
+    await page.touchscreen.tap(map.x + 2, map.y + map.height / 2);
+    if (!(await page.locator(".map-result-status").textContent()).includes("No cities") ||
+        await page.locator(".map-city-results").count()) {
+      add("blocker", "An empty map tap showed a city or retained an old result", page.url());
+    }
+    await page.touchscreen.tap(haifa.x + haifa.width / 2 - 10, haifa.y + haifa.height / 2);
+    await haifaChoice.tap();
+    await page.waitForURL("**/city/il-haifa");
+
+    await page.goto(base + "/map", { waitUntil: "domcontentloaded" });
+    await page.getByRole("link", { name: "Skip map pins and find a city" }).press("Enter");
+    if (!(await search.evaluate(input => input === document.activeElement))) {
+      add("blocker", "Keyboard users cannot skip the map pins to the city finder", page.url());
+    }
+    await search.fill("TAICHUNG");
+    await search.press("Tab");
+    const taichung = result("tw-taichung");
+    if (!(await taichung.evaluate(link => link === document.activeElement)) ||
+        (await taichung.textContent()).includes("Taiwan")) {
+      add("blocker", "Map lookup lost keyboard access or disclosed a withheld label", await taichung.textContent());
+    }
+    await page.keyboard.press("Enter");
+    await page.waitForURL("**/city/tw-taichung");
+
+    for (const [width, height] of [[1024, 768], [1049, 768], [1280, 800], [1440, 900]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(base + "/map", { waitUntil: "domcontentloaded" });
+      const input = await search.boundingBox();
+      if (input.y + input.height > height + 1) {
+        add("blocker", `City finder is below the fold at ${width}×${height}`, JSON.stringify(input));
+      }
+      if (width >= 1280) continue;
+      const hit = await marker.boundingBox();
+      await page.touchscreen.tap(hit.x + hit.width / 2, hit.y + hit.height / 2);
+      const first = await page.locator(".map-city-results a").first().boundingBox();
+      if (!first || first.y < 0 || first.y + first.height > height + 1) {
+        add("blocker", `A map tap leaves the first choice below the fold at ${width}×${height}`, JSON.stringify(first));
+      }
+    }
+
+    for (const [width, locale] of [[390, "en"], [390, "th"], [320, "en"]]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.evaluate(value => localStorage.setItem("slic-locale", value), locale);
+      await page.goto(base + "/map", { waitUntil: "domcontentloaded" });
+      await page.locator(".map-title").waitFor();
+      const clipped = await page.evaluate(async () => {
+        document.documentElement.style.fontSize = "200%";
+        await document.fonts.ready;
+        const problems = [".mh-search-btn", ".locale-select", ".mh-burger"].filter(selector => {
+          const box = document.querySelector(selector).getBoundingClientRect();
+          return box.width < 44 || box.height < 44 || box.left < 0 || box.right > innerWidth;
+        });
+        const watchlist = document.querySelector(".map-legend-watchlist");
+        const range = document.createRange();
+        range.selectNodeContents(watchlist);
+        const legend = watchlist.parentElement.getBoundingClientRect();
+        if ([...range.getClientRects()].some(box => box.right > legend.right + 1 || box.left < legend.left - 1)) {
+          problems.push("clipped Watchlist key");
+        }
+        const skip = document.querySelector(".skip-link:not(.map-skip)");
+        if (skip.getBoundingClientRect().bottom > 0 && getComputedStyle(skip).clipPath === "none") {
+          problems.push("unfocused skip link visible");
+        }
+        return problems;
+      });
+      if (clipped.length) add("blocker", `Map route breaks enlarged text (${width}, ${locale})`, clipped.join(", "));
+    }
+  } finally {
+    await context.close();
   }
 }
 

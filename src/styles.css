@@ -257,6 +257,8 @@ button {
   position: absolute;
   top: -100%;
   left: 1rem;
+  max-width: calc(100% - 2rem);
+  clip-path: inset(50%);
   z-index: var(--z-skip-link);
   padding: 0.5rem 1rem;
   background: var(--text);
@@ -270,6 +272,7 @@ button {
 
 .skip-link:focus {
   top: 0;
+  clip-path: none;
 }
 
 .visually-hidden {
@@ -2370,6 +2373,7 @@ section[id] {
   left: 0;
   z-index: var(--z-masthead);
   width: 100%;
+  container: masthead / inline-size;
   pointer-events: none;
   transition: transform var(--dur-slow) cubic-bezier(0.16, 1, 0.3, 1);
   /* The bar is ONE ground: an opaque cream band, edge to edge, the same
@@ -11032,58 +11036,45 @@ body,
 /* ═══════ Map page ═══════ */
 .map-page {
   /* The band is a fixed 72px; at 6rem the first line sat 24px under it. */
-  padding-top: 7rem;
+  padding-top: min(7rem, calc(80px + 2rem));
 }
 
 .map-focus-banner {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0 0 1.25rem;
-  padding: 6px 12px 6px 10px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface-soft);
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
-  letter-spacing: 0.04em;
-  color: var(--text);
+  margin: 0.5rem 0 0;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
 }
 
-.map-focus-banner-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  /* Square, not a circle: the site has zero border-radius everywhere else,
-     including the "Current build" pip on the History page timeline. A single
-     round exception reads as an accident, and a design rule with carve-outs is
-     a rule people route around. */
-  border-radius: 0;
-  background: var(--accent-cyan);
-  flex-shrink: 0;
-}
-
-.map-focus-banner a {
+.map-focus-banner a,
+.map-footer-note a {
   color: var(--accent-amber-text);
   font-weight: 600;
   text-decoration: underline;
-  text-underline-offset: 2px;
-  margin-left: 0.25rem;
+  text-underline-offset: 3px;
+}
+
+.map-focus-banner a {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
 }
 
 .map-title {
   font-family: var(--font-heading);
-  font-size: var(--fs-display);
+  font-size: var(--fs-head);
   line-height: 1.2;
-  margin: 0.6rem 0 0.8rem;
+  margin: 0 0 0.5rem;
   color: var(--text);
 }
 
-.map-subtitle {
-  max-width: 720px;
-  color: var(--text-note-cool);
-  font-size: var(--fs-body);
-  line-height: 1.6;
-  margin: 0 0 2rem;
+.map-instrument {
+  position: relative;
+}
+
+.map-skip {
+  inset: 0 auto auto 0;
+  max-width: 100%;
 }
 
 .map-wrapper {
@@ -11102,28 +11093,92 @@ body,
   background: var(--bg);
 }
 
-.map-svg a:focus-visible circle {
+.map-svg a:focus-visible .map-city-marker {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: 2px;
 }
 
-.map-dots circle {
-  transition: fill-opacity 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+.map-city-marker {
+  cursor: pointer;
+}
+
+.map-lookup {
+  min-width: 0;
+  margin-top: 0.65rem;
+}
+
+.map-lookup label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.map-lookup input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.45em 0.65em;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  appearance: none;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: var(--fs-body);
+  scroll-margin-top: 7rem;
+}
+
+.map-result-status {
+  margin: 0.45rem 0 0;
+  color: var(--text-note);
+  font-size: var(--fs-small);
+}
+
+.map-result-status:empty {
+  margin: 0;
+}
+
+.map-city-results {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.map-city-results a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: center;
+  gap: 0 0.65rem;
+  min-height: 44px;
+  padding-block: 0.3em;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.map-city-results strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.map-city-results a span {
+  font-size: var(--fs-small);
+  color: var(--text-note);
 }
 
 .map-legend {
   display: flex;
   align-items: baseline;
-  gap: 1.5rem;
+  gap: 0.5rem 1.2rem;
   padding: 0.85rem 1.2rem;
   background: var(--bg);
-  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
 }
 
 .map-legend-label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-dim);
@@ -11133,52 +11188,116 @@ body,
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
-  font-family: var(--font-mono);
-  font-size: var(--fs-micro);
   color: var(--text);
 }
 
-.map-legend-scale span {
+.map-legend-scale span,
+.map-legend-watchlist {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
 }
 
-.map-legend-scale i {
+.map-legend i {
   display: inline-block;
   width: 10px;
   height: 10px;
   border-radius: 0;
   border: 1px solid var(--cream-50);
+  background: var(--map-swatch);
+  flex: none;
+}
+
+.map-legend-watchlist i {
+  background: var(--text-note);
 }
 
 .map-footer-note {
-  max-width: 720px;
-  margin-top: 1.5rem;
+  max-width: 65ch;
+  margin-top: 0.85rem;
   font-size: var(--fs-small);
   line-height: 1.6;
   color: var(--text-note);
 }
 
 .map-footer-note a {
-  color: var(--accent-amber-text);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+@media (min-width: 960px) {
+  .map-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 16rem);
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0.25rem;
+  }
+
+  .map-controls .map-legend {
+    padding: 0;
+    border: 0;
+  }
+
+  .map-lookup {
+    margin: 0;
+  }
+
+  .map-lookup label {
+    margin-bottom: 0.125rem;
+  }
+
+  .map-readout {
+    width: min(100%, 25rem);
+    margin-left: auto;
+  }
+
+  .map-city-results {
+    max-height: 38vh;
+    overflow-y: auto;
+  }
+}
+
+@media (min-width: 960px) and (min-height: 660px) {
+  .map-page {
+    /* Reserve one title and one control row, then fit the uncut 2:1 map. */
+    width: min(var(--max-width), calc(100% - var(--page-gutter)), max(46rem, calc(2 * (100svh - 15rem))));
+  }
 }
 
 @media (max-width: 640px) {
-  .map-wrapper {
-    border-radius: 0;
+  .map-hover-label {
+    display: none;
+  }
+
+  .map-controls {
+    container: map-controls / inline-size;
   }
 
   .map-legend {
-    gap: 0.8rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.5rem 0.8rem;
     padding: 0.7rem 0.9rem;
   }
 
   .map-legend-scale {
-    gap: 0.6rem;
-    font-size: var(--fs-micro);
+    grid-column: 1 / -1;
+    grid-row: 2;
+    gap: 0.35rem;
+  }
+
+  .map-legend-scale span {
+    gap: 0.25rem;
+  }
+
+  @container map-controls (max-width: 11.5rem) {
+    .map-legend {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .map-legend-scale {
+      grid-row: auto;
+    }
   }
 }
 
@@ -12515,6 +12634,41 @@ a.essay-reference-text:hover {
   color: inherit;
   opacity: 0.6;
   letter-spacing: 0.04em;
+}
+
+/* Zoom can crowd the same phone bar without changing its viewport width. */
+@container masthead (max-width: 18rem) {
+  .mh-inner {
+    width: calc(100% - 20px);
+    min-height: 0;
+    gap: 4px;
+  }
+
+  .mh-actions {
+    gap: 4px;
+  }
+
+  .mh-mark {
+    width: clamp(46px, 16cqi, 68px);
+  }
+
+  .mh-search-btn,
+  .mh-burger {
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+  }
+
+  .mh-search-text,
+  .mh-search-kbd {
+    display: none;
+  }
+
+  .locale-select {
+    min-width: 44px;
+    padding-inline-end: 0.85rem;
+  }
 }
 
 .mh-panel-search-wrap {
