@@ -9220,66 +9220,6 @@ a.metric-plate-name:hover {
  * short of a full line. auto-fit could not do that: it fills the first row
  * to nine and leaves the tenth alone under a row of empty columns.
  */
-/*
- * The compare page's preset bar. The label and the clear action sit on one
- * line and the presets take the row below, so nothing is ever left alone on
- * a line of its own — the bar broke 5+1 and stranded "Clear basket" under
- * four presets.
- */
-.sbs-preset-bar {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.4rem 0.5rem;
-  margin-bottom: 0.85rem;
-  /* The bar's own width decides how many presets fit — not the window. */
-  container-type: inline-size;
-}
-
-.sbs-preset-label {
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
-  color: var(--text-soft);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.sbs-preset-clear {
-  justify-self: end;
-}
-
-/*
- * Four presets, and the column count has to divide four.
- *
- * `auto-fit` landed on three columns in the middle of the range, and four
- * presets in three columns is 3+1: the last preset sat alone with two
- * thirds of the row empty. Four divides by one, two and four, so the row
- * uses one of those — and a container query is what says which, because the
- * bar is a column of a two-column page and the same window gives it two
- * different widths.
- */
-.sbs-preset-list {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0.4rem;
-  /* The column count is chosen so the row is even; the chip inside it is
-     sized by its own words, not by the track it sits in. */
-  justify-items: start;
-}
-
-@container (min-width: 279px) {
-  .sbs-preset-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@container (min-width: 600px) {
-  .sbs-preset-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
 .compare-slic-exclusive-cities {
   display: grid;
   grid-template-columns: repeat(var(--slic-only-cols, 5), minmax(0, 1fr));
@@ -10569,7 +10509,7 @@ body,
 .sbs-subtitle {
   color: var(--text-soft);
   font-size: var(--fs-body);
-  margin: 0 0 2.5rem;
+  margin: 0 0 1.25rem;
   max-width: 36em;
 }
 
@@ -10671,12 +10611,9 @@ body,
 
 /* sbs basket */
 .sbs-basket {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 0;
-  padding: 1.5rem;
-  margin-bottom: 1.5rem;
-  position: relative;
+  border-block-start: 1px solid var(--border);
+  padding-block-start: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .sbs-empty {
@@ -10715,25 +10652,57 @@ body,
 .sbs-basket-title {
   font-family: var(--font-heading);
   font-size: var(--fs-lead);
-  margin: 0 0 1rem;
+  margin: 0;
 }
 
+.sbs-basket-heading,
+.sbs-basket-actions,
 .sbs-basket-chips {
   display: flex;
+  align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.125rem 0.5rem;
+}
+
+.sbs-basket-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--text-soft);
+}
+
+.sbs-presets {
+  min-width: 0;
+}
+
+.sbs-presets[open] {
+  flex-basis: 100%;
+  container-type: inline-size;
+}
+
+.sbs-preset-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 0.5rem;
+  justify-items: start;
+}
+
+@container (min-width: 34rem) {
+  .sbs-preset-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 .sbs-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 0.75rem;
-  background: var(--surface-strong);
-  border-radius: 0;
+  gap: 0.25rem;
+  max-width: 100%;
   font-size: var(--fs-small);
   font-weight: 500;
-  border: 1px solid var(--border);
+}
+
+.sbs-chip-name {
+  overflow-wrap: anywhere;
 }
 
 .sbs-chip-color {
@@ -10746,6 +10715,7 @@ body,
 /* Remove-city control. Shipped unclassed at 12x18px — a destructive action below any
    tap-target floor. 24px is the WCAG 2.5.8 minimum; the <=768px block takes it to 44. */
 .sbs-chip-remove {
+  flex: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -10791,77 +10761,55 @@ body,
   color: var(--text-soft);
 }
 
-.sbs-chip button {
-  background: none;
-  border: none;
+.sbs-chip-add,
+.sbs-action {
+  min-height: 36px;
+  padding: 0.25rem 0.5rem;
+  background: transparent;
+  border: 0;
+  font-size: var(--fs-small);
   color: var(--text-soft);
-  font-size: var(--fs-lead);
-  line-height: 1;
-  padding: 0 0 0 0.2rem;
   cursor: pointer;
+  text-align: start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
-.sbs-chip button:hover {
-  color: var(--text);
+.sbs-presets summary {
+  align-content: center;
 }
 
 .sbs-chip-add {
   display: inline-flex;
   align-items: center;
-  padding: 0.4rem 1rem;
-  background: transparent;
-  border: 1px dashed var(--border-strong);
-  border-radius: 0;
-  font-size: var(--fs-small);
-  color: var(--text-soft);
-  cursor: pointer;
+  font-weight: 600;
 }
 
-.sbs-chip-add:hover {
-  background: var(--surface-strong);
+.sbs-chip-add:hover,
+.sbs-action:hover {
   color: var(--text);
-}
-
-.sbs-chip-limit {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.05rem;
-  padding: 0.4rem 0;
-  font-family: var(--font-mono);
-  font-size: var(--fs-small);
-  letter-spacing: 0.04em;
-  color: var(--text-soft);
+  text-decoration: underline;
 }
 
 .sbs-picker {
-  position: absolute;
-  top: 100%;
-  left: 1.5rem;
-  z-index: var(--z-sticky);
-  margin-top: 0.5rem;
-  background: var(--bg);
-  border: 1px solid rgba(0, 0, 0, 0.12);
-  border-radius: 0;
-  padding: 0.75rem;
-  width: 300px;
-  max-width: calc(100vw - 3rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  width: min(100%, 26rem);
 }
 
 .sbs-search {
   width: 100%;
+  min-height: 44px;
   padding: 0.5rem 0.75rem;
   border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 0;
   font-size: var(--fs-small);
-  margin-bottom: 0.5rem;
   background: var(--bg);
   color: var(--text);
 }
 
 .sbs-picker-close {
-  position: absolute;
-  right: 1.2rem;
-  top: 1.2rem;
   background: none;
   border: none;
   font-size: var(--fs-lead);
@@ -10871,6 +10819,7 @@ body,
 }
 
 .sbs-picker-list {
+  grid-column: 1 / -1;
   max-height: 200px;
   overflow-y: auto;
 }
@@ -12583,8 +12532,6 @@ a.essay-reference-text:hover {
   .paper-card:hover,
   .knowledge-rack-chip:hover,
   .idea-card:hover .idea-card-photo img,
-  .exercise-preset-button:hover,
-  .exercise-reset-button:hover,
   .exercise-toggle:hover,
   .tier-group .rankings-city-row:hover,
   .rankings-city-row:hover .city-tier-arrow,

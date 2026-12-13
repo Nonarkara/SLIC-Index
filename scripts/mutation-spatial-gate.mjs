@@ -25,9 +25,9 @@ const tsxFile = join(ROOT, "src", "RankingsPage.tsx");
 const originalCss = readFileSync(cssFile, "utf8");
 const originalTsx = readFileSync(tsxFile, "utf8");
 
-function run(args) {
+function run(args, script = "audit-spatial.mjs") {
   try {
-    const out = execFileSync("node", [join(ROOT, "scripts", "audit-spatial.mjs"), ...args], {
+    const out = execFileSync("node", [join(ROOT, "scripts", script), ...args], {
       cwd: ROOT,
       encoding: "utf8",
       stdio: ["ignore", "pipe", "pipe"],
@@ -44,20 +44,19 @@ function build() {
 
 const cases = [
   {
-    name: "the preset list back to three columns, so the fourth preset sits alone",
+    name: "the closed basket grows padded one-city rows and puts the score below the fold",
     file: cssFile,
-    find: `@container (min-width: 279px) {
-  .sbs-preset-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    find: `/* sbs basket */`,
+    replace: `/* sbs basket */
+@media (max-width: 390px) {
+  .sbs-basket .sbs-chip {
+    flex-basis: 100%;
+    padding: 0.4rem 0.75rem;
   }
 }`,
-    replace: `@container (min-width: 279px) {
-  .sbs-preset-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}`,
-    args: ["--route", "/side-by-side", "--width", "560", "--check", "scripts/spatial-baseline.json"],
-    expect: /stray:span\.sbs-preset-list/,
+    script: "check-basket-geometry.mjs",
+    args: [],
+    expect: /first city and score must be in view/,
   },
   {
     name: "the coda removed, so the fourth critique sits alone in a three-column grid",
@@ -154,7 +153,7 @@ try {
 
     writeFileSync(c.file, original.replace(c.find, c.replace));
     build();
-    const r = run(c.args);
+    const r = run(c.args, c.script);
     restoreSource();
     restored = false;
     build();
