@@ -104,7 +104,21 @@ jobs:
       - name: Browser gates
         run: |
           set -o pipefail
-          for g in check:layout check:basket-geometry check:footer-nav check:masthead check:clearance check:spider-drag \
+          for g in check:layout check:footer-nav check:masthead check:clearance check:spider-drag \
                    check:figures check:payload check:shipability check:spatial:fast; do
             echo "::group::$g"; npm run "$g"; echo "::endgroup::"
           done
+
+      - name: Basket and footer task geometry
+        run: |
+          npm run check:basket-geometry -- --proof "$RUNNER_TEMP/slic-ui-proof/basket"
+          npm run check:footer-geometry -- --proof "$RUNNER_TEMP/slic-ui-proof/footer"
+
+      - name: Attach rendered browser proof
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: basket-and-footer-browser-proof
+          path: ${{ runner.temp }}/slic-ui-proof
+          retention-days: 7
+          if-no-files-found: ignore

@@ -2117,26 +2117,42 @@ section[id] {
 
 .site-footer {
   display: grid;
-  gap: 1.4rem;
-  padding: 1.75rem 0 calc(3rem + env(safe-area-inset-bottom, 0px));
+  gap: var(--space-4);
+  padding: var(--space-3) 0 calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
   border-top: 1px solid var(--border);
-  padding-top: 1.5rem;
-  padding-bottom: 1.5rem;
   font-size: var(--fs-small);
+  overflow-wrap: anywhere;
+}
+
+.page-shell:has(.site-footer) {
+  padding-bottom: 0;
 }
 
 .site-footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 1rem;
+  gap: var(--space-3);
+  border-top: 1px solid var(--border);
+  padding-top: var(--space-3);
 }
 
 .site-footer-brand,
 .site-footer-card {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: 0.85rem;
+}
+
+.site-footer .brand-lockup {
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.site-footer .brand-lockup > div {
+  flex: 1 1 10rem;
+  min-width: 0;
 }
 
 .site-footer-card p {
@@ -2144,7 +2160,7 @@ section[id] {
   line-height: 1.6;
 }
 
-/* The row of key supporters: one line, no boxes, across the full width.
+/* The row of key supporters: one line, no boxes.
    Every mark is a transparent PNG keyed off its paper by
    scripts/build-partner-logos.sh, so it sits on the ground with nothing
    behind it. The frames this replaced were 390px wide and held a 90px
@@ -2153,11 +2169,8 @@ section[id] {
    not the width of a column, so the band is its own section. */
 .site-footer-supporters {
   display: grid;
-  grid-template-columns: minmax(0, 26rem) minmax(0, 1fr);
-  align-items: center;
-  gap: 1.5rem 2rem;
-  padding: 0.85rem 0 0;
-  border-top: 1px solid var(--border);
+  align-content: start;
+  gap: var(--space-2);
 }
 
 .site-footer-supporters-text p {
@@ -2166,7 +2179,7 @@ section[id] {
 }
 
 .site-footer-supporters-text p + p {
-  margin-top: 0.85rem;
+  margin-top: var(--space-1);
 }
 
 .partner-logo-strip {
@@ -2191,30 +2204,17 @@ section[id] {
   object-fit: contain;
 }
 
-/*
- * The footer's bottom strip used to be one flex row: the navigation (the
- * footer, for a reader) sat beside three metadata lines and was squeezed to
- * ~41% of the width, so its seven columns broke into two ragged rows while a
- * 713px citation line was pushed onto a row of its own.
- *
- * The navigation is the structure. It gets the full width and one row; the
- * three metadata lines follow underneath, and the citation keeps the rule it
- * was always drawn with.
- */
 .site-footer-bottom {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1.25rem 2.5rem;
-  align-items: start;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--border);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  justify-items: start;
 }
 
 .site-footer-nav {
-  grid-column: 1 / -1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1.1rem 2rem;
+  gap: var(--space-1) var(--space-8);
   align-items: start;
 }
 
@@ -2247,10 +2247,8 @@ section[id] {
  * old two-column grid on a phone. The links were packed; the columns were
  * not.
  *
- * So a group's links now run on one line, separated by a middot, and the
- * group is a heading and a line of links — a block roughly the same height
- * as every other block. Equal blocks make equal rows, and a row of equal
- * blocks has nothing empty in it.
+ * On wide screens a heading anchors a compact run of links. On a phone
+ * the heading joins the run, so a two-link group doesn't need two lines.
  *
  * The columns are a grid, not a row of flex items, so the reading order
  * stays left to right: Home, Rankings, Methodology, Editorial, About,
@@ -2311,16 +2309,9 @@ section[id] {
   transition: color 160ms ease;
 }
 
-/* A middot between the links of a group. It is a separator, not a word, so
-   it reads the same in every language. */
-.site-footer-nav-group a:not(.site-footer-nav-label)::after {
-  content: "·";
-  margin-left: 0.55rem;
-  opacity: 0.45;
-}
-
-.site-footer-nav-group a:last-child::after {
-  content: none;
+/* Space separates destinations without leaving a glyph at the end of a row. */
+.site-footer-nav-group a:not(:last-child):not(.site-footer-nav-label) {
+  margin-inline-end: var(--space-3);
 }
 
 .site-footer-nav-group a:hover,
@@ -2329,17 +2320,48 @@ section[id] {
 }
 
 .site-footer-endnotes {
-  display: grid;
-  gap: 0.6rem;
+  border-block: 1px solid var(--border);
 }
 
-/* The eyebrow is the group's label, not a section with its own rule: the
-   endnote cells below already carry the hairline, and a second rule over
-   the first read as a stripe with a void inside it. */
-.site-footer-endnotes .section-heading {
-  margin-bottom: 0;
-  padding-top: 0;
-  border-top: 0;
+.site-footer-endnotes > summary {
+  width: fit-content;
+  max-width: 100%;
+  min-height: 36px;
+  align-content: center;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.site-footer-protocol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  padding-block: var(--space-2) var(--space-3);
+}
+
+@media (max-width: 560px) {
+  .site-footer-nav {
+    row-gap: var(--space-2);
+  }
+
+  .site-footer-nav > a:first-child,
+  .site-footer-nav-group .site-footer-nav-label,
+  .site-footer-nav-group a:not(.site-footer-nav-label) {
+    display: inline-block;
+    vertical-align: middle;
+    max-width: 100%;
+    margin: 0 var(--space-3) 0 0;
+    border: 0;
+    min-block-size: 36px;
+    align-content: center;
+    padding-block: var(--space-1);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .site-footer-nav-group a:last-child {
+    margin-inline-end: 0;
+  }
 }
 
 .site-footer-endnote-grid {
@@ -4357,12 +4379,6 @@ section[id] {
     flex-direction: column;
   }
 
-  /* The footer bottom is a grid, not a flex row: stack it in one column. */
-  .site-footer-bottom {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.9rem;
-  }
-
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
     padding-top: 2.4rem;
@@ -4687,15 +4703,6 @@ section[id] {
 }
 
 @media (max-width: 1100px) {
-
-  /* The supporter band needs the whole width for six marks in one line.
-     Below 1100px the text column would take a third of it and the row would
-     wrap, so the band stacks and the marks get the full width. */
-  .site-footer-supporters {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.1rem;
-  }
-
   .hero-grid,
   .methodology-hero-grid,
   .rankings-hero-grid {
@@ -4781,18 +4788,11 @@ section[id] {
     max-width: none;
   }
 
-  .site-footer {
-    padding-bottom: 3rem;
-  }
-
   .site-footer-brand,
   .site-footer-card {
     border-radius: 0;
   }
 
-  .site-footer-bottom {
-    gap: 0.75rem;
-  }
 }
 
 /* ─── Rankings workbench (spider + results) ─── */
@@ -9914,19 +9914,20 @@ a.metric-plate-name:hover {
 }
 
 @media (max-width: 760px) {
-  .site-footer-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.5rem;
-  }
-
-  .site-footer-supporters {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.1rem;
-  }
-
   .site-footer-edition {
     flex-wrap: wrap;
     gap: 6px 8px;
+  }
+}
+
+@media (min-width: 1101px) {
+  .site-footer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-8);
+  }
+
+  .site-footer-supporters {
+    grid-column: span 2;
   }
 }
 
@@ -9965,19 +9966,11 @@ a.metric-plate-name:hover {
   font-size: var(--fs-micro);
   letter-spacing: 0.08em;
   color: var(--text-dim);
-  margin: 0.25rem 0 0;
+  margin: 0;
 }
 
-/*
- * Juror-scannable one-line citation. Hairline-bordered top edge so the line
- * reads as a sealed protocol stamp at the bottom of every page. Mono uppercase
- * 11px matches the 'panel-label' eyebrow scale (§11.7 three-size rule).
- */
 .site-footer-citation {
-  grid-column: 1 / -1;
-  margin: 0.75rem 0 0;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--ink-12);
+  margin: var(--space-1) 0 0;
   font-family: var(--font-body);
   font-size: var(--fs-micro);
   letter-spacing: 0.08em;
