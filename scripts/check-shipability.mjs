@@ -518,6 +518,7 @@ async function auditBasketLinks(browser, base) {
     await fresh.reload();
     await fresh.locator(".sbs-empty").waitFor();
     await check(fresh, [], "after clearing and reloading");
+    await fresh.locator(".sbs-presets summary").click();
     await fresh.getByRole("button", { name: "Alpha Leaders" }).click();
     await check(fresh, ["ca-montreal", "us-raleigh", "nl-eindhoven", "dk-copenhagen", "tw-kaohsiung"], "after applying a preset");
 
