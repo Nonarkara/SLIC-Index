@@ -158,7 +158,7 @@ export default function MapPage({
     : results?.length
       ? t(locale, `Matching cities (${results.length})`, `เมืองที่ตรงกับคำค้น (${results.length})`, `匹配的城市（${results.length}）`, `검색 결과 (${results.length})`, `検索結果（${results.length}）`)
       : results
-        ? t(locale, "No match. Try the city name as shown on the map.", "ไม่พบเมือง ลองใช้ชื่อที่แสดงบนแผนที่", "没有匹配的城市。请尝试地图上显示的名称。", "일치하는 도시가 없습니다. 지도에 표시된 이름을 입력해 보세요.", "該当する都市がありません。地図に表示される都市名で検索してください。")
+        ? t(locale, "No match. Try the published name, e.g. Bangkok.", "ไม่พบเมือง ลองใช้ชื่อที่ดัชนีเผยแพร่ เช่น Bangkok", "没有匹配的城市。请尝试索引中使用的名称，例如 Bangkok。", "일치하는 도시가 없습니다. 지수에 표기된 이름(예: Bangkok)을 입력해 보세요.", "該当する都市がありません。掲載名（例：Bangkok）で検索してください。")
         : "";
 
   function selectNearTap(event: React.MouseEvent<SVGSVGElement>) {

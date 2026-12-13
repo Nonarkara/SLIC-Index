@@ -257,6 +257,8 @@ button {
   position: absolute;
   top: -100%;
   left: 1rem;
+  max-width: calc(100% - 2rem);
+  clip-path: inset(50%);
   z-index: var(--z-skip-link);
   padding: 0.5rem 1rem;
   background: var(--text);
@@ -270,6 +272,7 @@ button {
 
 .skip-link:focus {
   top: 0;
+  clip-path: none;
 }
 
 .visually-hidden {
@@ -11070,12 +11073,8 @@ body,
 }
 
 .map-skip {
-  clip-path: inset(50%);
   inset: 0 auto auto 0;
-}
-
-.map-skip:focus {
-  clip-path: none;
+  max-width: 100%;
 }
 
 .map-wrapper {
@@ -11271,15 +11270,13 @@ body,
   }
 
   .map-legend {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
     gap: 0.5rem 0.8rem;
     padding: 0.7rem 0.9rem;
   }
 
   .map-legend-scale {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    order: 1;
+    flex-basis: 100%;
     gap: 0.35rem;
   }
 

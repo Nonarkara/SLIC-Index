@@ -406,12 +406,24 @@ async function auditCityMap(browser, base) {
       const clipped = await page.evaluate(async () => {
         document.documentElement.style.fontSize = "200%";
         await document.fonts.ready;
-        return [".mh-search-btn", ".locale-select", ".mh-burger"].filter(selector => {
+        const problems = [".mh-search-btn", ".locale-select", ".mh-burger"].filter(selector => {
           const box = document.querySelector(selector).getBoundingClientRect();
           return box.width < 44 || box.height < 44 || box.left < 0 || box.right > innerWidth;
         });
+        const watchlist = document.querySelector(".map-legend-watchlist");
+        const range = document.createRange();
+        range.selectNodeContents(watchlist);
+        const legend = watchlist.parentElement.getBoundingClientRect();
+        if ([...range.getClientRects()].some(box => box.right > legend.right + 1 || box.left < legend.left - 1)) {
+          problems.push("clipped Watchlist key");
+        }
+        const skip = document.querySelector(".skip-link:not(.map-skip)");
+        if (skip.getBoundingClientRect().bottom > 0 && getComputedStyle(skip).clipPath === "none") {
+          problems.push("unfocused skip link visible");
+        }
+        return problems;
       });
-      if (clipped.length) add("blocker", `Masthead loses controls with enlarged text (${width}, ${locale})`, clipped.join(", "));
+      if (clipped.length) add("blocker", `Map route breaks enlarged text (${width}, ${locale})`, clipped.join(", "));
     }
   } finally {
     await context.close();
