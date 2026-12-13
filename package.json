@@ -28,6 +28,7 @@
     "verify:math": "npm run rescore && npm run check:publication && npm run check:methodology && npm test",
     "check:layout": "node scripts/check-layout.mjs",
     "check:footer-nav": "node scripts/check-footer-nav.mjs",
+    "check:basket-geometry": "node scripts/check-basket-geometry.mjs",
     "check:spatial": "node scripts/audit-spatial.mjs --dense --check scripts/spatial-baseline.json",
     "check:knowledge-rack": "node scripts/check-knowledge-rack.mjs",
     "check:author-name": "node scripts/check-author-name.mjs",
