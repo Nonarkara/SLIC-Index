@@ -11269,19 +11269,35 @@ body,
     display: none;
   }
 
+  .map-controls {
+    container: map-controls / inline-size;
+  }
+
   .map-legend {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 0.5rem 0.8rem;
     padding: 0.7rem 0.9rem;
   }
 
   .map-legend-scale {
-    order: 1;
-    flex-basis: 100%;
+    grid-column: 1 / -1;
+    grid-row: 2;
     gap: 0.35rem;
   }
 
   .map-legend-scale span {
     gap: 0.25rem;
+  }
+
+  @container map-controls (max-width: 11.5rem) {
+    .map-legend {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .map-legend-scale {
+      grid-row: auto;
+    }
   }
 }
 
