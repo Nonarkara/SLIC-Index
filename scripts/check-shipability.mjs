@@ -381,6 +381,38 @@ async function auditCityMap(browser, base) {
     }
     await page.keyboard.press("Enter");
     await page.waitForURL("**/city/tw-taichung");
+
+    for (const [width, height] of [[1024, 768], [1049, 768], [1280, 800], [1440, 900]]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(base + "/map", { waitUntil: "domcontentloaded" });
+      const input = await search.boundingBox();
+      if (input.y + input.height > height + 1) {
+        add("blocker", `City finder is below the fold at ${width}×${height}`, JSON.stringify(input));
+      }
+      if (width >= 1280) continue;
+      const hit = await marker.boundingBox();
+      await page.touchscreen.tap(hit.x + hit.width / 2, hit.y + hit.height / 2);
+      const first = await page.locator(".map-city-results a").first().boundingBox();
+      if (!first || first.y < 0 || first.y + first.height > height + 1) {
+        add("blocker", `A map tap leaves the first choice below the fold at ${width}×${height}`, JSON.stringify(first));
+      }
+    }
+
+    for (const [width, locale] of [[390, "en"], [390, "th"], [320, "en"]]) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.evaluate(value => localStorage.setItem("slic-locale", value), locale);
+      await page.goto(base + "/map", { waitUntil: "domcontentloaded" });
+      await page.locator(".map-title").waitFor();
+      const clipped = await page.evaluate(async () => {
+        document.documentElement.style.fontSize = "200%";
+        await document.fonts.ready;
+        return [".mh-search-btn", ".locale-select", ".mh-burger"].filter(selector => {
+          const box = document.querySelector(selector).getBoundingClientRect();
+          return box.width < 44 || box.height < 44 || box.left < 0 || box.right > innerWidth;
+        });
+      });
+      if (clipped.length) add("blocker", `Masthead loses controls with enlarged text (${width}, ${locale})`, clipped.join(", "));
+    }
   } finally {
     await context.close();
   }

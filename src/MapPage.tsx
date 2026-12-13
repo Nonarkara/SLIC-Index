@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import type { Topology, GeometryCollection } from "topojson-specification";
@@ -32,7 +32,7 @@ interface CityPoint extends PublishedCity {
 const VIEW_W = 1200;
 const VIEW_H = 600;
 const TOUCH_RADIUS = 22;
-const SCORE_BANDS = [["<35", 0], ["35–45", 35], ["45–55", 45], ["55–65", 55], ["≥65", 65]] as const;
+const SCORE_BANDS = [["<35", 0], ["35–<45", 35], ["45–<55", 45], ["55–<65", 55], ["≥65", 65]] as const;
 
 function navigateLink(
   event: React.MouseEvent<HTMLAnchorElement | SVGAElement>,
@@ -95,6 +95,13 @@ export default function MapPage({
   const tapPoint = useRef<{ x: number; y: number } | null>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const resultStatusRef = useRef<HTMLParagraphElement>(null);
+  const resultListRef = useRef<HTMLUListElement>(null);
+
+  useLayoutEffect(() => {
+    if (!nearby) return;
+    const target = resultListRef.current?.firstElementChild ?? resultStatusRef.current;
+    target?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }, [nearby]);
 
   // Project geometry once
   const { landPath, cityPoints } = useMemo(() => {
@@ -151,7 +158,7 @@ export default function MapPage({
     : results?.length
       ? t(locale, `Matching cities (${results.length})`, `เมืองที่ตรงกับคำค้น (${results.length})`, `匹配的城市（${results.length}）`, `검색 결과 (${results.length})`, `検索結果（${results.length}）`)
       : results
-        ? t(locale, "No matching cities.", "ไม่พบเมืองที่ตรงกับคำค้น", "没有匹配的城市。", "일치하는 도시가 없습니다.", "該当する都市がありません。")
+        ? t(locale, "No match. Try the city name as shown on the map.", "ไม่พบเมือง ลองใช้ชื่อที่แสดงบนแผนที่", "没有匹配的城市。请尝试地图上显示的名称。", "일치하는 도시가 없습니다. 지도에 표시된 이름을 입력해 보세요.", "該当する都市がありません。地図に表示される都市名で検索してください。")
         : "";
 
   function selectNearTap(event: React.MouseEvent<SVGSVGElement>) {
@@ -175,7 +182,6 @@ export default function MapPage({
     setNearby(cities);
     setQuery("");
     setHoveredId(cities.length === 1 ? cities[0].cityId : null);
-    resultStatusRef.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
   }
 
   return (
@@ -219,15 +225,22 @@ export default function MapPage({
               strokeWidth={0.4}
             />
 
-            {/* City dots — ranked cities first (coloured), then Watchlist on top as neutral */}
+            {/* Ranked cities are circles. Watchlist squares use the same projected centres. */}
             <g className="map-dots">
               {cityPoints.map((c) => {
                 const isHovered = c.cityId === hoveredId;
                 const isFocused = c.cityId === focusedCity?.cityId;
                 const isRanked = c.rankingStatus === "Ranked";
-                const r = isRanked ? dotRadius(c.slicScore) : 2.5;
-                const fill = isRanked ? scoreColor(c.slicScore) : "var(--map-watchlist)";
+                const r = isRanked ? dotRadius(c.slicScore) : 3.5;
+                const fill = isRanked ? scoreColor(c.slicScore) : "var(--text-note)";
                 const tooltip = mapCityLabel(c, locale);
+                const markerProps = {
+                  className: "map-city-marker",
+                  fill,
+                  fillOpacity: isRanked && !isHovered && !isFocused ? 0.88 : 1,
+                  stroke: isFocused ? "var(--text)" : "var(--white)",
+                  strokeWidth: isFocused ? 1.6 : 0.8,
+                };
                 return (
                   <a
                     key={c.cityId}
@@ -259,18 +272,13 @@ export default function MapPage({
                         fillOpacity={0.18}
                       />
                     )}
-                    <circle
-                      className="map-city-marker"
-                      cx={c.x}
-                      cy={c.y}
-                      r={r}
-                      fill={fill}
-                      fillOpacity={isHovered || isFocused ? 1 : (isRanked ? 0.88 : 0.55)}
-                      stroke={isFocused ? "#1c1914" : "#ffffff"}
-                      strokeWidth={isFocused ? 1.6 : (isRanked ? 0.8 : 0.5)}
-                    >
-                      <title>{tooltip}</title>
-                    </circle>
+                    {isRanked ? (
+                      <circle {...markerProps} cx={c.x} cy={c.y} r={r}><title>{tooltip}</title></circle>
+                    ) : (
+                      <rect {...markerProps} x={c.x - r} y={c.y - r} width={2 * r} height={2 * r}>
+                        <title>{tooltip}</title>
+                      </rect>
+                    )}
                   </a>
                 );
               })}
@@ -301,8 +309,9 @@ export default function MapPage({
               </g>
             )}
           </svg>
+        </div>
 
-          {/* Legend */}
+        <div className="map-controls">
           <div className="map-legend">
             <span className="map-legend-label">
               {t(locale, "SLIC score", "คะแนน SLIC", "SLIC 分数", "SLIC 점수", "SLICスコア")}
@@ -314,9 +323,8 @@ export default function MapPage({
             </div>
             <span className="map-legend-watchlist"><i /> {watchlistLabel(locale)}</span>
           </div>
-        </div>
 
-        <div className="map-lookup">
+          <div className="map-lookup">
           <label htmlFor="map-city-search">
             {t(locale, "Find a city", "ค้นหาเมือง", "查找城市", "도시 찾기", "都市を探す")}
           </label>
@@ -333,9 +341,12 @@ export default function MapPage({
               setHoveredId(null);
             }}
           />
+          </div>
+        </div>
+        <div className="map-readout">
           <p className="map-result-status" ref={resultStatusRef} role="status">{resultStatus}</p>
           {results && results.length > 0 && (
-            <ul className="map-city-results">
+            <ul className="map-city-results" ref={resultListRef}>
               {results.map((city) => (
                 <li key={city.cityId}>
                   <a

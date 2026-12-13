@@ -109,7 +109,6 @@
   --pillar-creative-tint: #ffe0bc;
   --signal-warn: #b94040;
   --signal-ok: #2d7a4a;
-  --map-watchlist: #b8ada0;
   --teal-deep: #0e7c7e;
   --ink-search: #17120d;
   --text-note: #6b6459;
@@ -2371,6 +2370,7 @@ section[id] {
   left: 0;
   z-index: var(--z-masthead);
   width: 100%;
+  container: masthead / inline-size;
   pointer-events: none;
   transition: transform var(--dur-slow) cubic-bezier(0.16, 1, 0.3, 1);
   /* The bar is ONE ground: an opaque cream band, edge to edge, the same
@@ -11033,7 +11033,7 @@ body,
 /* ═══════ Map page ═══════ */
 .map-page {
   /* The band is a fixed 72px; at 6rem the first line sat 24px under it. */
-  padding-top: 7rem;
+  padding-top: min(7rem, calc(80px + 2rem));
 }
 
 .map-focus-banner {
@@ -11059,7 +11059,7 @@ body,
 
 .map-title {
   font-family: var(--font-heading);
-  font-size: var(--fs-display);
+  font-size: var(--fs-head);
   line-height: 1.2;
   margin: 0 0 0.5rem;
   color: var(--text);
@@ -11067,21 +11067,6 @@ body,
 
 .map-instrument {
   position: relative;
-  display: grid;
-  align-items: start;
-  gap: 0.85rem;
-}
-
-@media (min-width: 1050px) {
-  .map-instrument {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
-    column-gap: 1rem;
-  }
-
-  .map-city-results {
-    max-height: 42vh;
-    overflow-y: auto;
-  }
 }
 
 .map-skip {
@@ -11109,7 +11094,7 @@ body,
   background: var(--bg);
 }
 
-.map-svg a:focus-visible circle {
+.map-svg a:focus-visible .map-city-marker {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: 2px;
 }
@@ -11120,6 +11105,7 @@ body,
 
 .map-lookup {
   min-width: 0;
+  margin-top: 0.65rem;
 }
 
 .map-lookup label {
@@ -11187,7 +11173,7 @@ body,
   gap: 0.5rem 1.2rem;
   padding: 0.85rem 1.2rem;
   background: var(--bg);
-  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   flex-wrap: wrap;
   font-family: var(--font-mono);
   font-size: var(--fs-micro);
@@ -11224,7 +11210,7 @@ body,
 }
 
 .map-legend-watchlist i {
-  background: var(--map-watchlist);
+  background: var(--text-note);
 }
 
 .map-footer-note {
@@ -11233,6 +11219,50 @@ body,
   font-size: var(--fs-small);
   line-height: 1.6;
   color: var(--text-note);
+}
+
+.map-footer-note a {
+  white-space: nowrap;
+}
+
+@media (min-width: 960px) {
+  .map-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 16rem);
+    align-items: center;
+    gap: 1rem;
+    padding-top: 0.25rem;
+  }
+
+  .map-controls .map-legend {
+    padding: 0;
+    border: 0;
+  }
+
+  .map-lookup {
+    margin: 0;
+  }
+
+  .map-lookup label {
+    margin-bottom: 0.125rem;
+  }
+
+  .map-readout {
+    width: min(100%, 25rem);
+    margin-left: auto;
+  }
+
+  .map-city-results {
+    max-height: 38vh;
+    overflow-y: auto;
+  }
+}
+
+@media (min-width: 960px) and (min-height: 660px) {
+  .map-page {
+    /* Reserve one title and one control row, then fit the uncut 2:1 map. */
+    width: min(var(--max-width), calc(100% - var(--page-gutter)), max(46rem, calc(2 * (100svh - 15rem))));
+  }
 }
 
 @media (max-width: 640px) {
@@ -11250,7 +11280,11 @@ body,
   .map-legend-scale {
     grid-column: 1 / -1;
     grid-row: 2;
-    gap: 0.6rem;
+    gap: 0.35rem;
+  }
+
+  .map-legend-scale span {
+    gap: 0.25rem;
   }
 }
 
@@ -12587,6 +12621,41 @@ a.essay-reference-text:hover {
   color: inherit;
   opacity: 0.6;
   letter-spacing: 0.04em;
+}
+
+/* Zoom can crowd the same phone bar without changing its viewport width. */
+@container masthead (max-width: 18rem) {
+  .mh-inner {
+    width: calc(100% - 20px);
+    min-height: 0;
+    gap: 4px;
+  }
+
+  .mh-actions {
+    gap: 4px;
+  }
+
+  .mh-mark {
+    width: clamp(46px, 16cqi, 68px);
+  }
+
+  .mh-search-btn,
+  .mh-burger {
+    justify-content: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+  }
+
+  .mh-search-text,
+  .mh-search-kbd {
+    display: none;
+  }
+
+  .locale-select {
+    min-width: 44px;
+    padding-inline-end: 0.85rem;
+  }
 }
 
 .mh-panel-search-wrap {
