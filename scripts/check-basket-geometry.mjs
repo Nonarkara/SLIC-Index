@@ -46,7 +46,7 @@ try {
     assert.equal(await page.locator(".sbs-preset-list button:visible").count(), 0, "presets consume no rows until requested");
     console.log(locale, result);
 
-    for (const width of [320, 360, 390]) {
+    for (const width of [320, 360, 390, 500, 600, 740]) {
       await page.setViewportSize({ width, height: 844 });
       const sharedRow = await page.locator(".sbs-basket-setup").evaluate((setup) => {
         const last = setup.querySelector(".sbs-chip:last-child").getBoundingClientRect();
@@ -55,6 +55,7 @@ try {
       });
       assert.ok(sharedRow, `${locale} at ${width}: last selected city should share a row with its tools`);
     }
+    await page.setViewportSize({ width: 390, height: 844 });
     if (proof) {
       for (const [width, height] of [[1280, 800], [1440, 900]]) {
         if (locale !== "en") continue;

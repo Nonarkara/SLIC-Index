@@ -10706,11 +10706,12 @@ body,
   overflow-wrap: anywhere;
 }
 
-/* Five cities share three rows with the controls, not a 2+2+1 chip stack. */
-@container (17rem <= width <= 28rem) {
+/* Five cities and their controls fill six cells. At enlarged text sizes
+   the container narrows in rem, so city names can take a whole row. */
+@container (width < 48rem) {
   .sbs-basket-setup.is-full {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     align-items: center;
     gap: var(--space-1) var(--space-2);
   }
@@ -10721,6 +10722,18 @@ body,
 
   .sbs-basket-setup.is-full:has(details[open]) .sbs-basket-actions {
     grid-column: 1 / -1;
+  }
+}
+
+@container (17rem <= width < 28rem) {
+  .sbs-basket-setup.is-full {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (28rem <= width < 48rem) {
+  .sbs-basket-setup.is-full {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
